@@ -391,10 +391,10 @@ body.ex-open #toTop{display:none}
 .ex-opt input:focus-visible+label{outline:2px solid var(--link);outline-offset:2px}
 .ex-opt input:disabled+label{cursor:default}
 .ex-opt input:disabled:not(:checked)+label{opacity:.6}
-.ex-opt.right label{border-color:var(--ok);background:var(--ok-soft)}
-.ex-opt.right label .ex-letter{background:var(--ok);border-color:var(--ok);color:#fff}
-.ex-opt.wrong label{border-color:var(--bad);background:var(--bad-soft)}
-.ex-opt.wrong label .ex-letter{background:var(--bad);border-color:var(--bad);color:#fff}
+.ex-opt.right label,.ex-opt.right input:checked+label{border-color:var(--ok);background:var(--ok-soft)}
+.ex-opt.right label .ex-letter,.ex-opt.right input:checked+label .ex-letter{background:var(--ok);border-color:var(--ok);color:#fff}
+.ex-opt.wrong label,.ex-opt.wrong input:checked+label{border-color:var(--bad);background:var(--bad-soft)}
+.ex-opt.wrong label .ex-letter,.ex-opt.wrong input:checked+label .ex-letter{background:var(--bad);border-color:var(--bad);color:#fff}
 .ex-opt.shown input:disabled+label{opacity:1}
 .ex-why{display:block;margin-top:4px;font-size:13.5px;color:var(--muted)}
 .ex-why b{color:var(--text)}
@@ -404,6 +404,13 @@ body.ex-open #toTop{display:none}
 .ex-verdict.bad{background:var(--bad-soft);border-color:color-mix(in srgb,var(--bad) 45%,transparent)}
 .ex-verdict .ttl{display:block;font-weight:700;margin-bottom:2px}
 .ex-verdict.ok .ttl{color:var(--ok)} .ex-verdict.bad .ttl{color:var(--bad)}
+.ex-verdict.info{background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 45%,transparent)}
+.ex-verdict.info .ttl{color:var(--c-compute-t)}
+.ex-auto{min-height:34px;padding:0 10px;font-size:13px;gap:6px}
+.ex-auto .sw{width:26px;height:15px;border-radius:9px;background:var(--border);position:relative;flex:none;transition:background .15s}
+.ex-auto .sw::after{content:'';position:absolute;top:2px;left:2px;width:11px;height:11px;border-radius:50%;background:#fff;transition:transform .15s}
+.ex-auto.on .sw{background:var(--accent)}
+.ex-auto.on .sw::after{transform:translateX(11px)}
 .ex-ref{display:inline-block;margin-top:6px;font-weight:600;font-size:14px}
 /* review grid */
 .ex-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:8px;margin:14px 0}
@@ -428,6 +435,7 @@ body.ex-open #toTop{display:none}
 .ex-badge.fail{background:var(--bad-soft);color:var(--bad);border:1px solid var(--bad)}
 .ex-domtbl td:nth-child(2),.ex-domtbl th:nth-child(2){text-align:right;white-space:nowrap;vertical-align:top}
 .ex-domtbl .ex-st{display:block;font-size:13px;margin-top:2px}
+.ex-domtbl td{background:var(--surface)}
 .ex-dbar{display:block;width:100%;min-width:60px;height:6px;border-radius:3px;background:var(--surface-2);overflow:hidden;margin-top:4px}
 .ex-dbar i{display:block;height:100%}
 .ex-st{font-weight:700;white-space:nowrap} .ex-st.ok{color:var(--ok)} .ex-st.bad{color:var(--bad)}
@@ -445,6 +453,7 @@ body.ex-open #toTop{display:none}
 @media (max-width:420px){.ex-hl,.ex-flag .lbl2{display:none}.ex-flag{padding:0 10px}}
 @media (orientation:landscape) and (max-height:500px){.ex-bar{padding-top:calc(4px + var(--st));padding-bottom:4px}.ex-foot{padding-top:6px;padding-bottom:calc(6px + var(--sbm))}.ex-btn{min-height:36px}.ex-inner{padding-top:12px}}
 @media (max-width:360px){.ex-bar .ex-title{font-size:14px}.ex-foot{gap:6px}.ex-btn{padding:0 10px}}
+@media (max-width:340px){.ex-foot .ex-btn{padding:0 8px}.ex-domtbl .ex-st{white-space:normal}.ex-domtbl td:nth-child(2){white-space:normal;min-width:84px}}
 </style>
 </head>
 <body>
@@ -741,7 +750,7 @@ body.ex-open #toTop{display:none}
   <div class="hs"><b id="hsFigs">0</b><span class="vi">diagram</span><span class="en">diagrams</span></div>
   <div class="hs hs-prog"><div class="ring" id="hsRing"><b id="hsPct">0%</b></div><div><span id="hsDone"></span><a href="#" class="resume" id="hsResume"><span class="vi">Học tiếp →</span><span class="en">Continue →</span></a></div></div>
 </div>
-<div class="hero-cta"><button class="btn-cta" type="button" data-open-exam><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6v3H9zM7 5.5H5.5v15h13v-15H17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.5 13.5l2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="vi">Luyện đề thi thử</span><span class="en">Practice exams</span></button><span class="cta-sub"><span class="vi">2 đề × 65 câu · 130 phút · format SOA-C03</span><span class="en">2 exams × 65 questions · 130 min · SOA-C03 format</span></span></div>
+<div class="hero-cta"><button class="btn-cta" type="button" data-open-exam><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6v3H9zM7 5.5H5.5v15h13v-15H17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.5 13.5l2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="vi">Luyện đề thi thử</span><span class="en">Practice exams</span></button><span class="cta-sub"><span class="vi"><span data-exam-count>5</span> đề × 65 câu · 130 phút · format SOA-C03</span><span class="en"><span data-exam-count>5</span> exams × 65 questions · 130 min · SOA-C03 format</span></span></div>
 </header>
 <div class="callout tip"><span class="ttl"><span class="vi">Mẹo thi</span><span class="en">Exam tip</span></span><span class="vi">Khung màu cam "Mẹo thi" = điểm hay ra thi (SOA-C02/C03).</span><span class="en">Orange boxes = points that often appear on the exam (SOA-C02/C03).</span></div>
 <div class="callout note"><span class="ttl"><span class="vi">Ghi chú thêm</span><span class="en">Extra note</span></span><span class="vi">Khung màu xanh = kiến thức bổ sung ngoài transcript. Nhãn <span class="upd">AWS docs 11/2026</span> = con số đã đối chiếu/cập nhật theo AWS docs mới nhất (có thể khác bài giảng; đề thi đôi khi vẫn dùng số cũ).</span><span class="en">Blue boxes = knowledge added beyond the transcripts. The <span class="upd">AWS docs 11/2026</span> tag = figures checked/updated against the latest AWS docs (may differ from the lecture; exams sometimes still use older numbers).</span></div>
@@ -1150,7 +1159,7 @@ sudo /opt/aws/amazon-cloudwatch-agent/bin/amazon-cloudwatch-agent-ctl \
     <tr><th><span class="vi">Loại check</span><span class="en">Check</span></th><th><span class="vi">Theo dõi</span><span class="en">Monitors</span></th><th><span class="vi">Cách xử lý</span><span class="en">Fix</span></th></tr>
     <tr><td><b>System status</b></td><td><span class="vi">Hệ thống AWS: lỗi phần cứng/phần mềm của <b>host vật lý</b>, mất điện… Xem lịch bảo trì trong <b>Personal Health Dashboard</b></span><span class="en">AWS systems: hardware/software issues on the <b>physical host</b>, power loss… See scheduled maintenance in the <b>Personal Health Dashboard</b></span></td><td><span class="vi"><b>Stop &amp; Start</b> (không phải reboot) → instance chuyển sang host khác</span><span class="en"><b>Stop &amp; Start</b> (not reboot) → instance migrates to a new host</span></td></tr>
     <tr><td><b>Instance status</b></td><td><span class="vi">Cấu hình phần mềm/mạng của instance: network config sai, hết memory…</span><span class="en">Instance software/network config: invalid network config, exhausted memory…</span></td><td><span class="vi"><b>Reboot</b> hoặc sửa cấu hình instance</span><span class="en"><b>Reboot</b> or change the instance configuration</span></td></tr>
-    <tr><td><b>Attached EBS status</b></td><td><span class="vi">EBS volume đính kèm có reachable và hoàn thành I/O không</span><span class="en">Whether attached EBS volumes are reachable and complete I/O</span></td><td><span class="vi"><b>Reboot</b> hoặc thay EBS volume lỗi</span><span class="en"><b>Reboot</b> or replace the affected volume</span></td></tr>
+    <tr><td><b>Attached EBS status</b></td><td><span class="vi">EBS volume đính kèm có reachable và hoàn thành I/O không</span><span class="en">Whether attached EBS volumes are reachable and complete I/O</span></td><td><span class="vi">Thay EBS volume lỗi (xem metric từng volume), <b>stop/start</b> instance, hoặc chờ AWS khắc phục (bài giảng: reboot)<span class="upd">AWS docs 11/2026</span></span><span class="en">Replace the affected volume (check per-volume metrics), <b>stop/start</b> the instance, or wait for AWS (lecture: reboot)<span class="upd">AWS docs 11/2026</span></span></td></tr>
   </table></div>
   <p><span class="vi">Stop/Start chuyển instance sang host khác → <b>public IP thay đổi</b> (public IP gắn với host).</span><span class="en">Stop/Start moves the instance to another host → <b>the public IP changes</b> (it belongs to the host).</span></p>
   <h4><span class="vi">Tự động phục hồi</span><span class="en">Automated recovery</span></h4>
@@ -1794,7 +1803,7 @@ mainSteps:
     <tr><td><span class="vi">Số parameter / account / region</span><span class="en">Parameters per account per region</span></td><td>10,000</td><td>100,000</td></tr>
     <tr><td><span class="vi">Kích thước value tối đa</span><span class="en">Max value size</span></td><td><b>4 KB</b></td><td><b>8 KB</b></td></tr>
     <tr><td>Parameter policies</td><td class="n"><span class="vi">Không</span><span class="en">No</span></td><td class="y"><span class="vi">Có</span><span class="en">Yes</span></td></tr>
-    <tr><td><span class="vi">Share sang account khác</span><span class="en">Share with other accounts</span></td><td class="n"><span class="vi">Không</span><span class="en">No</span></td><td class="y"><span class="vi">Có</span><span class="en">Yes</span></td></tr>
+    <tr><td><span class="vi">Share sang account khác</span><span class="en">Share with other accounts</span></td><td class="n"><span class="vi">Không</span><span class="en">No</span></td><td class="y"><span class="vi">Có — qua <b>AWS RAM</b>; account khác đọc bằng <b>ARN đầy đủ</b>; SecureString phải dùng <b>customer managed KMS key</b> (không share được <code>alias/aws/ssm</code>)<span class="upd">AWS docs 11/2026</span></span><span class="en">Yes — via <b>AWS RAM</b>; other accounts read it by its <b>full ARN</b>; a SecureString must use a <b>customer managed KMS key</b> (<code>alias/aws/ssm</code> can't be shared)<span class="upd">AWS docs 11/2026</span></span></td></tr>
     <tr><td><span class="vi">Giá</span><span class="en">Cost</span></td><td><span class="vi">Miễn phí</span><span class="en">Free</span></td><td><span class="vi">$0.05 / parameter / tháng</span><span class="en">$0.05 / parameter / month</span></td></tr>
     <tr><td><span class="vi">Ghi chú</span><span class="en">Notes</span></td><td colspan="2"><span class="vi">Advanced <b>không hạ</b> về Standard được; có default tier <b>Intelligent-Tiering</b> (tự lên Advanced khi cần); API interaction (throughput cao) tính phí $0.05 / 10,000; data type <code>url</code>/<code>json</code> chỉ có ở Advanced</span><span class="en">Advanced <b>can't be downgraded</b> to Standard; an <b>Intelligent-Tiering</b> default tier exists (auto-upgrades to Advanced when needed); API interactions (higher throughput) cost $0.05 per 10,000; <code>url</code>/<code>json</code> data types are Advanced-only</span><span class="upd">AWS docs 11/2026</span></td></tr>
   </table></div>
@@ -2233,7 +2242,7 @@ aws ssm get-parameters-by-path --path /my-app/ --recursive --with-decryption</co
 <!-- 5.6 STICKY -->
 <section class="topic" id="sticky">
   <h3><svg class="ico"><use href="#ic-elb"/></svg><span class="vi">Sticky sessions (session affinity)</span><span class="en">Sticky sessions (session affinity)</span></h3>
-  <p class="sub-lead"><span class="vi">Cùng một client luôn được gửi tới <b>cùng một instance</b> → không mất session data (vd thông tin login). Có ở <b>CLB, ALB, NLB</b>; dựa trên <b>cookie</b> có thời hạn — hết hạn thì client có thể sang instance khác.</span><span class="en">The same client always goes to the <b>same instance</b> → session data (e.g. login) isn't lost. Available on <b>CLB, ALB, NLB</b>; based on a <b>cookie</b> with an expiry — once it expires, the client may move to another instance.</span></p>
+  <p class="sub-lead"><span class="vi">Cùng một client luôn được gửi tới <b>cùng một instance</b> → không mất session data (vd thông tin login). Có ở <b>CLB, ALB, NLB</b>. CLB/ALB dựa trên <b>cookie</b> có thời hạn — hết hạn thì client có thể sang instance khác; <b>NLB</b> không dùng cookie mà dựa trên <b>source IP</b> của client (không hỗ trợ với TLS listener)<span class="upd">AWS docs 11/2026</span>.</span><span class="en">The same client always goes to the <b>same instance</b> → session data (e.g. login) isn't lost. Available on <b>CLB, ALB, NLB</b>. CLB/ALB use a <b>cookie</b> with an expiry — once it expires, the client may move to another instance; <b>NLB</b> uses no cookie, it sticks by the client's <b>source IP</b> (not supported with TLS listeners)<span class="upd">AWS docs 11/2026</span>.</span></p>
   <div class="tbl-wrap"><table>
     <tr><th>Cookie</th><th><span class="vi">Ai tạo</span><span class="en">Generated by</span></th><th><span class="vi">Tên</span><span class="en">Name</span></th><th><span class="vi">Thời hạn</span><span class="en">Expiry</span></th></tr>
     <tr><td><b>Application-based</b> — custom cookie</td><td><span class="vi">Target (app của bạn), thuộc tính tuỳ ý</span><span class="en">Target (your app), any custom attributes</span></td><td><span class="vi">Tự đặt cho từng target group; <b>không</b> dùng <code>AWSALB</code>, <code>AWSALBAPP</code>, <code>AWSALBTG</code></span><span class="en">Set per target group; must <b>not</b> be <code>AWSALB</code>, <code>AWSALBAPP</code>, <code>AWSALBTG</code></span></td><td><span class="vi">Do app quyết định</span><span class="en">Set by the app</span></td></tr>
@@ -2784,7 +2793,7 @@ aws ssm get-parameters-by-path --path /my-app/ --recursive --with-decryption</co
     <tr><td><svg style="width:18px;height:18px;vertical-align:-4px"><use href="#ic-r-dlm"/></svg> <b>Data Lifecycle Manager (DLM)</b></td><td><span class="vi">Tự động tạo / giữ / xoá snapshot và <b>EBS-backed AMI</b> theo lịch; chọn resource bằng <b>tag</b> (vd <code>Environment=Prod</code>) trên volume hoặc instance; tối đa 4 schedule/policy, giữ N snapshot, copy sang tối đa 3 region, share cross-account. <b>Không</b> quản lý snapshot/AMI tạo ngoài DLM, <b>không</b> hỗ trợ instance-store AMI</span><span class="en">Automates creating / retaining / deleting snapshots and <b>EBS-backed AMIs</b> on schedules; targets resources by <b>tags</b> (e.g. <code>Environment=Prod</code>) on volumes or instances; up to 4 schedules per policy, keep N snapshots, copy to up to 3 regions, cross-account sharing. <b>Can't</b> manage snapshots/AMIs created outside DLM, <b>no</b> instance-store AMIs</span></td></tr>
     <tr><td><b>Fast Snapshot Restore (FSR)</b></td><td><span class="vi">Volume restore từ snapshot bị <b>latency ở lần đọc đầu mỗi block</b> (kéo từ S3). Cách cũ: đọc hết volume bằng <code>dd</code>/<code>fio</code>. FSR khởi tạo sẵn toàn bộ → hiệu năng tối đa ngay. Bật theo snapshot + AZ, tính theo phút, <b>rất đắt</b> ($0.75 / DSU-giờ / snapshot / AZ, tính theo phút, tối thiểu 1 giờ<span class="upd">AWS docs 11/2026</span>) → bật, restore, rồi tắt</span><span class="en">Volumes restored from snapshots have <b>first-read latency per block</b> (pulled from S3). Old fix: read the whole volume with <code>dd</code>/<code>fio</code>. FSR pre-initialises everything → full performance immediately. Per snapshot + AZ, billed per minute, <b>very expensive</b> ($0.75 per DSU-hour per snapshot per AZ, per-minute billing, 1-hour minimum<span class="upd">AWS docs 11/2026</span>) → enable, restore, disable</span></td></tr>
     <tr><td><b>Snapshot Archive</b></td><td><span class="vi">Tier archive <b>rẻ hơn tới 75%</b>; restore mất <b>tới 72 giờ</b>; lưu tối thiểu <b>90 ngày</b><span class="upd">AWS docs 11/2026</span></span><span class="en">Archive tier <b>up to 75% cheaper</b>; restore takes <b>up to 72 hours</b>; <b>90-day</b> minimum<span class="upd">AWS docs 11/2026</span></span></td></tr>
-    <tr><td><b>Recycle Bin</b></td><td><span class="vi">Giữ snapshot (hoặc AMI) đã xoá <b>1 ngày – 1 năm</b> theo <b>retention rule</b> (tất cả hoặc theo tag) → khôi phục khi xoá nhầm. Nay hỗ trợ cả <b>EBS volume</b> (1–7 ngày)<span class="upd">AWS docs 11/2026</span>. <b>Rule lock</b> chống sửa/xoá rule</span><span class="en">Keeps deleted snapshots (or AMIs) for <b>1 day – 1 year</b> per <b>retention rule</b> (all or by tag) → recover accidental deletes. Now also <b>EBS volumes</b> (1–7 days)<span class="upd">AWS docs 11/2026</span>. <b>Rule lock</b> prevents changing/deleting the rule</span></td></tr>
+    <tr><td><b>Recycle Bin</b></td><td><span class="vi">Giữ snapshot (hoặc AMI) đã xoá <b>1 ngày – 1 năm</b> theo <b>retention rule</b> (tất cả hoặc theo tag) → khôi phục khi xoá nhầm. Nay hỗ trợ cả <b>EBS volume</b> (1–7 ngày)<span class="upd">AWS docs 11/2026</span>. <b>Rule lock</b> chống sửa/xoá rule — chỉ khoá được rule <b>cấp Region</b> (không có exclusion tag); mở khoá phải chờ <b>unlock delay 7–30 ngày</b><span class="upd">AWS docs 11/2026</span></span><span class="en">Keeps deleted snapshots (or AMIs) for <b>1 day – 1 year</b> per <b>retention rule</b> (all or by tag) → recover accidental deletes. Now also <b>EBS volumes</b> (1–7 days)<span class="upd">AWS docs 11/2026</span>. <b>Rule lock</b> prevents changing/deleting the rule — only <b>Region-level</b> rules (no exclusion tags) can be locked; unlocking waits an <b>unlock delay of 7–30 days</b><span class="upd">AWS docs 11/2026</span></span></td></tr>
   </table></div>
   <div class="callout tip"><span class="ttl"><span class="vi">Mẹo thi</span><span class="en">Exam tip</span></span><span class="vi">Backup EBS tự động theo tag → <b>DLM</b>. Volume restore từ snapshot bị chậm lúc đầu → <b>FSR</b> (hoặc pre-warm bằng dd/fio). Snapshot ít dùng, muốn rẻ → <b>Archive</b>. Chống xoá nhầm snapshot → <b>Recycle Bin</b>.</span><span class="en">Automated tag-based EBS backups → <b>DLM</b>. Restored volume slow at first → <b>FSR</b> (or pre-warm with dd/fio). Rarely used snapshots, cheaper → <b>Archive</b>. Protect against accidental snapshot deletion → <b>Recycle Bin</b>.</span></div>
 </section>
@@ -3189,7 +3198,7 @@ aws ssm get-parameters-by-path --path /my-app/ --recursive --with-decryption</co
       <text class="s" x="560" y="132"><tspan class="vi">Đúng ý → archive; không → sửa policy</tspan><tspan class="en">Intended → archive; else → fix policy</tspan></text>
     </svg>
   </figure>
-  <div class="callout tip"><span class="ttl"><span class="vi">Mẹo thi</span><span class="en">Exam tip</span></span><span class="vi">Audit mọi request vào bucket → <b>S3 Server Access Logs</b> (+ Athena). Logging bucket phải <b>cùng region</b> và <b>khác</b> bucket nguồn. Tìm bucket bị public / share cross-account ngoài ý muốn → <b>IAM Access Analyzer for S3</b>.</span><span class="en">Audit every request to a bucket → <b>S3 Server Access Logs</b> (+ Athena). The logging bucket must be in the <b>same region</b> and <b>different</b> from the source. Find buckets unintentionally public / shared cross-account → <b>IAM Access Analyzer for S3</b>.</span></div>
+  <div class="callout tip"><span class="ttl"><span class="vi">Mẹo thi</span><span class="en">Exam tip</span></span><span class="vi">Audit mọi request vào bucket → <b>S3 Server Access Logs</b> (+ Athena). Logging bucket phải <b>cùng region, cùng account</b> và <b>khác</b> bucket nguồn<span class="upd">AWS docs 11/2026</span>. Tìm bucket bị public / share cross-account ngoài ý muốn → <b>IAM Access Analyzer for S3</b>.</span><span class="en">Audit every request to a bucket → <b>S3 Server Access Logs</b> (+ Athena). The logging bucket must be in the <b>same region and account</b> and <b>different</b> from the source<span class="upd">AWS docs 11/2026</span>. Find buckets unintentionally public / shared cross-account → <b>IAM Access Analyzer for S3</b>.</span></div>
 </section>
 
 <!-- 8.3 VERSIONING -->
@@ -3492,7 +3501,7 @@ aws ssm get-parameters-by-path --path /my-app/ --recursive --with-decryption</co
     <li><span class="vi"><b>EventBridge integration</b> (bật trong Properties): mọi event của bucket vào EventBridge → filter theo metadata, size, name; gửi nhiều đích (Step Functions, Kinesis Data Streams/Firehose…); archive, replay, delivery tin cậy hơn.</span><span class="en"><b>EventBridge integration</b> (enable in Properties): all bucket events go to EventBridge → filter by metadata, size, name; multiple targets (Step Functions, Kinesis Data Streams/Firehose…); archive, replay, more reliable delivery.</span></li>
     <li><span class="vi">Hands-on: lưu notification tới SQS báo lỗi validate cho tới khi sửa <b>SQS access policy</b>; S3 gửi một <b>test event</b> khi tạo xong; upload file → message <code>ObjectCreated:Put</code> chứa key.</span><span class="en">Hands-on: saving the SQS notification fails validation until the <b>SQS access policy</b> is fixed; S3 sends a <b>test event</b> on creation; uploading → an <code>ObjectCreated:Put</code> message with the key.</span></li>
   </ul>
-  <div class="callout tip"><span class="ttl"><span class="vi">Mẹo thi</span><span class="en">Exam tip</span></span><span class="vi">Notification lỗi "Unable to validate destination" → thiếu <b>resource policy</b> trên SNS/SQS/Lambda. Cần nhiều đích / filter phức tạp / replay → <b>EventBridge</b>.</span><span class="en">"Unable to validate destination" error → missing <b>resource policy</b> on SNS/SQS/Lambda. Need many targets / complex filters / replay → <b>EventBridge</b>.</span></div>
+  <div class="callout tip"><span class="ttl"><span class="vi">Mẹo thi</span><span class="en">Exam tip</span></span><span class="vi">Notification lỗi "Unable to validate destination" → thiếu <b>resource policy</b> trên SNS/SQS/Lambda. Cần nhiều đích / filter phức tạp / replay → <b>EventBridge</b>. Lambda ghi lại vào chính bucket kích hoạt nó → vòng lặp: thiết kế đúng là dùng <b>prefix/suffix filter</b> hoặc bucket đích khác; Lambda có <b>recursive loop detection</b> tự dừng chuỗi sau ~16 lần gọi (metric <code>RecursiveInvocationsDropped</code>) chỉ là lưới an toàn<span class="upd">AWS docs 11/2026</span>.</span><span class="en">"Unable to validate destination" error → missing <b>resource policy</b> on SNS/SQS/Lambda. Need many targets / complex filters / replay → <b>EventBridge</b>. A Lambda writing back into the bucket that triggers it → a loop: fix the design with a <b>prefix/suffix filter</b> or a separate output bucket; Lambda's <b>recursive loop detection</b> stops the chain after ~16 invocations (metric <code>RecursiveInvocationsDropped</code>) and is only a safety net<span class="upd">AWS docs 11/2026</span>.</span></div>
 </section>
 
 <!-- 8.7 PERFORMANCE -->
@@ -3623,7 +3632,7 @@ aws s3api complete-multipart-upload --bucket my-bucket --key 100MB.txt --upload-
     <tr><td><span class="vi"><b>File lớn</b> (≥ 128 MB)</span><span class="en"><b>Larger files</b> (≥ 128 MB)</span></td><td><span class="vi">Nhiều file nhỏ → overhead lớn</span><span class="en">Many small files → high overhead</span></td></tr>
   </table></div>
   <ul>
-    <li><span class="vi">Hands-on: đặt <b>query result location</b> (bucket S3) → <code>CREATE DATABASE</code> → <code>CREATE EXTERNAL TABLE</code> trỏ <code>LOCATION</code> tới bucket access log (có dấu <code>/</code> cuối) → query đếm theo HTTP status, tìm 403/404.</span><span class="en">Hands-on: set the <b>query result location</b> (S3 bucket) → <code>CREATE DATABASE</code> → <code>CREATE EXTERNAL TABLE</code> with <code>LOCATION</code> pointing at the access-log bucket (trailing <code>/</code>) → count by HTTP status, find 403/404s.</span></li>
+    <li><span class="vi">Hands-on: đặt <b>query result location</b> (bucket S3; workgroup mới cũng có thể dùng <b>managed query results</b> do Athena tự lưu<span class="upd">AWS docs 11/2026</span>) → <code>CREATE DATABASE</code> → <code>CREATE EXTERNAL TABLE</code> trỏ <code>LOCATION</code> tới bucket access log (có dấu <code>/</code> cuối) → query đếm theo HTTP status, tìm 403/404.</span><span class="en">Hands-on: set the <b>query result location</b> (S3 bucket; new workgroups can also use Athena <b>managed query results</b><span class="upd">AWS docs 11/2026</span>) → <code>CREATE DATABASE</code> → <code>CREATE EXTERNAL TABLE</code> with <code>LOCATION</code> pointing at the access-log bucket (trailing <code>/</code>) → count by HTTP status, find 403/404s.</span></li>
   </ul>
   <div class="callout tip"><span class="ttl"><span class="vi">Mẹo thi</span><span class="en">Exam tip</span></span><span class="vi">Phân tích dữ liệu/log trong S3 bằng <b>SQL serverless</b> → <b>Athena</b>. Giảm chi phí/tăng tốc Athena → <b>Parquet/ORC + nén + partition + file lớn</b>. Query xuyên nhiều nguồn (DynamoDB, RDS, on-prem) → <b>Federated Query</b> (Lambda connector).</span><span class="en">Analyse data/logs in S3 with <b>serverless SQL</b> → <b>Athena</b>. Cut Athena cost/speed it up → <b>Parquet/ORC + compression + partitions + larger files</b>. Query across sources (DynamoDB, RDS, on-prem) → <b>Federated Query</b> (Lambda connectors).</span></div>
 </section>
@@ -3733,7 +3742,7 @@ aws s3api complete-multipart-upload --bucket my-bucket --key 100MB.txt --upload-
   <div><b>CloudWatch EC2 metrics</b><span class="vi">Basic 5 phút / Detailed 1 phút. CPU, Network, Disk (instance store), Status check. <b>Không có RAM.</b></span><span class="en">Basic 5 min / Detailed 1 min. CPU, Network, Disk (instance store), Status check. <b>No RAM.</b></span></div>
   <div><b>Custom metrics</b><span class="vi">Standard 1 phút, high-res tới 1 giây. EC2 cần IAM role.</span><span class="en">Standard 1 min, high-res down to 1 sec. EC2 needs an IAM role.</span></div>
   <div><b>CloudWatch Agent</b><span class="vi">RAM, disk, process (procstat), log file. EC2 + on-prem. Config ở SSM Parameter Store. Namespace <code>CWAgent</code>.</span><span class="en">RAM, disk, processes (procstat), log files. EC2 + on-prem. Config in SSM Parameter Store. Namespace <code>CWAgent</code>.</span></div>
-  <div><b>Status checks</b><span class="vi">System → stop/start hoặc Recover alarm. Instance → reboot. Attached EBS → reboot/thay volume.</span><span class="en">System → stop/start or Recover alarm. Instance → reboot. Attached EBS → reboot/replace volume.</span></div>
+  <div><b>Status checks</b><span class="vi">System → stop/start hoặc Recover alarm. Instance → reboot. Attached EBS → thay volume / stop-start.</span><span class="en">System → stop/start or Recover alarm. Instance → reboot. Attached EBS → replace volume / stop-start.</span></div>
 </div>
 <h3 class="cheat-h"><span class="vi">Phần 3 · AMI</span><span class="en">Part 3 · AMI</span></h3>
 <div class="cheat">
@@ -3789,7 +3798,7 @@ aws s3api complete-multipart-upload --bucket my-bucket --key 100MB.txt --upload-
   <div><b>S3 security</b><span class="vi">(IAM allow OR bucket policy allow) AND không explicit deny. Cross-account/public → bucket policy. Block Public Access thắng policy. ACL nên tắt.</span><span class="en">(IAM allow OR bucket policy allow) AND no explicit deny. Cross-account/public → bucket policy. Block Public Access overrides policies. Disable ACLs.</span></div>
   <div><b>S3 encryption</b><span class="vi">SSE-S3 (AES256, mặc định) · SSE-KMS (aws:kms, audit, quota KMS → Bucket Key) · DSSE-KMS (2 lớp) · SSE-C (key khách, HTTPS, chặn mặc định từ 04/2026) · client-side. Ép bằng bucket policy; HTTPS → aws:SecureTransport.</span><span class="en">SSE-S3 (AES256, default) · SSE-KMS (aws:kms, audit, KMS quota → Bucket Key) · DSSE-KMS (dual-layer) · SSE-C (customer key, HTTPS, blocked by default since Apr 2026) · client-side. Enforce via bucket policy; HTTPS → aws:SecureTransport.</span></div>
   <div><b>S3 VPC endpoint</b><span class="vi">Gateway: free, route table, chỉ trong VPC. Interface: ENI + SG, có phí, truy cập từ on-prem (VPN/DX). Ép đi qua endpoint: aws:SourceVpce.</span><span class="en">Gateway: free, route table, in-VPC only. Interface: ENI + SG, paid, reachable from on-prem (VPN/DX). Force endpoint use: aws:SourceVpce.</span></div>
-  <div><b>Access Logs / Analyzer</b><span class="vi">Access Logs → bucket khác, cùng region (không log vào chính nó!) → Athena. IAM Access Analyzer: tìm bucket public / share cross-account.</span><span class="en">Access Logs → another bucket in the same region (never itself!) → Athena. IAM Access Analyzer: finds public / cross-account shared buckets.</span></div>
+  <div><b>Access Logs / Analyzer</b><span class="vi">Access Logs → bucket khác, cùng region + account (không log vào chính nó!) → Athena. IAM Access Analyzer: tìm bucket public / share cross-account.</span><span class="en">Access Logs → another bucket in the same region + account (never itself!) → Athena. IAM Access Analyzer: finds public / cross-account shared buckets.</span></div>
   <div><b>Versioning</b><span class="vi">Delete = delete marker (xoá marker để khôi phục); xoá version ID = vĩnh viễn. Object cũ = null. Bật lần đầu chờ 15 phút (404 NoSuchKey).</span><span class="en">Delete = delete marker (remove it to restore); deleting a version ID = permanent. Older objects = null. First enable: wait 15 min (404 NoSuchKey).</span></div>
   <div><b>MFA Delete / Object Lock</b><span class="vi">MFA Delete: xoá version vĩnh viễn + suspend versioning; root bật qua CLI. Object Lock (versioning): Compliance (không ai, kể cả root) · Governance (admin bypass) · Legal hold (vô thời hạn). Vault Lock: WORM cho Glacier vault.</span><span class="en">MFA Delete: permanent version delete + suspending versioning; root enables via CLI. Object Lock (versioning): Compliance (nobody, not even root) · Governance (admin bypass) · Legal hold (indefinite). Vault Lock: WORM for Glacier vaults.</span></div>
 </div>
@@ -4233,6 +4242,7 @@ aws s3api complete-multipart-upload --bucket my-bucket --key 100MB.txt --upload-
   function get(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}}
   function put(k,v){try{if(v==null)localStorage.removeItem(k);else localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
   function hms(ms){ms=Math.max(0,Math.round(ms/1000));var h=Math.floor(ms/3600),m=Math.floor(ms%3600/60),s=ms%60;return h+':'+(m<10?'0':'')+m+':'+(s<10?'0':'')+s}
+  function autoOn(){return get('exam-autoreveal')===1}
   function LETTER(i){return String.fromCharCode(65+i)}
   function same(a,b){if(!a||a.length!==b.length)return false;a=a.slice().sort();b=b.slice().sort();for(var i=0;i<a.length;i++)if(a[i]!==b[i])return false;return true}
   function svgFlag(){return '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 15V1.5M3 2h9l-2 3.5L12 9H3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>'}
@@ -4298,17 +4308,19 @@ aws s3api complete-multipart-upload --bucket my-bucket --key 100MB.txt --upload-
       h+='<div class="ex-card"><h3>'+T(ex.title)+'</h3><div class="ex-muted">'+ex.q.length+L(' câu',' questions')+' · '+multi+L(' câu nhiều đáp án',' multiple-response')+'</div>'+
         '<div class="ex-dom">'+[1,2,3,4,5].map(function(k){return '<span title="'+esc(DOM[k][lang()==='vi'?0:1])+'">D'+k+' · '+(cnt[k]||0)+L(' câu',' q')+'</span>'}).join('')+'</div>';
       if(st&&!st.done){
-        var n=Object.keys(st.ans).filter(function(k){return st.ans[k].length}).length;
+        var n=Object.keys(st.ans).filter(function(k){return ex.q[k]&&st.ans[k].length===ex.q[k].pick}).length;
         h+='<div class="ex-last">'+L('Đang làm dở','In progress')+': <b>'+n+'/'+ex.q.length+'</b> '+L('câu đã trả lời','answered')+(st.mode==='exam'?' · '+L('còn','time left')+' <b>'+hms(st.deadline-Date.now())+'</b>':' · '+L('chế độ luyện tập','practice mode'))+'</div>';
       }
       if(H.length){ var last=H[H.length-1];
         h+='<div class="ex-last">'+L('Lần thi gần nhất','Last exam')+': <b class="'+(last.score>=PASS?'ok':'bad')+'">'+last.score+'</b> ('+last.correct+'/'+last.total+')'+(best&&H.length>1?' · '+L('cao nhất','best')+': <b class="'+(best.score>=PASS?'ok':'bad')+'">'+best.score+'</b>':'')+' · '+H.length+L(' lần',' attempt'+(H.length>1?'s':''))+'</div>'; }
       h+='<div class="ex-acts">';
       if(st&&!st.done) h+='<button class="ex-btn pri" data-act="resume" data-id="'+ex.id+'">'+L('Tiếp tục','Resume')+'</button><button class="ex-btn" data-act="restart" data-id="'+ex.id+'">'+L('Làm lại từ đầu','Start over')+'</button>';
-      else h+='<button class="ex-btn pri" data-act="exam" data-id="'+ex.id+'">'+L('Thi thật · 130 phút','Exam mode · 130 min')+'</button><button class="ex-btn" data-act="practice" data-id="'+ex.id+'">'+L('Luyện tập · xem đáp án ngay','Practice · instant feedback')+'</button>';
+      else h+='<button class="ex-btn pri" data-act="exam" data-id="'+ex.id+'">'+L('Thi thật · 130 phút','Exam mode · 130 min')+'</button><button class="ex-btn" data-act="practice" data-id="'+ex.id+'">'+L('Luyện tập · xem đáp án từng câu','Practice · answers per question')+'</button>';
       if(st&&st.done) h+='<button class="ex-btn ghost" data-act="result" data-id="'+ex.id+'">'+L('Xem kết quả gần nhất','Last result')+'</button>';
       h+='</div></div>';
     });
+    h+='<div class="ex-note">'+L('<b>Thi thật:</b> giống phòng thi — đếm ngược 130 phút, không hiện đáp án cho tới khi nộp bài; sau đó xem điểm, kết quả theo domain và đáp án + giải thích từng câu. <b>Luyện tập:</b> không giới hạn giờ; mỗi câu bấm <b>Kiểm tra</b> (hoặc <b>Xem đáp án</b> khi chưa chọn) để thấy ngay đáp án đúng và lý do đúng/sai của từng lựa chọn. Bật <b>Hiện đáp án khi chọn</b> để chọn xong là hiện luôn.',
+      '<b>Exam mode:</b> like the test centre — 130-minute countdown, no answers shown until you submit; then you get the score, per-domain results and every answer with explanations. <b>Practice mode:</b> no time limit; on each question press <b>Check</b> (or <b>Show answer</b> before choosing) to see the correct answer and why each option is right or wrong. Turn on <b>Reveal on select</b> to see it as soon as you choose.')+'</div>';
     h+='<div class="ex-note">'+L('<b>Cách chấm:</b> đề thật có 50 câu tính điểm + 15 câu thử nghiệm (không biết câu nào), thang điểm 100–1000, đạt từ 720, không trừ điểm khi đoán sai. App chấm cả 65 câu và quy đổi tuyến tính 100 + 900 × tỉ lệ đúng (≈ 69% để đạt), nên điểm chỉ mang tính tham khảo. Câu nhiều đáp án phải chọn đủ và đúng hết mới được tính. Bài làm tự lưu trên máy này; đóng app giữa chừng vẫn tiếp tục được (đồng hồ thi vẫn chạy).',
       '<b>Scoring:</b> the real exam has 50 scored + 15 unscored (unidentified) questions, a 100–1000 scaled score, 720 to pass, and no penalty for guessing. This app scores all 65 questions and maps them linearly to 100 + 900 × fraction correct (≈ 69% to pass), so treat the score as an estimate. Multiple-response questions count only when every correct option is chosen. Progress is saved on this device; you can close the app and resume (the exam clock keeps running).')+'</div>';
     bodyEl.innerHTML=h; scrollTop();
@@ -4329,7 +4341,7 @@ aws s3api complete-multipart-upload --bucket my-bucket --key 100MB.txt --upload-
     progEl.style.width=((i+1)/n*100)+'%';
     var sel=st.ans[i]||[], checked=st.mode==='practice'&&st.chk[i], multi=q.type==='multi';
     var h='<div class="ex-qhead"><span class="ex-qnum">'+L('Câu','Question')+' '+(i+1)+' / '+n+'</span>'+
-      (st.mode==='practice'?'<span class="ex-qmeta">D'+q.d+' · Task '+q.task+'</span>':'')+
+      (st.mode==='practice'?'<span class="ex-qmeta">D'+q.d+' · Task '+q.task+'</span><button class="ex-btn ex-auto'+(autoOn()?' on':'')+'" type="button" data-act="auto" aria-pressed="'+(autoOn()?'true':'false')+'" title="'+(lang()==='vi'?'Chọn xong là hiện đáp án + giải thích ngay':'Show the answer and explanation as soon as you choose')+'"><span class="sw" aria-hidden="true"></span>'+L('Hiện đáp án khi chọn','Reveal on select')+'</button>':'')+
       '<button class="ex-btn ex-flag'+(st.flag[i]?' on':'')+'" type="button" data-act="flag" aria-pressed="'+(st.flag[i]?'true':'false')+'" aria-label="'+(lang()==='vi'?'Đánh dấu xem lại':'Flag for review')+'">'+svgFlag()+'<span class="lbl2">'+L(st.flag[i]?'Đã đánh dấu':'Đánh dấu xem lại',st.flag[i]?'Flagged':'Flag for review')+'</span></button></div>';
     h+='<p class="ex-stem">'+T(q.q)+'</p>';
     if(multi) h+='<p class="ex-pick">'+L('(Chọn '+PICKW[q.pick][0]+'.)','(Choose '+PICKW[q.pick][1]+'.)')+'</p>';
@@ -4339,21 +4351,21 @@ aws s3api complete-multipart-upload --bucket my-bucket --key 100MB.txt --upload-
       if(checked){ cls+=' shown'; if(q.a.indexOf(k)>=0) cls+=' right'; else if(on) cls+=' wrong'; }
       var full=multi&&!on&&sel.length>=q.pick;
       h+='<li class="'+cls+'"><input type="'+(multi?'checkbox':'radio')+'" name="exq" id="exo'+k+'" value="'+k+'"'+(on?' checked':'')+(checked||full?' disabled':'')+'>'+
-        '<label for="exo'+k+'"><span class="ex-letter">'+LETTER(k)+'</span><span class="ex-txt">'+T(o)+(checked?'<span class="ex-why">'+T(q.why[k])+'</span>':'')+'</span></label></li>';
+        '<label for="exo'+k+'"><span class="ex-letter">'+LETTER(k)+'</span><span class="ex-txt">'+T(o)+(checked&&on?' <b class="ex-qmeta">· '+L('bạn chọn','your answer')+'</b>':'')+(checked?'<span class="ex-why">'+T(q.why[k])+'</span>':'')+'</span></label></li>';
     });
     h+='</ul>';
     if(checked) h+=verdict(q,sel);
     bodyEl.innerHTML=h; scrollTop();
     var f='<button class="ex-btn" data-act="prev"'+(i?'':' disabled')+' aria-label="'+(lang()==='vi'?'Câu trước':'Previous')+'">←<span class="lbl">&nbsp;'+L('Trước','Previous')+'</span></button>'+
       '<button class="ex-btn" data-act="grid">'+L('Tổng quan','Review')+'</button><span class="grow"></span>';
-    if(st.mode==='practice'&&!checked) f+='<button class="ex-btn pri" data-act="check"'+(sel.length===q.pick?'':' disabled')+'>'+L('Kiểm tra','Check')+'</button>';
+    if(st.mode==='practice'&&!checked) f+='<button class="ex-btn pri" data-act="check">'+(sel.length===q.pick?L('Kiểm tra','Check'):L('Xem đáp án','Show answer'))+'</button>';
     f+= i<n-1 ? '<button class="ex-btn'+(st.mode==='practice'&&!checked?'':' pri')+'" data-act="next" aria-label="'+(lang()==='vi'?'Câu tiếp':'Next')+'"><span class="lbl">'+L('Tiếp','Next')+'&nbsp;</span>→</button>'
               : '<button class="ex-btn pri" data-act="grid">'+L('Nộp bài…','Finish…')+'</button>';
     foot.innerHTML=f; foot.hidden=false;
   }
   function verdict(q,sel){
-    var ok=same(sel,q.a);
-    return '<div class="ex-verdict '+(ok?'ok':'bad')+'"><span class="ttl">'+(ok?L('Chính xác','Correct'):L('Chưa đúng','Incorrect')+' · '+L('Đáp án','Answer')+': '+q.a.map(LETTER).join(', '))+'</span>'+T(q.ex)+
+    var ok=same(sel,q.a), none=!sel.length;
+    return '<div class="ex-verdict '+(ok?'ok':none?'info':'bad')+'"><span class="ttl">'+(ok?L('Chính xác','Correct'):(none?'':L('Chưa đúng','Incorrect')+' · ')+L('Đáp án','Answer')+': '+q.a.map(LETTER).join(', '))+'</span>'+T(q.ex)+
       '<br><a class="ex-ref" href="#'+q.ref+'">'+L('Ôn lại mục này →','Review this topic →')+'</a></div>';
   }
   function choose(k,fromKey){
@@ -4362,8 +4374,9 @@ aws s3api complete-multipart-upload --bucket my-bucket --key 100MB.txt --upload-
     var sel=(st.ans[i]||[]).slice(), at=sel.indexOf(k);
     if(q.type==='multi'){ if(at>=0) sel.splice(at,1); else if(sel.length<q.pick) sel.push(k); }
     else sel=[k];
-    st.ans[i]=sel; save(); var y=main.scrollTop; question(i); main.scrollTop=y;
+    st.ans[i]=sel; if(st.mode==='practice'&&autoOn()&&sel.length===q.pick) st.chk[i]=1; save(); var y=main.scrollTop; question(i); main.scrollTop=y;
     var el=fromKey?bodyEl.querySelector('.ex-qnum'):document.getElementById('exo'+k);
+    if(el&&el.disabled){ el=bodyEl.querySelector('.ex-verdict')||bodyEl.querySelector('.ex-qnum'); fromKey=true; }
     if(el){ if(fromKey) el.setAttribute('tabindex','-1'); el.focus({preventScroll:true}); }
   }
 
@@ -4456,6 +4469,7 @@ aws s3api complete-multipart-upload --bucket my-bucket --key 100MB.txt --upload-
     else if(act==='flag'){ var i=cur.st.i; if(cur.st.flag[i]) delete cur.st.flag[i]; else cur.st.flag[i]=1; save(); var y=main.scrollTop; question(i); main.scrollTop=y; }
     else if(act==='prev'){ question(Math.max(0,cur.st.i-1)); }
     else if(act==='next'){ question(Math.min(cur.ex.q.length-1,cur.st.i+1)); }
+    else if(act==='auto'){ put('exam-autoreveal',autoOn()?null:1); var y3=main.scrollTop; question(cur.st.i); main.scrollTop=y3; }
     else if(act==='check'){ cur.st.chk[cur.st.i]=1; save(); var y2=main.scrollTop; question(cur.st.i); main.scrollTop=y2; }
     else if(act==='grid'){ gridFilter='all'; grid(); }
     else if(act==='gf'){ gridFilter=b.dataset.f; grid(); }

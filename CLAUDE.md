@@ -57,7 +57,8 @@ Repository để học AWS CloudOps. User sẽ paste transcript bài giảng và
 
 ## Luyện đề thi thử (practice exams)
 
-- Nguồn câu hỏi: `exams/exam-N.json` (song ngữ, schema ghi ở đầu `tools/build_exams.py`). **Không sửa tay `exams.js`** — chạy `python3 tools/build_exams.py` để validate (đủ VI/EN, số đáp án, `ref` phải là id section có thật) và đóng gói thành `exams.js`.
+- Nguồn câu hỏi: `exams/exam-N.json` (song ngữ, schema ghi ở đầu `tools/build_exams.py`). **Không sửa tay `exams.js`** — chạy `python3 tools/build_exams.py` để validate (đủ VI/EN, số đáp án, `ref` phải là id section có thật) và đóng gói thành `exams.js`. Script cũng tự cập nhật số đề ở nút hero (`<span data-exam-count>`).
 - `exams.js` được `index.html` tải lazy khi mở màn hình Luyện đề (chạy được cả file://); `sw.js` cache nó network-first.
 - Format theo exam guide SOA-C03: 65 câu, 130 phút, thang 100–1000, đạt 720; multiple choice (4 lựa chọn) và multiple response (5–6 lựa chọn, "Choose TWO/THREE", chấm đúng hết mới tính). Phân bổ domain 22/22/22/16/18 % → 14/14/14/11/12 câu mỗi đề.
+- 2 chế độ: **Thi thật** (đếm giờ, chỉ hiện đáp án sau khi nộp) và **Luyện tập** (mỗi câu có nút Kiểm tra / Xem đáp án, tuỳ chọn "Hiện đáp án khi chọn" lưu ở `localStorage` `exam-autoreveal`).
 - Câu hỏi phải **tự soạn** (không chép từ trang luyện thi/dump), chỉ dùng kiến thức có trong ghi chú; mỗi câu có giải thích cho từng lựa chọn + `ref` về mục để ôn. Khi học thêm Phần mới (VPC, Route 53, CloudFormation…), bổ sung câu hỏi cho domain tương ứng.
