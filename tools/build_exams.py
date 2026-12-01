@@ -44,5 +44,12 @@ print(f'wrote {out.name} ({out.stat().st_size // 1024} KB)')
 # keep the hero CTA count ("N đề × 65 câu") in index.html in sync
 idx = ROOT / 'index.html'
 h2 = re.sub(r'<span data-exam-count>\d+</span>', f'<span data-exam-count>{len(exams)}</span>', html)
+# per-section question counts (drives the "Practise n questions" button under each note section)
+refs = {}
+for ex in exams:
+    for q in ex['q']: refs[q['ref']] = refs.get(q['ref'], 0) + 1
+blob = json.dumps(dict(sorted(refs.items())), separators=(',', ':'))
+h2 = re.sub(r'(<script type="application/json" id="exam-refs">).*?(</script>)', lambda m: m.group(1) + blob + m.group(2), h2, flags=re.S)
+assert 'id="exam-refs"' in h2, 'index.html is missing <script type="application/json" id="exam-refs">'
 if h2 != html:
-    idx.write_text(h2, encoding='utf-8'); print(f'index.html: exam count -> {len(exams)}')
+    idx.write_text(h2, encoding='utf-8'); print(f'index.html: exam count -> {len(exams)}, section question counts synced')

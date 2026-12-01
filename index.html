@@ -119,7 +119,11 @@ html[data-lang="vi"] .lang-toggle .l-vi, html[data-lang="en"] .lang-toggle .l-en
 .toc-snip{flex-basis:100%;margin:0 6px 6px 40px;font-size:12px;line-height:1.45;color:var(--muted)}
 .toc-snip mark,.toc-label mark{background:color-mix(in srgb,var(--accent) 30%,transparent);color:inherit;border-radius:2px;padding:0 1px}
 .sec-num{flex:none;font-size:.8em;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
-.sec-foot{display:flex;justify-content:flex-end;margin-top:18px;padding-top:12px;border-top:1px dashed var(--border)}
+.sec-foot{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:10px;margin-top:18px;padding-top:12px;border-top:1px dashed var(--border)}
+.sec-foot.has-drill{justify-content:space-between}
+.drill-btn{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px;border:1px solid color-mix(in srgb,var(--accent) 55%,transparent);border-radius:18px;background:var(--accent-soft);color:var(--text);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.drill-btn svg{width:18px;height:18px;flex:none;color:var(--accent)}
+.drill-btn:hover{border-color:var(--accent)}
 .done-btn{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px;border:1px solid var(--border);border-radius:18px;background:var(--surface-2);color:var(--text);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
 .done-btn::before{content:"";width:14px;height:14px;border:1.6px solid var(--muted);border-radius:50%}
 .done-btn[aria-pressed="true"]{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
@@ -304,6 +308,20 @@ figure.diagram figcaption{font-size:13px;color:var(--muted);margin-top:8px;text-
   th,td{padding:8px 10px}
 }
 @media (max-width: 360px){.brand .aws{display:none}}
+/* phone: comparison tables become one card per row (labels cloned from the header row by JS) */
+.tc-lbl{display:none}
+@media (max-width:600px){
+  .tbl-wrap.tc{overflow:visible;border:0;border-radius:0}
+  .tbl-wrap.tc table,.tbl-wrap.tc tbody,.tbl-wrap.tc tr,.tbl-wrap.tc td{display:block;width:auto}
+  .tbl-wrap.tc tr.tc-head{display:none}
+  .tbl-wrap.tc tr{border:1px solid var(--border);border-radius:14px;margin:0 0 10px;overflow:hidden;background:var(--surface)}
+  .tbl-wrap.tc td,.tbl-wrap.tc td:first-child{position:static;max-width:none;box-shadow:none;border:0;padding:8px 14px;overflow-wrap:anywhere}
+  .tbl-wrap.tc td+td{border-top:1px dashed var(--border)}
+  .tbl-wrap.tc td:first-child{font-weight:700;font-size:15px;background:color-mix(in srgb,var(--pc,var(--accent)) 10%,var(--surface));padding:10px 14px}
+  .tbl-wrap.tc td:first-child:empty{display:none}
+  .tbl-wrap.tc .tc-lbl{display:block;font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+  .tbl-wrap.tc td:first-child .tc-lbl,.tbl-wrap.tc2 .tc-lbl{display:none}
+}
 @media (orientation:landscape) and (max-height:500px){
   .hero-stats{grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,2fr)}.hs-prog{grid-column:auto}
   .hs{padding:8px 12px}.hs b{font-size:20px}.ring{width:46px;height:46px}.ring::before{width:36px;height:36px}.hs .ring b{font-size:11px}
@@ -441,6 +459,22 @@ body.ex-open #toTop{display:none}
 .ex-st{font-weight:700;white-space:nowrap} .ex-st.ok{color:var(--ok)} .ex-st.bad{color:var(--bad)}
 .ex-weak{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
 .ex-weak a{font-size:13.5px;padding:4px 10px;border-radius:999px;background:var(--surface);border:1px solid var(--border);text-decoration:none;font-weight:600}
+.ex-card.smart{border-top-color:var(--accent)}
+.ex-card.smart+.ex-card{border-top-color:var(--c-net)}
+.smart-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:12px 0 2px;margin-top:10px;border-top:1px dashed var(--border)}
+.smart-row>div:first-child{flex:1 1 150px;min-width:0}
+.smart-row .n{font-size:22px;font-variant-numeric:tabular-nums}
+.smart-row .ex-btn{flex:none}
+.ex-acts .ex-btn[data-act=dref]{white-space:normal;text-align:left;padding-top:8px;padding-bottom:8px}
+.ex-chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}
+.ex-chips .ex-btn{display:inline-block;line-height:1.35;min-height:32px;height:auto;padding:4px 10px;border-radius:999px;font-size:13px;text-align:left;white-space:normal}
+.ex-chips .ex-btn i{font-style:normal;color:var(--bad);font-weight:700}
+.ex-pick-part{margin:18px 0 6px;font-size:13px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.ex-pick-list{display:grid;gap:6px}
+.ex-pick-list .ex-btn{justify-content:space-between;width:100%;height:auto;min-height:44px;padding:8px 14px;text-align:left;white-space:normal;gap:10px}
+.ex-pick-list .ex-btn .ex-muted{flex:none;font-weight:600;font-size:13px}
+.ex-pick-list .ex-btn i{font-style:normal;color:var(--bad)}
+.ex-src{white-space:nowrap;font-size:13px;color:var(--muted);font-weight:600}
 .ex-rv{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:16px 18px;margin:14px 0}
 .ex-rv.bad{border-left:4px solid var(--bad)} .ex-rv.ok{border-left:4px solid var(--ok)}
 @media (max-width:640px){
@@ -3979,6 +4013,20 @@ aws s3api complete-multipart-upload --bucket my-bucket --key 100MB.txt --upload-
   }
   var body=document.body;
   document.getElementById('menuBtn').addEventListener('click',function(){body.classList.toggle('nav-open')});
+  /* ===================== Tables → cards on phones =====================
+     Each data cell gets a hidden .tc-lbl copy of its column header (both languages); CSS shows it ≤600px. */
+  [].forEach.call(document.querySelectorAll('main .tbl-wrap'),function(w){
+    var t=w.querySelector('table'); if(!t||t.classList.contains('ex-domtbl')||!t.rows.length) return;
+    var head=t.rows[0], hs=[]; if(head.querySelector('td')) return;
+    [].forEach.call(head.cells,function(c){ for(var k=0;k<(c.colSpan||1);k++) hs.push(c.innerHTML.trim()); });
+    head.classList.add('tc-head'); w.classList.add('tc'); if(hs.length<3) w.classList.add('tc2');
+    [].slice.call(t.rows,1).forEach(function(r){ var col=0;
+      [].forEach.call(r.cells,function(td){ var span=td.colSpan||1, names=[];
+        for(var k=col;k<col+span;k++) if(hs[k]) names.push(hs[k]);
+        if(col>0&&names.length&&names.join('').replace(/<[^>]+>/g,'').trim()){ var l=document.createElement('span'); l.className='tc-lbl'; l.innerHTML=names.join(' / '); td.insertBefore(l,td.firstChild); }
+        col+=span; });
+    });
+  });
   /* ===================== Table of contents =====================
      - click → smooth scroll (never scrollIntoView on sidebar links: it would also scroll the window
        and interrupt the smooth scroll); only the sidebar's own scrollTop is adjusted
@@ -3991,7 +4039,7 @@ aws s3api complete-multipart-upload --bucket my-bucket --key 100MB.txt --upload-
   function lang(){return d.dataset.lang==='en'?'en':'vi'}
   function txt(node){ /* visible text of a node in the current language, with spaces between blocks/cells */
     var c=node.cloneNode(true);
-    [].forEach.call(c.querySelectorAll((lang()==='vi'?'.en':'.vi')+',.sec-num,.sec-foot,.dv-bar-under'),function(x){x.remove()});
+    [].forEach.call(c.querySelectorAll((lang()==='vi'?'.en':'.vi')+',.sec-num,.sec-foot,.dv-bar-under,.tc-lbl'),function(x){x.remove()});
     [].forEach.call(c.querySelectorAll('td,th,li,p,h2,h3,h4,div,figcaption,pre,text,.ttl,br'),function(x){x.appendChild(document.createTextNode(' '))});
     return c.textContent.replace(/\s+/g,' ').trim();
   }
@@ -4220,6 +4268,7 @@ aws s3api complete-multipart-upload --bucket my-bucket --key 100MB.txt --upload-
   spy();
 })();
 </script>
+<script type="application/json" id="exam-refs">{"alb":9,"ami-basics":5,"ami-noreboot":2,"ami-prod":2,"ami-sharing":4,"asg-basics":1,"asg-lifecycle":12,"asg-ops":13,"asg-scaling":10,"athena":4,"connect":4,"cross-zone":3,"cw-agent":9,"cw-metrics":8,"distributor-opscenter":4,"ebs":9,"ebs-snapshots":8,"efs":10,"elb-basics":3,"elb-monitoring":16,"fsx":5,"gwlb":2,"hibernate":2,"image-builder":4,"instance-type":3,"inventory-state":2,"lambda":5,"lambda-triggers":5,"nlb":4,"parameter-store":11,"patch-manager":6,"placement":5,"resource-groups":1,"run-command":4,"s3-audit":4,"s3-basics":1,"s3-batch":2,"s3-encryption":12,"s3-events":3,"s3-lifecycle":5,"s3-performance":3,"s3-protection":7,"s3-replication":5,"s3-security":8,"s3-storage-classes":4,"s3-versioning":3,"s3-vpc-endpoints":7,"scalability":2,"scheduler":3,"session-manager":6,"ssh-troubleshoot":5,"ssl-sni":7,"ssm-automation":5,"ssm-fleet":4,"ssm-overview":2,"status-checks":9,"sticky":4,"storage-gateway":4,"storage-gateway-ops":4,"tg-settings":11}</script>
 <script>
 /* ===== practice exams (data lazy-loaded from exams.js) ===== */
 (function(){
@@ -4259,15 +4308,47 @@ aws s3api complete-multipart-upload --bucket my-bucket --key 100MB.txt --upload-
     });
   }
   function exById(id){for(var i=0;i<DATA.exams.length;i++)if(DATA.exams[i].id===id)return DATA.exams[i];return null}
+
+  /* ---------- per-question history + topic drills ----------
+     Every question gets a stable id (exam id + hash of its English stem) so stats survive reordering.
+     localStorage 'exam-qstat': {qid:[timesAnswered, timesWrong, lastAnswerCorrect 0|1]}
+     'exam-state-drill': a practice-mode attempt over a custom set (st.set = {k:'ref'|'wrong', refs:[...]}, st.ids = qids). */
+  var QBYID={}, ALLQ=[];
+  function hashStr(t){var h=5381;for(var i=0;i<t.length;i++)h=((h<<5)+h+t.charCodeAt(i))|0;return (h>>>0).toString(36)}
+  function prep(){ if(ALLQ.length) return; DATA.exams.forEach(function(ex){ ex.q.forEach(function(q,i){ q.id=ex.id+':'+hashStr(q.q.en); q.src={e:ex.id,i:i}; QBYID[q.id]=q; ALLQ.push(q); }); }); }
+  function qstat(){return get('exam-qstat')||{}}
+  function recordAt(st,i,q){ if(!q||!q.id) return; st.rec=st.rec||{}; if(st.rec[i]) return; st.rec[i]=1;
+    var S=qstat(), x=S[q.id]||[0,0,0], ok=same(st.ans[i]||[],q.a); x[0]++; if(!ok) x[1]++; x[2]=ok?1:0; S[q.id]=x; put('exam-qstat',S); }
+  function wrongIds(){ var S=qstat(); return ALLQ.filter(function(q){ var x=S[q.id]; return x&&x[2]===0; }).map(function(q){return q.id}); }
+  function weakRefs(){ var S=qstat(), m={}; ALLQ.forEach(function(q){ var x=S[q.id]; if(!x) return; var r=m[q.ref]||(m[q.ref]={ref:q.ref,seen:0,bad:0}); r.seen++; if(x[2]===0) r.bad++; });
+    return Object.keys(m).map(function(k){return m[k]}).filter(function(r){return r.bad>0}).sort(function(a,b){return b.bad-a.bad||b.bad/b.seen-a.bad/a.seen}); }
+  function secName(id){ var a=document.querySelector('.sidebar .toc-item a[href="#'+id+'"]'); if(!a) return {vi:id,en:id};
+    var n=(a.querySelector('.toc-num')||{}).textContent||'', l=a.querySelector('.toc-label'), v=l.querySelector('.vi'), e=l.querySelector('.en');
+    return {vi:(n+' '+(v||l).textContent).trim(), en:(n+' '+(e||l).textContent).trim()}; }
+  function refCount(ref){ return ALLQ.filter(function(q){return q.ref===ref}).length; }
+  function drillEx(st){ return {id:'drill',drill:true,title:st.set.t,q:st.ids.map(function(id){return QBYID[id]})}; }
+  function startDrill(set){
+    var old=drillState();
+    if(old&&!old.done&&Object.keys(old.ans).length&&(old.set.k!==set.k||String(old.set.refs)!==String(set.refs))&&
+       !window.confirm(lang()==='vi'?'Bạn đang luyện dở "'+old.set.t.vi+'". Bỏ lượt đó và bắt đầu lượt mới?':'You have an unfinished set "'+old.set.t.en+'". Discard it and start a new one?')){ home(); return; }
+    var ids = set.k==='wrong' ? wrongIds() : ALLQ.filter(function(q){return set.refs.indexOf(q.ref)>=0}).map(function(q){return q.id});
+    if(!ids.length){ home(); return; }
+    if(set.k==='wrong') set.t={vi:'Ôn câu sai',en:'Incorrect questions'};
+    else if(set.refs.length===1){ var nm=secName(set.refs[0]); set.t={vi:'Luyện mục '+nm.vi,en:'Topic '+nm.en}; }
+    else set.t={vi:'Luyện '+set.refs.length+' mục yếu',en:set.refs.length+' weak topics'};
+    var st={mode:'practice',ans:{},flag:{},chk:{},i:0,start:Date.now(),deadline:0,done:false,set:set,ids:ids};
+    put(key('drill'),st); cur={ex:drillEx(st),st:st}; question(0);
+  }
+  function drillState(){ var st=get(key('drill')); if(!st||!st.ids||!st.ids.every(function(id){return QBYID[id]})){ if(st) put(key('drill'),null); return null; } return st; }
   function key(id){return 'exam-state-'+id}
   function hist(){return get('exam-hist')||[]}
 
   /* ---------- open / close ---------- */
-  function open(){
+  function open(cb){
     if(box.hidden) lastFocus=document.activeElement; box.hidden=false; body.classList.add('ex-open'); a11y(); setInert(true);
     bodyEl.innerHTML='<p class="ex-muted">'+L('Đang tải đề…','Loading exams…')+'</p>'; foot.hidden=true;
-    load().then(function(){ var exp=expireAll(); if(exp){ cur=exp; result(true); } else home(); },
-      function(){ bodyEl.innerHTML='<p>'+L('Không tải được dữ liệu đề (exams.js). Kiểm tra kết nối mạng rồi thử lại.','Could not load the exam data (exams.js). Check your connection and try again.')+'</p><button class="ex-btn pri" type="button" id="exRetry">'+L('Thử lại','Retry')+'</button>'; document.getElementById('exRetry').onclick=function(){ open(); }; });
+    load().then(function(){ prep(); var exp=expireAll(); if(exp){ cur=exp; result(true); } else if(typeof cb==='function') cb(); else home(); },
+      function(){ bodyEl.innerHTML='<p>'+L('Không tải được dữ liệu đề (exams.js). Kiểm tra kết nối mạng rồi thử lại.','Could not load the exam data (exams.js). Check your connection and try again.')+'</p><button class="ex-btn pri" type="button" id="exRetry">'+L('Thử lại','Retry')+'</button>'; document.getElementById('exRetry').onclick=function(){ open(cb); }; });
     clearInterval(tick); tick=setInterval(onTick,1000);
     setTimeout(function(){document.getElementById('exClose').focus()},30);
   }
@@ -4276,7 +4357,9 @@ aws s3api complete-multipart-upload --bucket my-bucket --key 100MB.txt --upload-
     var f=lastFocus; if(f&&f.closest&&f.closest('.sidebar')&&getComputedStyle(document.getElementById('menuBtn')).display!=='none') f=document.querySelector('.btn-cta');
     if(f&&f.focus) try{f.focus({preventScroll:true})}catch(e){}
   }
-  function finalize(ex,st){ var r=score(ex,st); st.done=true; st.end=Math.min(Date.now(),st.deadline||Date.now()); st.res=r; put(key(ex.id),st);
+  function finalize(ex,st){ var r=score(ex,st); st.done=true; st.end=Math.min(Date.now(),st.deadline||Date.now()); st.res=r;
+    ex.q.forEach(function(q,i){ if((st.ans[i]||[]).length===q.pick) recordAt(st,i,q); }); put(key(ex.id),st);
+    if(ex.drill) return;
     var H=hist(); H.push({id:ex.id,mode:st.mode,date:st.end,score:r.score,correct:r.correct,total:r.total,dom:r.dom,secs:Math.round((st.end-st.start)/1000)}); put('exam-hist',H.slice(-30)); }
   function expireAll(){ var last=null; DATA.exams.forEach(function(ex){ var st=get(key(ex.id)); if(st&&!st.done&&st.mode==='exam'&&Date.now()>st.deadline){ finalize(ex,st); last={ex:ex,st:st}; } }); return last; }
   function setInert(on){ ['.topbar','.layout','#toTop'].forEach(function(q){ var el=document.querySelector(q); if(el){ if(on){ el.setAttribute('inert',''); el.setAttribute('aria-hidden','true'); } else { el.removeAttribute('inert'); el.removeAttribute('aria-hidden'); } } }); }
@@ -4300,7 +4383,7 @@ aws s3api complete-multipart-upload --bucket my-bucket --key 100MB.txt --upload-
     setBar(L('Luyện đề thi thử','Practice exams'),false);
     var h='<h2 class="ex-h">'+L('Đề thi thử SOA-C03 (CloudOps Engineer – Associate)','SOA-C03 practice exams (CloudOps Engineer – Associate)')+'</h2>'+
       '<p class="ex-muted">'+L('Câu hỏi tự soạn theo đúng format đề thật, chỉ dùng kiến thức trong ghi chú bạn đã học.','Original questions in the real exam format, using only topics covered in these notes.')+'</p>'+
-      '<div class="ex-info"><div><b>65</b>'+L('câu hỏi','questions')+'</div><div><b>130</b>'+L('phút','minutes')+'</div><div><b>720</b>'+L('điểm đạt / 1000','to pass / 1000')+'</div><div><b>5</b>'+L('domain','domains')+'</div></div>';
+      '<div class="ex-info"><div><b>65</b>'+L('câu hỏi','questions')+'</div><div><b>130</b>'+L('phút','minutes')+'</div><div><b>720</b>'+L('điểm đạt / 1000','to pass / 1000')+'</div><div><b>5</b>'+L('domain','domains')+'</div></div>'+smartCard();
     DATA.exams.forEach(function(ex){
       var st=get(key(ex.id)), H=hist().filter(function(x){return x.id===ex.id&&x.mode==='exam'}), best=null;
       H.forEach(function(x){ if(!best||x.score>best.score) best=x; });
@@ -4338,10 +4421,11 @@ aws s3api complete-multipart-upload --bucket my-bucket --key 100MB.txt --upload-
   function question(i){
     screen=function(){var y=main.scrollTop;question(cur.st.i);main.scrollTop=y};
     var ex=cur.ex, st=cur.st, q=ex.q[i], n=ex.q.length; st.i=i; save();
-    setBar(T(ex.title)+(st.mode==='practice'?' · '+L('Luyện tập','Practice'):''),true); onTick();
+    setBar(T(ex.title)+(st.mode==='practice'&&!ex.drill?' · '+L('Luyện tập','Practice'):''),true); onTick();
     progEl.style.width=((i+1)/n*100)+'%';
     var sel=st.ans[i]||[], checked=st.mode==='practice'&&st.chk[i], multi=q.type==='multi';
     var h='<div class="ex-qhead"><span class="ex-qnum">'+L('Câu','Question')+' '+(i+1)+' / '+n+'</span>'+
+      (ex.drill?'<span class="ex-src">'+L('Đề','Exam')+' '+q.src.e+' · #'+(q.src.i+1)+'</span>':'')+
       (st.mode==='practice'?'<span class="ex-qmeta">D'+q.d+' · Task '+q.task+'</span><button class="ex-btn ex-auto'+(autoOn()?' on':'')+'" type="button" data-act="auto" aria-pressed="'+(autoOn()?'true':'false')+'" title="'+(lang()==='vi'?'Chọn xong là hiện đáp án + giải thích ngay':'Show the answer and explanation as soon as you choose')+'"><span class="sw" aria-hidden="true"></span>'+L('Hiện đáp án khi chọn','Reveal on select')+'</button>':'')+
       '<button class="ex-btn ex-flag'+(st.flag[i]?' on':'')+'" type="button" data-act="flag" aria-pressed="'+(st.flag[i]?'true':'false')+'" aria-label="'+(lang()==='vi'?'Đánh dấu xem lại':'Flag for review')+'">'+svgFlag()+'<span class="lbl2">'+L(st.flag[i]?'Đã đánh dấu':'Đánh dấu xem lại',st.flag[i]?'Flagged':'Flag for review')+'</span></button></div>';
     h+='<p class="ex-stem">'+T(q.q)+'</p>';
@@ -4361,7 +4445,7 @@ aws s3api complete-multipart-upload --bucket my-bucket --key 100MB.txt --upload-
       '<button class="ex-btn" data-act="grid">'+L('Tổng quan','Review')+'</button><span class="grow"></span>';
     if(st.mode==='practice'&&!checked) f+='<button class="ex-btn pri" data-act="check">'+(sel.length===q.pick?L('Kiểm tra','Check'):L('Xem đáp án','Show answer'))+'</button>';
     f+= i<n-1 ? '<button class="ex-btn'+(st.mode==='practice'&&!checked?'':' pri')+'" data-act="next" aria-label="'+(lang()==='vi'?'Câu tiếp':'Next')+'"><span class="lbl">'+L('Tiếp','Next')+'&nbsp;</span>→</button>'
-              : '<button class="ex-btn pri" data-act="grid">'+L('Nộp bài…','Finish…')+'</button>';
+              : '<button class="ex-btn pri" data-act="grid">'+(ex.drill?L('Kết thúc…','Finish…'):L('Nộp bài…','Finish…'))+'</button>';
     foot.innerHTML=f; foot.hidden=false;
   }
   function verdict(q,sel){
@@ -4375,7 +4459,7 @@ aws s3api complete-multipart-upload --bucket my-bucket --key 100MB.txt --upload-
     var sel=(st.ans[i]||[]).slice(), at=sel.indexOf(k);
     if(q.type==='multi'){ if(at>=0) sel.splice(at,1); else if(sel.length<q.pick) sel.push(k); }
     else sel=[k];
-    st.ans[i]=sel; if(st.mode==='practice'&&autoOn()&&sel.length===q.pick) st.chk[i]=1; save(); var y=main.scrollTop; question(i); main.scrollTop=y;
+    st.ans[i]=sel; if(st.mode==='practice'&&autoOn()&&sel.length===q.pick){ st.chk[i]=1; recordAt(st,i,q); } save(); var y=main.scrollTop; question(i); main.scrollTop=y;
     var el=fromKey?bodyEl.querySelector('.ex-qnum'):document.getElementById('exo'+k);
     if(el&&el.disabled){ el=bodyEl.querySelector('.ex-verdict')||bodyEl.querySelector('.ex-qnum'); fromKey=true; }
     if(el){ if(fromKey) el.setAttribute('tabindex','-1'); el.focus({preventScroll:true}); }
@@ -4400,7 +4484,7 @@ aws s3api complete-multipart-upload --bucket my-bucket --key 100MB.txt --upload-
     }
     h+='</div>';
     bodyEl.innerHTML=h; scrollTop();
-    foot.innerHTML='<button class="ex-btn" data-act="go" data-i="'+st.i+'">← '+L('Quay lại câu hỏi','Back to questions')+'</button><span class="grow"></span><button class="ex-btn pri" data-act="submit">'+L('Nộp bài','End exam')+'</button>';
+    foot.innerHTML='<button class="ex-btn" data-act="go" data-i="'+st.i+'">← '+L('Quay lại câu hỏi','Back to questions')+'</button><span class="grow"></span><button class="ex-btn pri" data-act="submit">'+(ex.drill?L('Kết thúc','Finish'):L('Nộp bài','End exam'))+'</button>';
     foot.hidden=false;
   }
 
@@ -4413,7 +4497,7 @@ aws s3api complete-multipart-upload --bucket my-bucket --key 100MB.txt --upload-
     var ex=cur.ex, st=cur.st;
     if(!auto){
       var n=ex.q.length, un=0; for(var i=0;i<n;i++) if((st.ans[i]||[]).length!==ex.q[i].pick) un++;
-      var v=lang()==='vi', msg=un?(v?'Còn '+un+' câu chưa trả lời (bị tính là sai). Nộp bài?':un+' question(s) unanswered (scored as incorrect). End the exam?'):(v?'Nộp bài và xem kết quả?':'End the exam and see your score?');
+      var v=lang()==='vi', msg=ex.drill?(un?(v?'Còn '+un+' câu chưa làm. Kết thúc lượt luyện?':un+' question(s) not answered. Finish this practice set?'):(v?'Kết thúc lượt luyện và xem kết quả?':'Finish this practice set and see the result?')):un?(v?'Còn '+un+' câu chưa trả lời (bị tính là sai). Nộp bài?':un+' question(s) unanswered (scored as incorrect). End the exam?'):(v?'Nộp bài và xem kết quả?':'End the exam and see your score?');
       if(!window.confirm(msg)) return;
     }
     finalize(ex,st); result(auto);
@@ -4422,6 +4506,7 @@ aws s3api complete-multipart-upload --bucket my-bucket --key 100MB.txt --upload-
     screen=function(){result(auto)};
     var ex=cur.ex, st=cur.st, r=st.res||score(ex,st), pass=r.score>=PASS;
     timerEl.hidden=true; progEl.style.width='100%'; setBar(T(ex.title)+' · '+L('Kết quả','Result'),true);
+    if(ex.drill){ drillResult(ex,st,r); return; }
     var h=(auto?'<p class="ex-muted">'+L('Hết giờ — bài đã được nộp tự động.','Time is up — the exam was submitted automatically.')+'</p>':'')+
       '<div class="ex-score"><div class="big">'+r.score+'<small> / 1000</small></div><div><span class="ex-badge '+(pass?'pass':'fail')+'">'+(pass?'PASS':'FAIL')+'</span>'+
       '<div class="ex-muted" style="margin-top:6px">'+L('Đúng','Correct')+' <b>'+r.correct+'/'+r.total+'</b> ('+Math.round(r.correct/r.total*100)+'%) · '+L('Điểm đạt','Passing')+' 720 · '+L('Thời gian','Time')+' '+hms((st.end||Date.now())-st.start)+(st.mode==='practice'?' · '+L('luyện tập','practice'):'')+'</div></div></div>'+
@@ -4431,9 +4516,52 @@ aws s3api complete-multipart-upload --bucket my-bucket --key 100MB.txt --upload-
     h+='</table></div>';
     var weak={}; ex.q.forEach(function(q,i){ if(!same(st.ans[i]||[],q.a)) weak[q.ref]=(weak[q.ref]||0)+1; });
     var refs=Object.keys(weak).sort(function(a,b){return weak[b]-weak[a]});
-    if(refs.length){ h+='<h3>'+L('Nên ôn lại','Topics to review')+'</h3><div class="ex-weak">'+refs.map(function(id){ var a=document.querySelector('.toc-item a[href="#'+id+'"]'); var nm=a?a.querySelector('.toc-num').textContent+' '+a.querySelector('.toc-label').innerHTML:id; return '<a href="#'+id+'">'+nm+' · '+weak[id]+'</a>'; }).join('')+'</div>'; }
+    if(refs.length){ h+='<h3>'+L('Nên ôn lại','Topics to review')+'</h3><div class="ex-weak">'+refs.map(function(id){ var a=document.querySelector('.toc-item a[href="#'+id+'"]'); var nm=a?a.querySelector('.toc-num').textContent+' '+a.querySelector('.toc-label').innerHTML:id; return '<a href="#'+id+'">'+nm+' · '+weak[id]+'</a>'; }).join('')+'</div>';
+      var top=refs.slice(0,3), tn=0; top.forEach(function(id){tn+=refCount(id)});
+      h+='<div class="ex-acts"><button class="ex-btn" data-act="dref" data-ref="'+top.join(',')+'">'+L('Luyện '+tn+' câu của '+top.length+' mục sai nhiều nhất','Practice '+tn+' questions from the top '+top.length+' weak topic'+(top.length>1?'s':''))+'</button></div>'; }
     h+='<div class="ex-acts"><button class="ex-btn pri" data-act="rv" data-f="bad">'+L('Xem câu sai','Review incorrect')+'</button><button class="ex-btn" data-act="rv" data-f="all">'+L('Xem tất cả đáp án','Review all answers')+'</button><button class="ex-btn" data-act="again">'+L('Thi lại','Retake')+'</button></div>';
     bodyEl.innerHTML=h; scrollTop(); foot.hidden=true; foot.innerHTML='';
+  }
+
+  function drillResult(ex,st,r){
+    var pct=Math.round(r.correct/r.total*100), wrong={};
+    var skipped=0; ex.q.forEach(function(q,i){ var a=st.ans[i]||[]; if(a.length!==q.pick){ skipped++; return; } if(!same(a,q.a)) wrong[q.ref]=(wrong[q.ref]||0)+1; });
+    var refs=Object.keys(wrong).sort(function(a,b){return wrong[b]-wrong[a]}), left=wrongIds().length;
+    var h='<div class="ex-score"><div class="big">'+r.correct+'<small> / '+r.total+'</small></div><div><span class="ex-badge '+(pct>=72?'pass':'fail')+'">'+pct+'%</span>'+
+      '<div class="ex-muted" style="margin-top:6px">'+L('Câu đúng · luyện tập, không tính điểm thi','Correct · practice set, not an exam score')+' · '+L('Thời gian','Time')+' '+hms((st.end||Date.now())-st.start)+'</div></div></div>';
+    if(refs.length) h+='<h3>'+L('Câu sai theo mục','Incorrect by topic')+'</h3><div class="ex-weak">'+refs.map(function(id){ return '<a href="#'+id+'">'+T(secName(id))+' · '+wrong[id]+'</a>'; }).join('')+'</div>';
+    if(skipped) h+='<p class="ex-muted">'+L('Bỏ qua (chưa chọn đáp án): <b>'+skipped+'</b> câu — không tính vào danh sách câu sai.','Skipped (no answer chosen): <b>'+skipped+'</b> — not added to the incorrect list.')+'</p>';
+    h+='<p class="ex-muted">'+(left?L('Còn <b>'+left+'</b> câu trong danh sách câu sai (làm đúng lại thì câu tự rời danh sách).','<b>'+left+'</b> question(s) left on your incorrect list (answering correctly removes them).'):L('Danh sách câu sai đang trống.','Your incorrect list is empty.'))+'</p>';
+    h+='<div class="ex-acts">'+(r.correct<r.total?'<button class="ex-btn pri" data-act="rv" data-f="bad">'+L('Xem câu sai','Review incorrect')+'</button>':'')+
+      '<button class="ex-btn" data-act="rv" data-f="all">'+L('Xem tất cả đáp án','Review all answers')+'</button>'+
+      (st.set.k!=='wrong'||left?'<button class="ex-btn" data-act="again">'+L('Luyện lại','Practice again')+'</button>':'')+
+      '<button class="ex-btn ghost" data-act="home">'+L('Danh sách đề','All exams')+'</button></div>';
+    bodyEl.innerHTML=h; scrollTop(); foot.hidden=true; foot.innerHTML='';
+  }
+  function smartCard(){
+    var S=qstat(), any=Object.keys(S).length, w=wrongIds().length, weak=weakRefs().slice(0,4), dst=drillState();
+    var h='<div class="ex-card smart"><h3>'+L('Ôn tập thông minh','Smart review')+'</h3><div class="ex-muted">'+L('Tổng hợp từ mọi đề và lượt luyện bạn đã làm trên máy này.','Built from every exam and practice set you have done on this device.')+'</div>';
+    if(dst&&!dst.done){ var n=Object.keys(dst.ans).filter(function(k){return QBYID[dst.ids[k]]&&dst.ans[k].length===QBYID[dst.ids[k]].pick}).length;
+      h+='<div class="smart-row"><div><b>'+L('Đang luyện dở','In progress')+'</b><div class="ex-muted">'+T(dst.set.t)+' · '+n+'/'+dst.ids.length+'</div></div><div class="ex-acts" style="margin:0"><button class="ex-btn pri" data-act="dresume">'+L('Tiếp tục','Resume')+'</button><button class="ex-btn" data-act="dquit">'+L('Bỏ','Discard')+'</button></div></div>'; }
+    h+='<div class="smart-row"><div><b class="n">'+w+'</b> '+L('câu đang sai','incorrect questions')+'<div class="ex-muted">'+(any?L('làm đúng lại thì câu tự rời danh sách','answer correctly to clear them'):L('làm một đề hoặc luyện tập để bắt đầu ghi lại','finish an exam or practice to start tracking'))+'</div></div>'+
+      '<button class="ex-btn'+(w?' pri':'')+'" data-act="dwrong"'+(w?'':' disabled')+'>'+L('Ôn câu sai','Practice incorrect')+'</button></div>';
+    if(weak.length){ var top=weak.slice(0,3).map(function(r){return r.ref});
+      h+='<div class="smart-row"><div><b>'+L('Mục yếu nhất','Weakest topics')+'</b><div class="ex-muted">'+L('nhiều câu sai nhất · bấm để luyện','most incorrect · tap to practice')+'</div></div><button class="ex-btn" data-act="dref" data-ref="'+top.join(',')+'">'+L('Luyện mục yếu','Practice weak topics')+'</button></div>'+
+        '<div class="ex-chips">'+weak.map(function(r){ return '<button class="ex-btn" data-act="dref" data-ref="'+r.ref+'">'+T(secName(r.ref))+' <i>· '+L('sai','wrong')+' '+r.bad+'/'+r.seen+'</i></button>'; }).join('')+'</div>'; }
+    h+='<div class="smart-row"><div><b>'+L('Luyện theo mục','Practice by topic')+'</b><div class="ex-muted">'+L('chọn một mục → các câu liên quan từ mọi đề','pick a topic → its questions from every exam')+'</div></div><button class="ex-btn" data-act="dpick">'+L('Chọn mục','Choose topic')+'</button></div>';
+    return h+'</div>';
+  }
+  function picker(){
+    screen=function(){var y=main.scrollTop;picker();main.scrollTop=y}; cur=null; timerEl.hidden=true; progEl.style.width='0'; foot.hidden=true; foot.innerHTML='';
+    setBar(L('Luyện theo mục','Practice by topic'),true);
+    var S=qstat(), bad={}; ALLQ.forEach(function(q){ var x=S[q.id]; if(x&&x[2]===0) bad[q.ref]=(bad[q.ref]||0)+1; });
+    var h='<h2 class="ex-h">'+L('Luyện theo mục','Practice by topic')+'</h2><p class="ex-muted">'+L('Chế độ luyện tập (xem đáp án từng câu), gom câu hỏi của mục từ cả '+DATA.exams.length+' đề.','Practice mode (answers per question), with the topic\'s questions from all '+DATA.exams.length+' exams.')+'</p>';
+    [].forEach.call(document.querySelectorAll('.sidebar .toc-sec'),function(sec){
+      var rows=''; [].forEach.call(sec.querySelectorAll('.toc-item a[href^="#"]'),function(a){ var id=a.getAttribute('href').slice(1), n=refCount(id); if(!n) return;
+        rows+='<button class="ex-btn" data-act="dref" data-ref="'+id+'"><span>'+T(secName(id))+'</span><span class="ex-muted">'+n+L(' câu',' q')+(bad[id]?' · <i>'+L('sai','wrong')+' '+bad[id]+'</i>':'')+'</span></button>'; });
+      if(!rows) return; var g=sec.querySelector('.toc-gt'), gv=g.querySelector('.vi'), ge=g.querySelector('.en');
+      h+='<div class="ex-pick-part">'+T({vi:(gv||g).textContent,en:(ge||g).textContent})+'</div><div class="ex-pick-list">'+rows+'</div>'; });
+    bodyEl.innerHTML=h; scrollTop();
   }
 
   /* ---------- answer review ---------- */
@@ -4445,7 +4573,7 @@ aws s3api complete-multipart-upload --bucket my-bucket --key 100MB.txt --upload-
     ex.q.forEach(function(q,i){
       var sel=st.ans[i]||[], ok=same(sel,q.a);
       if(rvFilter==='bad'&&ok) return; if(rvFilter==='flag'&&!st.flag[i]) return; shown++;
-      h+='<div class="ex-rv '+(ok?'ok':'bad')+'"><div class="ex-qhead"><span class="ex-qnum">'+L('Câu','Question')+' '+(i+1)+'</span><span class="ex-qmeta">D'+q.d+' · Task '+q.task+(sel.length?'':' · '+L('chưa trả lời','unanswered'))+'</span></div>'+
+      h+='<div class="ex-rv '+(ok?'ok':'bad')+'"><div class="ex-qhead"><span class="ex-qnum">'+L('Câu','Question')+' '+(i+1)+'</span>'+(ex.drill?'<span class="ex-src">'+L('Đề','Exam')+' '+q.src.e+' · #'+(q.src.i+1)+'</span>':'')+'<span class="ex-qmeta">D'+q.d+' · Task '+q.task+(sel.length?'':' · '+L('chưa trả lời','unanswered'))+'</span></div>'+
         '<p class="ex-stem">'+T(q.q)+'</p>'+(q.type==='multi'?'<p class="ex-pick">'+L('(Chọn '+PICKW[q.pick][0]+'.)','(Choose '+PICKW[q.pick][1]+'.)')+'</p>':'')+'<ul class="ex-opts">';
       q.o.forEach(function(o,k){ var on=sel.indexOf(k)>=0, cls='ex-opt shown'+(q.type==='multi'?' multi':'')+(q.a.indexOf(k)>=0?' right':(on?' wrong':''));
         h+='<li class="'+cls+'"><label><span class="ex-letter">'+LETTER(k)+'</span><span class="ex-txt">'+T(o)+(on?' <b class="ex-qmeta">· '+L('bạn chọn','your answer')+'</b>':'')+'<span class="ex-why">'+T(q.why[k])+'</span></span></label></li>'; });
@@ -4464,14 +4592,19 @@ aws s3api complete-multipart-upload --bucket my-bucket --key 100MB.txt --upload-
     else if(act==='resume'){ cur={ex:exById(id),st:get(key(id))}; if(cur.st.mode==='exam'&&Date.now()>cur.st.deadline) submit(true); else question(cur.st.i||0); }
     else if(act==='restart'){ if(window.confirm(lang()==='vi'?'Xoá bài đang làm và bắt đầu lại?':'Discard this attempt and start over?')){ put(key(id),null); home(); } }
     else if(act==='result'){ if(!cur){ cur={ex:exById(id),st:get(key(id))}; } result(false); }
-    else if(act==='again'){ var ex=cur.ex, m=cur.st.mode; start(ex,m); }
+    else if(act==='again'){ if(cur.ex.drill){ var ps=cur.st.set; startDrill({k:ps.k,refs:ps.refs}); } else { var ex=cur.ex, m=cur.st.mode; start(ex,m); } }
+    else if(act==='dref'){ startDrill({k:'ref',refs:b.dataset.ref.split(',')}); }
+    else if(act==='dwrong'){ startDrill({k:'wrong'}); }
+    else if(act==='dpick'){ picker(); }
+    else if(act==='dresume'){ var ds=drillState(); if(ds){ cur={ex:drillEx(ds),st:ds}; question(ds.i||0); } else home(); }
+    else if(act==='dquit'){ if(window.confirm(lang()==='vi'?'Bỏ lượt luyện đang làm dở?':'Discard this practice set?')){ put(key('drill'),null); home(); } }
     else if(act==='home'){ home(); }
     else if(!cur) return;
     else if(act==='flag'){ var i=cur.st.i; if(cur.st.flag[i]) delete cur.st.flag[i]; else cur.st.flag[i]=1; save(); var y=main.scrollTop; question(i); main.scrollTop=y; }
     else if(act==='prev'){ question(Math.max(0,cur.st.i-1)); }
     else if(act==='next'){ question(Math.min(cur.ex.q.length-1,cur.st.i+1)); }
     else if(act==='auto'){ put('exam-autoreveal',autoOn()?null:1); var y3=main.scrollTop; question(cur.st.i); main.scrollTop=y3; }
-    else if(act==='check'){ cur.st.chk[cur.st.i]=1; save(); var y2=main.scrollTop; question(cur.st.i); main.scrollTop=y2; }
+    else if(act==='check'){ cur.st.chk[cur.st.i]=1; recordAt(cur.st,cur.st.i,cur.ex.q[cur.st.i]); save(); var y2=main.scrollTop; question(cur.st.i); main.scrollTop=y2; }
     else if(act==='grid'){ gridFilter='all'; grid(); }
     else if(act==='gf'){ gridFilter=b.dataset.f; grid(); }
     else if(act==='go'){ question(+b.dataset.i); }
@@ -4504,6 +4637,14 @@ aws s3api complete-multipart-upload --bucket my-bucket --key 100MB.txt --upload-
     else if(e.key==='ArrowRight'&&cur.st.i<cur.ex.q.length-1){ e.preventDefault(); question(cur.st.i+1); }
     else if(e.key==='ArrowLeft'&&cur.st.i>0){ e.preventDefault(); question(cur.st.i-1); }
   });
+  (function(){ var refs={}; try{ refs=JSON.parse(document.getElementById('exam-refs').textContent)||{}; }catch(e){}
+    var ico='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6v3H9zM7 5.5H5.5v15h13v-15H17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.5 13.5l2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    Object.keys(refs).forEach(function(id){ var f=document.querySelector('section.topic#'+id+' > .sec-foot'), n=refs[id]; if(!f||!n) return;
+      var b=document.createElement('button'); b.type='button'; b.className='drill-btn';
+      b.innerHTML=ico+L('Luyện '+n+' câu của mục này','Practice '+n+' question'+(n>1?'s':'')+' on this topic');
+      b.addEventListener('click',function(){ open(function(){ startDrill({k:'ref',refs:[id]}); }); });
+      f.insertBefore(b,f.firstChild); f.classList.add('has-drill'); });
+  })();
   [].forEach.call(document.querySelectorAll('[data-open-exam]'),function(b){ b.addEventListener('click',function(e){ e.preventDefault(); if(body.classList.contains('nav-open')){ var bd=document.getElementById('navBackdrop'); if(bd) bd.click(); } open(); }); });
   if(location.hash==='#exam') open();
 })();
