@@ -349,65 +349,65 @@
   },
   {
    "d": 5,
-   "task": "5.3",
-   "ref": "storage-gateway-ops",
+   "task": "5.2",
+   "ref": "cloudfront",
    "type": "multi",
    "pick": 2,
    "q": {
-    "en": "A CloudOps engineer deploys an AWS Storage Gateway VM on premises. When the engineer tries to activate the gateway, the activation fails. Which checks should the engineer perform?",
-    "vi": "Một CloudOps engineer deploy Storage Gateway VM on-premises. Khi kích hoạt gateway thì activation thất bại. Engineer nên kiểm tra những gì?"
+    "en": "A company stores product images in an Amazon S3 bucket that has S3 Block Public Access turned on. The company is creating a CloudFront distribution that uses the bucket's REST endpoint as its origin. Security policy requires that the bucket stays private and that the images are reachable only through the distribution. Which combination of steps meets these requirements?",
+    "vi": "Một công ty lưu ảnh sản phẩm trong một S3 bucket đang bật S3 Block Public Access. Công ty tạo một CloudFront distribution dùng REST endpoint của bucket làm origin. Chính sách bảo mật yêu cầu bucket phải giữ private và ảnh chỉ truy cập được qua distribution. Kết hợp các bước nào đáp ứng yêu cầu?"
    },
    "o": [
     {
-     "en": "Stop the Storage Gateway service, reboot the gateway VM, and then start the service again to reset the activation state.",
-     "vi": "Stop Storage Gateway service, reboot gateway VM rồi start lại service để reset trạng thái activation."
+     "en": "Turn off S3 Block Public Access and add a bucket policy that grants `s3:GetObject` to all principals.",
+     "vi": "Tắt S3 Block Public Access và thêm bucket policy cấp `s3:GetObject` cho mọi principal."
     },
     {
-     "en": "Verify that the gateway VM's clock is correct and synchronized with an NTP server.",
-     "vi": "Kiểm tra đồng hồ của gateway VM đúng và đồng bộ với NTP server."
+     "en": "Create an origin access control (OAC) and attach it to the S3 origin of the distribution.",
+     "vi": "Tạo một origin access control (OAC) và gắn vào S3 origin của distribution."
     },
     {
-     "en": "Verify that port 80 on the gateway VM is reachable from the client used for activation.",
-     "vi": "Kiểm tra port 80 trên gateway VM có truy cập được từ máy client dùng để kích hoạt."
+     "en": "Enable static website hosting on the bucket and change the origin to the S3 website endpoint.",
+     "vi": "Bật static website hosting cho bucket và đổi origin sang S3 website endpoint."
     },
     {
-     "en": "Verify that NFS port 2049 is open from the gateway VM to Amazon S3.",
-     "vi": "Kiểm tra NFS port 2049 mở từ gateway VM tới Amazon S3."
+     "en": "Add a bucket policy that allows the CloudFront service principal to read objects when the request comes from this distribution's ARN.",
+     "vi": "Thêm bucket policy cho phép service principal của CloudFront đọc object khi request đến từ ARN của distribution này."
     },
     {
-     "en": "Increase the size of the gateway's cache disk.",
-     "vi": "Tăng kích thước cache disk của gateway."
+     "en": "Configure S3 Cross-Region Replication to copy the images to a bucket in every Region where customers are located.",
+     "vi": "Cấu hình S3 Cross-Region Replication để copy ảnh sang một bucket ở mọi region có khách hàng."
     }
    ],
    "a": [
     1,
-    2
+    3
    ],
    "why": [
     {
-     "en": "Wrong. That is the reboot procedure for Volume/Tape Gateways, not an activation fix.",
-     "vi": "Sai. Đó là quy trình reboot Volume/Tape Gateway, không phải cách sửa activation."
+     "en": "Wrong: this makes the bucket public, which breaks the requirement that images are reachable only through CloudFront.",
+     "vi": "Sai: bucket trở thành public, vi phạm yêu cầu chỉ truy cập ảnh qua CloudFront."
     },
     {
-     "en": "Correct. A skewed VM clock is a known cause of activation failure.",
-     "vi": "Đúng. Đồng hồ VM lệch là nguyên nhân phổ biến khiến activation thất bại."
+     "en": "Correct: OAC lets CloudFront sign its requests to the S3 REST endpoint so the bucket can stay private.",
+     "vi": "Đúng: OAC cho phép CloudFront ký request tới S3 REST endpoint nên bucket vẫn giữ private được."
     },
     {
-     "en": "Correct. Activation (the web-request method) needs port 80 open on the gateway VM.",
-     "vi": "Đúng. Activation (cách web request) cần port 80 mở trên gateway VM."
+     "en": "Wrong: a website endpoint is a custom origin that cannot use OAC and requires public objects.",
+     "vi": "Sai: website endpoint là custom origin, không dùng được OAC và đòi hỏi object public."
     },
     {
-     "en": "Wrong. Port 2049 is for NFS clients mounting a share, not for activation.",
-     "vi": "Sai. Port 2049 dùng cho NFS client mount share, không dùng cho activation."
+     "en": "Correct: the bucket policy is the other half of OAC; it allows only this distribution (service principal + source ARN condition) to read the objects.",
+     "vi": "Đúng: bucket policy là nửa còn lại của OAC; chỉ cho phép đúng distribution này (service principal + điều kiện source ARN) đọc object."
     },
     {
-     "en": "Wrong. Cache size addresses a low `CacheHitPercent`, not activation.",
-     "vi": "Sai. Kích thước cache dùng để xử lý `CacheHitPercent` thấp, không liên quan activation."
+     "en": "Wrong: CRR copies data between Regions; it does not control who can read the objects and adds cost.",
+     "vi": "Sai: CRR copy dữ liệu giữa các region, không kiểm soát ai được đọc object và còn tốn thêm chi phí."
     }
    ],
    "ex": {
-    "en": "Storage Gateway activation fails → check port 80 to the gateway VM and the VM time (NTP sync).",
-    "vi": "Storage Gateway activation thất bại → kiểm tra port 80 tới gateway VM và giờ của VM (đồng bộ NTP)."
+    "en": "Private S3 behind CloudFront = OAC on the S3 REST origin + a bucket policy that allows the distribution. The console can add that policy statement for you.",
+    "vi": "S3 private sau CloudFront = OAC trên S3 REST origin + bucket policy cho phép distribution. Console có thể tự thêm statement này."
    }
   },
   {
@@ -1636,30 +1636,30 @@
   },
   {
    "d": 5,
-   "task": "5.1",
-   "ref": "connect",
+   "task": "5.3",
+   "ref": "cf-caching",
    "type": "single",
    "pick": 1,
    "q": {
-    "en": "A company runs EC2 instances in private subnets with no public IP addresses, no NAT gateway and no bastion host. Administrators occasionally need SSH access to these instances from the AWS console. Which solution provides this access with the LEAST operational overhead?",
-    "vi": "Một công ty chạy EC2 instance trong private subnet, không có public IP, không có NAT gateway và không có bastion host. Admin thỉnh thoảng cần SSH vào các instance này từ AWS console. Giải pháp nào cung cấp quyền truy cập này với ÍT công vận hành NHẤT?"
+    "en": "A news website serves 4,000 images under the `/images/` path from an S3 origin through CloudFront. The cache policy uses a TTL of 7 days. An editor replaced all of the images in the bucket this morning because of a licensing problem, but users still see the old images. The company needs users to see the new images as soon as possible at the LOWEST cost. What should a CloudOps engineer do?",
+    "vi": "Một trang tin tức phục vụ 4.000 ảnh dưới path `/images/` từ origin S3 qua CloudFront. Cache policy dùng TTL 7 ngày. Sáng nay biên tập viên đã thay toàn bộ ảnh trong bucket vì vấn đề bản quyền, nhưng user vẫn thấy ảnh cũ. Công ty cần user thấy ảnh mới càng sớm càng tốt với chi phí THẤP NHẤT. CloudOps engineer nên làm gì?"
    },
    "o": [
     {
-     "en": "Launch a bastion host in a public subnet, restrict its security group to the administrators' IP addresses, and distribute its key pair.",
-     "vi": "Launch một bastion host ở public subnet, giới hạn security group của nó theo IP của admin, và phân phát key pair cho admin."
+     "en": "Add a `Cache-Control: max-age=0` header to the new objects in S3 so that edge locations fetch them again.",
+     "vi": "Thêm header `Cache-Control: max-age=0` cho các object mới trong S3 để edge location lấy lại chúng."
     },
     {
-     "en": "Add a NAT gateway so the instances can be reached by EC2 Instance Connect from the internet.",
-     "vi": "Thêm NAT gateway để EC2 Instance Connect truy cập được instance từ internet."
+     "en": "Enable Origin Shield on the S3 origin so that the edge locations refresh the images from a single cache layer.",
+     "vi": "Bật Origin Shield trên origin S3 để các edge location làm mới ảnh từ một lớp cache duy nhất."
     },
     {
-     "en": "Create an EC2 Instance Connect Endpoint and allow SSH on the instances from the endpoint's security group.",
-     "vi": "Tạo EC2 Instance Connect Endpoint và cho phép SSH vào instance từ security group của endpoint."
+     "en": "Create an invalidation for the path `/images/*`.",
+     "vi": "Tạo invalidation cho path `/images/*`."
     },
     {
-     "en": "Create an S3 gateway endpoint and add its prefix list to the instance security group on port 22.",
-     "vi": "Tạo S3 gateway endpoint và thêm prefix list của nó vào security group của instance ở port 22."
+     "en": "Create an invalidation that lists each of the 4,000 image paths individually.",
+     "vi": "Tạo invalidation liệt kê riêng từng path của 4.000 ảnh."
     }
    ],
    "a": [
@@ -1667,25 +1667,25 @@
    ],
    "why": [
     {
-     "en": "Wrong. A bastion works but adds an instance and keys to patch and manage — more overhead.",
-     "vi": "Sai. Bastion chạy được nhưng thêm instance và key phải vá, quản lý — tốn công hơn."
+     "en": "Wrong: edges only read the new header after they fetch the object again, which happens when the cached copy's 7-day TTL expires.",
+     "vi": "Sai: edge chỉ đọc header mới khi lấy lại object, tức là sau khi bản cache hết TTL 7 ngày."
     },
     {
-     "en": "Wrong. A NAT gateway only provides outbound internet access; it does not allow inbound connections.",
-     "vi": "Sai. NAT gateway chỉ cho traffic đi ra internet; không cho phép kết nối đi vào."
+     "en": "Wrong: Origin Shield reduces origin load for cache misses; it does not remove objects that are already cached at the edges.",
+     "vi": "Sai: Origin Shield giảm tải origin khi cache miss, không xoá object đã nằm trong cache ở edge."
     },
     {
-     "en": "Correct. EICE lets you use EC2 Instance Connect to reach private-subnet instances without public IPs; the instance SG allows SSH from the endpoint SG.",
-     "vi": "Đúng. EICE cho phép dùng EC2 Instance Connect vào instance ở private subnet không có public IP; SG của instance cho phép SSH từ SG của endpoint."
+     "en": "Correct: a wildcard invalidation removes all matching objects from the edge caches right away, and the wildcard path counts as one invalidation path.",
+     "vi": "Đúng: invalidation dạng wildcard xoá ngay mọi object khớp khỏi cache ở edge, và path có wildcard chỉ tính là 1 invalidation path."
     },
     {
-     "en": "Wrong. A gateway endpoint only routes traffic to S3/DynamoDB; it has nothing to do with SSH.",
-     "vi": "Sai. Gateway endpoint chỉ route traffic tới S3/DynamoDB; không liên quan tới SSH."
+     "en": "Wrong: it works, but 4,000 paths exceed the 1,000 free paths per month and cost more than one wildcard path.",
+     "vi": "Sai: cách này chạy được nhưng 4.000 path vượt 1.000 path miễn phí mỗi tháng, tốn hơn một path wildcard."
     }
    ],
    "ex": {
-    "en": "Private-subnet instances, no public IP, SSH via EC2 Instance Connect → EC2 Instance Connect Endpoint (endpoint SG outbound 22, instance SG inbound 22 from the endpoint SG).",
-    "vi": "Instance ở private subnet, không public IP, SSH bằng EC2 Instance Connect → EC2 Instance Connect Endpoint (SG endpoint outbound 22, SG instance inbound 22 từ SG của endpoint)."
+    "en": "Origin updated but users see stale content → invalidation. Use a wildcard such as `/images/*`; it counts as a single path.",
+    "vi": "Origin đã cập nhật mà user vẫn thấy bản cũ → invalidation. Dùng wildcard như `/images/*`; chỉ tính 1 path."
    }
   },
   {
@@ -1978,65 +1978,65 @@
   },
   {
    "d": 5,
-   "task": "5.3",
-   "ref": "efs",
+   "task": "5.1",
+   "ref": "global-accelerator",
    "type": "multi",
    "pick": 2,
    "q": {
-    "en": "An Amazon EFS file system (Regional) has mount targets in us-east-1a and us-east-1b. The mount target security group allows inbound TCP 2049 only from the CIDR blocks of the original application subnets. The company adds application instances in a new subnet in us-east-1c, and mounting the file system by its DNS name fails on these instances. Which actions should the CloudOps engineer take to fix the problem?",
-    "vi": "Một Amazon EFS file system (Regional) có mount target ở us-east-1a và us-east-1b. Security group của mount target chỉ cho phép inbound TCP 2049 từ CIDR của các subnet ứng dụng ban đầu. Công ty thêm instance ứng dụng ở subnet mới trong us-east-1c, và việc mount file system bằng DNS name thất bại trên các instance này. CloudOps engineer nên làm những gì để khắc phục?"
+    "en": "A gaming company runs its multiplayer game servers on EC2 instances with Elastic IP addresses in us-east-1 and eu-west-1. The game uses a custom protocol over UDP. Players across the world report high latency and dropped sessions over the public internet. The company wants players to enter the AWS network as close to them as possible and to be redirected automatically to the other Region if one Region becomes unhealthy. Which combination of steps meets these requirements?",
+    "vi": "Một công ty game chạy server multiplayer trên EC2 instance có Elastic IP ở us-east-1 và eu-west-1. Game dùng giao thức riêng trên UDP. Người chơi khắp thế giới báo latency cao và rớt kết nối khi đi qua public internet. Công ty muốn người chơi vào mạng AWS ở điểm gần họ nhất và tự động được chuyển sang region còn lại nếu một region không khoẻ. Kết hợp các bước nào đáp ứng yêu cầu?"
    },
    "o": [
     {
-     "en": "Allow inbound TCP 2049 on the mount target security group from the new instances' security group.",
-     "vi": "Cho phép inbound TCP 2049 trên security group của mount target từ security group của các instance mới."
+     "en": "Create a CloudFront distribution with the Elastic IP addresses as custom origins and enable Origin Shield.",
+     "vi": "Tạo CloudFront distribution với các Elastic IP làm custom origin và bật Origin Shield."
     },
     {
-     "en": "Create an S3 gateway endpoint in the VPC for the EFS traffic.",
-     "vi": "Tạo S3 gateway endpoint trong VPC cho traffic EFS."
+     "en": "Create a standard accelerator in AWS Global Accelerator with a UDP listener on the game port.",
+     "vi": "Tạo một standard accelerator trong AWS Global Accelerator với UDP listener trên port của game."
     },
     {
-     "en": "Allow inbound TCP 22 on the mount target security group from the new subnet.",
-     "vi": "Cho phép inbound TCP 22 trên security group của mount target từ subnet mới."
+     "en": "Put a Network Load Balancer in each Region and give players both sets of NLB IP addresses to choose from.",
+     "vi": "Đặt một Network Load Balancer ở mỗi region và đưa cho người chơi cả hai bộ IP của NLB để tự chọn."
     },
     {
-     "en": "Create an EFS mount target in the us-east-1c subnet.",
-     "vi": "Tạo EFS mount target ở subnet trong us-east-1c."
+     "en": "Add an endpoint group for each Region, register the instances or Elastic IPs as endpoints, and configure health checks.",
+     "vi": "Thêm endpoint group cho mỗi region, đăng ký instance hoặc Elastic IP làm endpoint và cấu hình health check."
     },
     {
-     "en": "Change the file system performance mode to Max I/O.",
-     "vi": "Đổi performance mode của file system sang Max I/O."
+     "en": "Create a CloudFront distribution with geo restriction so that players are routed to the Region in their own continent.",
+     "vi": "Tạo CloudFront distribution có geo restriction để người chơi được định tuyến tới region ở châu lục của mình."
     }
    ],
    "a": [
-    0,
+    1,
     3
    ],
    "why": [
     {
-     "en": "Correct. NFS traffic on port 2049 from the new instances is not allowed by the current CIDR-based rule.",
-     "vi": "Đúng. Traffic NFS port 2049 từ instance mới chưa được rule theo CIDR hiện tại cho phép."
+     "en": "Wrong: CloudFront serves HTTP/HTTPS content and caches it; it cannot carry a custom UDP game protocol.",
+     "vi": "Sai: CloudFront phục vụ và cache nội dung HTTP/HTTPS, không mang được giao thức game UDP tuỳ biến."
     },
     {
-     "en": "Wrong. EFS is not reached through S3 gateway endpoints.",
-     "vi": "Sai. EFS không đi qua S3 gateway endpoint."
+     "en": "Correct: Global Accelerator supports any TCP or UDP application and gives two static anycast IPs that bring players onto the AWS network at the nearest edge.",
+     "vi": "Đúng: Global Accelerator hỗ trợ mọi ứng dụng TCP/UDP và cấp 2 anycast IP tĩnh đưa người chơi vào mạng AWS tại edge gần nhất."
     },
     {
-     "en": "Wrong. Port 22 is SSH; EFS uses NFS on port 2049.",
-     "vi": "Sai. Port 22 là SSH; EFS dùng NFS ở port 2049."
+     "en": "Wrong: players would still cross the public internet to a single Region, and there is no automatic cross-Region failover.",
+     "vi": "Sai: người chơi vẫn đi qua public internet tới một region, và không có failover tự động giữa các region."
     },
     {
-     "en": "Correct. EFS is accessed through a mount target in each AZ; the new AZ needs its own mount target.",
-     "vi": "Đúng. EFS được truy cập qua mount target ở từng AZ; AZ mới cần mount target riêng."
+     "en": "Correct: per-Region endpoint groups with health checks let the accelerator send traffic to the nearest healthy Region and fail over automatically.",
+     "vi": "Đúng: endpoint group theo region có health check giúp accelerator gửi traffic tới region khoẻ gần nhất và tự failover."
     },
     {
-     "en": "Wrong. Performance mode affects latency/parallelism, is set at creation, and does not affect reachability.",
-     "vi": "Sai. Performance mode ảnh hưởng latency/độ song song, đặt lúc tạo, không liên quan khả năng kết nối."
+     "en": "Wrong: geo restriction only allows or blocks countries; it does not route traffic and CloudFront does not carry UDP.",
+     "vi": "Sai: geo restriction chỉ cho phép/chặn theo quốc gia, không định tuyến traffic, và CloudFront không mang UDP."
     }
    ],
    "ex": {
-    "en": "EFS mount problems → check there is a mount target in the instance's AZ and that the mount target SG allows NFS TCP 2049 from the instances (best: source = instance SG).",
-    "vi": "Lỗi mount EFS → kiểm tra có mount target ở AZ của instance và SG của mount target cho phép NFS TCP 2049 từ instance (tốt nhất: source = SG của instance)."
+    "en": "Non-HTTP (UDP/TCP) workloads such as gaming, IoT and VoIP that need the AWS backbone and regional failover → Global Accelerator with endpoint groups and health checks.",
+    "vi": "Workload không phải HTTP (UDP/TCP) như game, IoT, VoIP cần mạng AWS và failover giữa region → Global Accelerator với endpoint group và health check."
    }
   },
   {
@@ -2149,30 +2149,30 @@
   },
   {
    "d": 5,
-   "task": "5.3",
-   "ref": "connect",
+   "task": "5.1",
+   "ref": "cf-origins-security",
    "type": "single",
    "pick": 1,
    "q": {
-    "en": "An engineer can SSH into a public EC2 instance from a laptop, but connecting through EC2 Instance Connect in the console fails. The instance security group has a single inbound rule: TCP 22 from \"My IP\". What is the MOST secure fix?",
-    "vi": "Một engineer SSH được vào EC2 instance public từ laptop, nhưng kết nối bằng EC2 Instance Connect trên console thì lỗi. Security group của instance chỉ có một inbound rule: TCP 22 từ \"My IP\". Cách khắc phục an toàn NHẤT là gì?"
+    "en": "A company runs a web application on EC2 instances behind an internal Application Load Balancer in private subnets. The company wants to add CloudFront in front of the application to cache static assets for global users. A security rule states that no load balancer or instance may be internet-facing. Which solution meets these requirements with the LEAST operational overhead?",
+    "vi": "Một công ty chạy web app trên EC2 instance sau một internal Application Load Balancer trong private subnet. Công ty muốn đặt CloudFront phía trước để cache static asset cho user toàn cầu. Quy định bảo mật: không load balancer hay instance nào được internet-facing. Giải pháp nào đáp ứng yêu cầu với chi phí vận hành THẤP NHẤT?"
    },
    "o": [
     {
-     "en": "Add an inbound TCP 22 rule from the Region's EC2 Instance Connect prefix list or IP range.",
-     "vi": "Thêm inbound rule TCP 22 từ prefix list hoặc dải IP EC2 Instance Connect của region."
+     "en": "Create a CloudFront VPC origin that points to the internal ALB and use it as the distribution's origin.",
+     "vi": "Tạo CloudFront VPC origin trỏ tới internal ALB và dùng nó làm origin của distribution."
     },
     {
-     "en": "Add an outbound rule allowing TCP 22 to 0.0.0.0/0 on the instance security group so that the return traffic can reach the console.",
-     "vi": "Thêm outbound rule cho phép TCP 22 tới 0.0.0.0/0 trên security group của instance để traffic trả về tới được console."
+     "en": "Recreate the ALB as internet-facing and allow inbound traffic only from the CloudFront managed prefix list.",
+     "vi": "Tạo lại ALB dạng internet-facing và chỉ cho inbound từ CloudFront managed prefix list."
     },
     {
-     "en": "Change the inbound rule source to 0.0.0.0/0 on TCP 22.",
-     "vi": "Đổi source của inbound rule TCP 22 thành 0.0.0.0/0."
+     "en": "Create a Global Accelerator with the internal ALB as an endpoint and use its static IPs as a custom origin.",
+     "vi": "Tạo Global Accelerator với internal ALB làm endpoint và dùng IP tĩnh của nó làm custom origin."
     },
     {
-     "en": "Upload the laptop's public key to the instance so EC2 Instance Connect can reuse it.",
-     "vi": "Upload public key của laptop lên instance để EC2 Instance Connect dùng lại."
+     "en": "Assign Elastic IP addresses to the instances and add the published CloudFront IP ranges to their security group.",
+     "vi": "Gán Elastic IP cho các instance và thêm dải IP CloudFront đã công bố vào security group của chúng."
     }
    ],
    "a": [
@@ -2180,25 +2180,25 @@
    ],
    "why": [
     {
-     "en": "Correct. Console EC2 Instance Connect connects from the service's per-Region IP range (`com.amazonaws.<region>.ec2-instance-connect` prefix list), so port 22 must be open to that range.",
-     "vi": "Đúng. EC2 Instance Connect trên console kết nối từ dải IP của dịch vụ theo từng region (prefix list `com.amazonaws.<region>.ec2-instance-connect`), nên phải mở port 22 cho dải đó."
+     "en": "Correct: a VPC origin lets CloudFront reach an ALB, NLB or EC2 instance in private subnets, so nothing has to be exposed to the internet.",
+     "vi": "Đúng: VPC origin cho phép CloudFront tới ALB, NLB hoặc EC2 trong private subnet, không phải expose gì ra internet."
     },
     {
-     "en": "Wrong. Security groups are stateful; the missing piece is the inbound rule for the EIC source range.",
-     "vi": "Sai. Security group là stateful; cái thiếu là inbound rule cho dải IP nguồn của EIC."
+     "en": "Wrong: the prefix list restricts access, but an internet-facing ALB violates the security rule.",
+     "vi": "Sai: prefix list giới hạn truy cập, nhưng ALB internet-facing vi phạm quy định bảo mật."
     },
     {
-     "en": "Wrong. It would work but exposes SSH to the whole internet, so it is not the most secure option.",
-     "vi": "Sai. Cách này chạy được nhưng mở SSH cho toàn internet, không phải lựa chọn an toàn nhất."
+     "en": "Wrong: this exposes the application on public static IPs and adds a second service to run; it is not how CloudFront reaches private origins.",
+     "vi": "Sai: app bị expose qua IP tĩnh public và phải vận hành thêm một dịch vụ; đây không phải cách CloudFront tới origin private."
     },
     {
-     "en": "Wrong. EC2 Instance Connect pushes its own one-time key valid for 60 seconds; the problem is the network path.",
-     "vi": "Sai. EC2 Instance Connect tự đẩy một key dùng 1 lần hiệu lực 60 giây; vấn đề nằm ở đường mạng."
+     "en": "Wrong: public instances violate the rule, and maintaining IP ranges by hand is tedious and error-prone.",
+     "vi": "Sai: instance public vi phạm quy định, và tự duy trì dải IP rất rườm rà, dễ sai."
     }
    ],
    "ex": {
-    "en": "SSH works but EC2 Instance Connect fails → the SG allows only your IP; add port 22 from the Region's EC2_INSTANCE_CONNECT range (ip-ranges.json or managed prefix list).",
-    "vi": "SSH được nhưng EC2 Instance Connect lỗi → SG chỉ mở cho IP của bạn; thêm port 22 từ dải EC2_INSTANCE_CONNECT của region (ip-ranges.json hoặc managed prefix list)."
+    "en": "CloudFront in front of an app that must stay in private subnets → VPC origin (ALB, NLB or EC2).",
+    "vi": "CloudFront trước app phải nằm trong private subnet → VPC origin (ALB, NLB hoặc EC2)."
    }
   },
   {

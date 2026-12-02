@@ -808,57 +808,57 @@
   },
   {
    "d": 5,
-   "task": "5.1",
-   "ref": "alb",
+   "task": "5.2",
+   "ref": "cf-caching",
    "type": "single",
    "pick": 1,
    "q": {
-    "en": "A company runs several copies of the same containerized web service on each EC2 instance of an Amazon ECS cluster. Each container is mapped to a random host port so that multiple copies can run on one instance. The company needs a load balancer that spreads HTTP requests across all containers and also routes by URL path to other services. Which solution should a CloudOps engineer choose?",
-    "vi": "Một công ty chạy nhiều bản sao của cùng một web service dạng container trên mỗi EC2 instance của cụm Amazon ECS. Mỗi container được ánh xạ tới một host port ngẫu nhiên để nhiều bản sao chạy được trên một instance. Công ty cần load balancer trải request HTTP qua tất cả container và đồng thời định tuyến theo URL path tới các service khác. CloudOps engineer nên chọn giải pháp nào?"
-   },
-   "ex": {
-    "en": "Containers on random host ports (ECS dynamic port mapping) plus path or host routing → Application Load Balancer.",
-    "vi": "Container trên host port ngẫu nhiên (ECS dynamic port mapping) kèm định tuyến theo path hoặc host → Application Load Balancer."
+    "en": "A company serves product images through CloudFront. The images never vary by user. The CloudFront cache statistics report shows a cache hit rate below 10%, and the origin receives almost every request. Marketing links add unique `utm_*` query strings, and the cache policy includes all query strings and all cookies in the cache key. What should a CloudOps engineer do to raise the cache hit ratio?",
+    "vi": "Một công ty phục vụ ảnh sản phẩm qua CloudFront. Ảnh không bao giờ khác nhau theo user. Report cache statistics của CloudFront cho thấy cache hit rate dưới 10% và origin nhận gần như mọi request. Link marketing thêm query string `utm_*` khác nhau, và cache policy đưa mọi query string và mọi cookie vào cache key. CloudOps engineer nên làm gì để tăng cache hit ratio?"
    },
    "o": [
     {
-     "en": "A Network Load Balancer with one static listener per container port and an Elastic IP address in each Availability Zone.",
-     "vi": "Network Load Balancer với một listener cố định cho mỗi cổng container và một Elastic IP ở mỗi Availability Zone."
+     "en": "Change the cache policy so that query strings and cookies are not included in the cache key.",
+     "vi": "Sửa cache policy để không đưa query string và cookie vào cache key."
     },
     {
-     "en": "A Gateway Load Balancer that sends the HTTP requests to each container's host port using GENEVE encapsulation on port 6081.",
-     "vi": "Gateway Load Balancer gửi request HTTP tới host port của từng container bằng đóng gói GENEVE trên cổng 6081."
+     "en": "Raise the maximum TTL in the cache policy to 1 year so that objects stay cached longer.",
+     "vi": "Tăng maximum TTL trong cache policy lên 1 năm để object nằm trong cache lâu hơn."
     },
     {
-     "en": "An Application Load Balancer whose target groups use ECS dynamic port mapping to register each container's host port.",
-     "vi": "Application Load Balancer có target group dùng ECS dynamic port mapping để đăng ký host port của từng container."
+     "en": "Enable CloudFront additional metrics so that the cache hit rate is measured more accurately.",
+     "vi": "Bật additional metrics của CloudFront để đo cache hit rate chính xác hơn."
     },
     {
-     "en": "A Classic Load Balancer with a listener per container, because only Classic Load Balancers track per-instance host ports.",
-     "vi": "Classic Load Balancer với mỗi container một listener, vì chỉ Classic Load Balancer theo dõi được host port trên từng instance."
-    }
-   ],
-   "why": [
-    {
-     "en": "Ports are random, so static listeners cannot track them, and an NLB cannot route by URL path.",
-     "vi": "Cổng là ngẫu nhiên nên listener cố định không theo kịp, và NLB không thể định tuyến theo URL path."
-    },
-    {
-     "en": "GWLB is for inline network appliances such as firewalls, not for distributing HTTP requests to applications.",
-     "vi": "GWLB dành cho network appliance inline như firewall, không dùng để phân phối request HTTP tới ứng dụng."
-    },
-    {
-     "en": "Correct. ALB supports multiple applications on the same instance through dynamic port mapping and routes by path.",
-     "vi": "Đúng. ALB hỗ trợ nhiều ứng dụng trên cùng instance qua dynamic port mapping và định tuyến theo path."
-    },
-    {
-     "en": "CLB does not support dynamic port mapping or path-based routing, and it is deprecated.",
-     "vi": "CLB không hỗ trợ dynamic port mapping hay định tuyến theo path, và đã deprecated."
+     "en": "Add the `Cache-Control: no-cache` header to the images at the origin to refresh the edge caches.",
+     "vi": "Thêm header `Cache-Control: no-cache` vào ảnh ở origin để làm mới cache ở edge."
     }
    ],
    "a": [
-    2
-   ]
+    0
+   ],
+   "why": [
+    {
+     "en": "Correct: unique query strings and cookies create a different cache key for almost every request; removing values that do not change the content lets requests share cached objects.",
+     "vi": "Đúng: query string và cookie khác nhau tạo cache key khác nhau cho gần như mọi request; bỏ các giá trị không làm đổi nội dung giúp request dùng chung object đã cache."
+    },
+    {
+     "en": "Wrong: a longer TTL does not help when almost every request has a new cache key.",
+     "vi": "Sai: TTL dài hơn không giúp gì khi gần như mọi request có cache key mới."
+    },
+    {
+     "en": "Wrong: better measurement does not change the hit ratio.",
+     "vi": "Sai: đo chính xác hơn không làm thay đổi hit ratio."
+    },
+    {
+     "en": "Wrong: `no-cache` makes edges revalidate with the origin more often, which lowers the hit ratio further.",
+     "vi": "Sai: `no-cache` khiến edge phải hỏi lại origin thường xuyên hơn, càng giảm hit ratio."
+    }
+   ],
+   "ex": {
+    "en": "Low cache hit ratio → put fewer headers, cookies and query strings into the cache key; include only values that really change the response.",
+    "vi": "Cache hit ratio thấp → đưa ít header, cookie, query string vào cache key; chỉ giữ giá trị thực sự làm đổi response."
+   }
   },
   {
    "d": 3,
@@ -926,56 +926,56 @@
   {
    "d": 5,
    "task": "5.1",
-   "ref": "tg-settings",
+   "ref": "cf-origins-security",
    "type": "single",
    "pick": 1,
    "q": {
-    "en": "A company deploys new versions of an API several times a day by replacing the instances of an Auto Scaling group behind an Application Load Balancer. Every API request completes in under 2 seconds. Deployments are slow because each old instance stays in the `draining` state for 5 minutes before it is terminated. How can a CloudOps engineer speed up deployments without dropping in-flight requests?",
-    "vi": "Một công ty triển khai phiên bản API mới nhiều lần mỗi ngày bằng cách thay các instance của Auto Scaling group phía sau Application Load Balancer. Mọi request API hoàn thành dưới 2 giây. Việc triển khai chậm vì mỗi instance cũ ở trạng thái `draining` 5 phút trước khi bị terminate. CloudOps engineer có thể tăng tốc triển khai mà không làm rớt request đang xử lý bằng cách nào?"
-   },
-   "ex": {
-    "en": "Deregistration delay (connection draining): 0–3,600 s, default 300 s, 0 = disabled. Short requests → low value (e.g. 30 s); long uploads → high value.",
-    "vi": "Deregistration delay (connection draining): 0–3,600 s, mặc định 300 s, 0 = tắt. Request ngắn → giá trị thấp (vd 30 s); upload dài → giá trị cao."
+    "en": "A company uses an internet-facing Application Load Balancer as a custom origin for CloudFront and cannot change the origin type this quarter. A security review found that users can bypass CloudFront by calling the ALB's DNS name directly. The ALB security group currently allows HTTPS from 0.0.0.0/0. Which solution blocks direct access with the LEAST ongoing maintenance?",
+    "vi": "Một công ty dùng Application Load Balancer internet-facing làm custom origin của CloudFront và không thể đổi loại origin trong quý này. Đợt review bảo mật phát hiện user có thể bỏ qua CloudFront bằng cách gọi thẳng DNS name của ALB. Security group của ALB hiện cho phép HTTPS từ 0.0.0.0/0. Giải pháp nào chặn truy cập trực tiếp với ít công bảo trì NHẤT?"
    },
    "o": [
     {
-     "en": "Disable slow start on the target group so that the new instances receive their full share immediately.",
-     "vi": "Tắt slow start trên target group để instance mới nhận đủ phần traffic ngay lập tức."
+     "en": "Add the published CloudFront IP ranges to the security group and update them with a weekly script.",
+     "vi": "Thêm dải IP CloudFront đã công bố vào security group và cập nhật bằng script chạy hằng tuần."
     },
     {
-     "en": "Reduce the health check interval so that old instances are marked unhealthy and drained more quickly.",
-     "vi": "Giảm health check interval để instance cũ bị đánh dấu unhealthy và được drain nhanh hơn."
+     "en": "Enable CloudFront geo restriction with an allow list that contains only the company's countries.",
+     "vi": "Bật CloudFront geo restriction với allow list chỉ gồm các quốc gia của công ty."
     },
     {
-     "en": "Set the deregistration delay to 0 seconds to remove connection draining from the target group.",
-     "vi": "Đặt deregistration delay về 0 giây để bỏ connection draining khỏi target group."
+     "en": "Replace the 0.0.0.0/0 rule with a rule that references the `com.amazonaws.global.cloudfront.origin-facing` managed prefix list.",
+     "vi": "Thay rule 0.0.0.0/0 bằng rule tham chiếu managed prefix list `com.amazonaws.global.cloudfront.origin-facing`."
     },
     {
-     "en": "Reduce the deregistration delay of the target group to a short value such as 30 seconds.",
-     "vi": "Giảm deregistration delay của target group xuống giá trị ngắn, ví dụ 30 giây."
-    }
-   ],
-   "why": [
-    {
-     "en": "Slow start affects new targets; the delay here comes from old targets that are draining.",
-     "vi": "Slow start ảnh hưởng target mới; độ trễ ở đây đến từ target cũ đang draining."
-    },
-    {
-     "en": "The old instances are deregistered, not failing; health checks do not shorten the draining period.",
-     "vi": "Instance cũ đang bị deregister chứ không lỗi; health check không rút ngắn thời gian draining."
-    },
-    {
-     "en": "A value of 0 disables draining, so requests still in progress could be cut off.",
-     "vi": "Giá trị 0 tắt draining, nên các request đang xử lý có thể bị cắt ngang."
-    },
-    {
-     "en": "Correct. The default deregistration delay is 300 seconds; for short requests a low value still lets in-flight requests finish while instances leave sooner.",
-     "vi": "Đúng. Deregistration delay mặc định là 300 giây; với request ngắn, giá trị thấp vẫn cho request đang xử lý hoàn thành mà instance rời đi sớm hơn."
+     "en": "Add network ACL rules to the ALB subnets that deny HTTPS from the IP ranges of known attackers.",
+     "vi": "Thêm rule network ACL vào subnet của ALB để chặn HTTPS từ dải IP của các attacker đã biết."
     }
    ],
    "a": [
-    3
-   ]
+    2
+   ],
+   "why": [
+    {
+     "en": "Wrong: it works, but maintaining the IP list with scripts is tedious and error-prone.",
+     "vi": "Sai: chạy được nhưng duy trì danh sách IP bằng script rườm rà và dễ lỗi."
+    },
+    {
+     "en": "Wrong: geo restriction applies only to requests that pass through CloudFront; direct calls to the ALB bypass it.",
+     "vi": "Sai: geo restriction chỉ áp cho request đi qua CloudFront; gọi thẳng ALB thì bỏ qua nó."
+    },
+    {
+     "en": "Correct: the AWS-managed prefix list contains CloudFront's origin-facing IPs and is kept up to date by AWS, so only CloudFront can reach the ALB.",
+     "vi": "Đúng: managed prefix list do AWS quản lý chứa IP origin-facing của CloudFront và được AWS tự cập nhật, nên chỉ CloudFront tới được ALB."
+    },
+    {
+     "en": "Wrong: a deny list of known attackers still allows everyone else to bypass CloudFront.",
+     "vi": "Sai: danh sách chặn attacker đã biết vẫn để mọi người khác bỏ qua CloudFront."
+    }
+   ],
+   "ex": {
+    "en": "Public ALB/EC2 origin → allow only CloudFront in the security group, ideally with the managed prefix list. For new designs, prefer a VPC origin.",
+    "vi": "Origin ALB/EC2 public → security group chỉ cho CloudFront, tốt nhất bằng managed prefix list. Thiết kế mới nên dùng VPC origin."
+   }
   },
   {
    "d": 2,
@@ -1663,66 +1663,66 @@
   },
   {
    "d": 5,
-   "task": "5.3",
-   "ref": "sticky",
+   "task": "5.1",
+   "ref": "global-accelerator",
    "type": "multi",
    "pick": 2,
    "q": {
-    "en": "A TCP service runs behind a Network Load Balancer with a TCP listener, and stickiness is turned on in its target group. Most users work for one large customer and reach the service through that customer's single NAT gateway. Monitoring shows that one target is overloaded while the other targets are almost idle. Which statements explain this imbalance?",
-    "vi": "Một service TCP chạy sau Network Load Balancer với listener TCP, và stickiness được bật trên target group. Phần lớn người dùng làm việc cho một khách hàng lớn và truy cập service qua một NAT gateway duy nhất của khách hàng đó. Monitoring cho thấy một target bị quá tải trong khi các target khác gần như nhàn rỗi. Những phát biểu nào giải thích sự mất cân bằng này?"
-   },
-   "ex": {
-    "en": "NLB stickiness = source IP affinity, no cookie. Many clients behind one NAT share an IP and all land on the same target.",
-    "vi": "Stickiness của NLB = gắn theo source IP, không có cookie. Nhiều client sau một NAT dùng chung IP và cùng rơi vào một target."
+    "en": "An application uses AWS Global Accelerator with endpoint groups in us-east-1 and eu-west-1. Each endpoint group has one Application Load Balancer endpoint. Next weekend, the company must (1) stop sending new traffic to eu-west-1 during a maintenance window, and (2) send about 10% of the us-east-1 traffic to a second, newly added ALB that runs a new version. Which combination of actions meets these requirements?",
+    "vi": "Một ứng dụng dùng AWS Global Accelerator với endpoint group ở us-east-1 và eu-west-1. Mỗi endpoint group có một endpoint Application Load Balancer. Cuối tuần tới công ty phải (1) ngừng gửi traffic mới tới eu-west-1 trong thời gian bảo trì, và (2) gửi khoảng 10% traffic của us-east-1 tới một ALB thứ hai mới thêm chạy phiên bản mới. Kết hợp hành động nào đáp ứng yêu cầu?"
    },
    "o": [
     {
-     "en": "All clients behind the same NAT device share one source IP address, so they all stick to one target.",
-     "vi": "Mọi client sau cùng một thiết bị NAT dùng chung một source IP, nên tất cả bị gắn vào một target."
+     "en": "Set the traffic dial of the eu-west-1 endpoint group to 0%.",
+     "vi": "Đặt traffic dial của endpoint group eu-west-1 về 0%."
     },
     {
-     "en": "The NLB issues an `AWSALB` cookie with a 7-day lifetime that the clients keep sending back to it.",
-     "vi": "NLB phát cookie `AWSALB` có thời hạn 7 ngày mà client cứ gửi lại cho nó."
+     "en": "Change the listener's client affinity to Source IP.",
+     "vi": "Đổi client affinity của listener sang Source IP."
     },
     {
-     "en": "The target group uses the least outstanding requests algorithm, which always favours one target.",
-     "vi": "Target group dùng thuật toán least outstanding requests, vốn luôn ưu tiên một target."
+     "en": "Add the new ALB to the us-east-1 endpoint group and set the endpoint weights to send about 10% of traffic to it.",
+     "vi": "Thêm ALB mới vào endpoint group us-east-1 và đặt endpoint weight để gửi khoảng 10% traffic tới nó."
     },
     {
-     "en": "Cross-zone load balancing is always on for an NLB, which pins all traffic to one Availability Zone.",
-     "vi": "Cross-zone load balancing luôn bật trên NLB, khiến toàn bộ traffic bị gắn vào một Availability Zone."
+     "en": "Configure a port override on the eu-west-1 endpoint group that maps the listener port to an unused port.",
+     "vi": "Cấu hình port override trên endpoint group eu-west-1 để map port listener sang một port không dùng."
     },
     {
-     "en": "Stickiness on an NLB is based on the client's source IP address rather than on a cookie.",
-     "vi": "Stickiness trên NLB dựa vào source IP của client chứ không dựa vào cookie."
-    }
-   ],
-   "why": [
-    {
-     "en": "Correct. Users behind one NAT gateway arrive with the same source IP, so source-IP stickiness sends them all to one target. Turn off stickiness if the application does not need it.",
-     "vi": "Đúng. Người dùng sau một NAT gateway đến với cùng source IP, nên stickiness theo source IP đưa tất cả tới một target. Hãy tắt stickiness nếu ứng dụng không cần."
-    },
-    {
-     "en": "`AWSALB` is the duration-based stickiness cookie of an ALB; an NLB does not use cookies.",
-     "vi": "`AWSALB` là cookie stickiness duration-based của ALB; NLB không dùng cookie."
-    },
-    {
-     "en": "Least outstanding requests is an ALB/CLB algorithm; an NLB uses flow hashing, and it would not concentrate load on one target.",
-     "vi": "Least outstanding requests là thuật toán của ALB/CLB; NLB dùng flow hash, và thuật toán đó cũng không dồn tải vào một target."
-    },
-    {
-     "en": "NLB cross-zone is off by default, and turning it on spreads traffic across AZs instead of pinning it.",
-     "vi": "Cross-zone của NLB mặc định tắt, và bật nó lên sẽ trải traffic qua các AZ chứ không gắn chặt vào một AZ."
-    },
-    {
-     "en": "Correct. NLB stickiness uses no cookie; it keeps a client on the same target by its source IP address.",
-     "vi": "Đúng. Stickiness của NLB không dùng cookie; nó giữ client ở cùng target theo source IP."
+     "en": "Create a second accelerator for the new ALB and give 10% of the clients its static IP addresses.",
+     "vi": "Tạo accelerator thứ hai cho ALB mới và đưa IP tĩnh của nó cho 10% client."
     }
    ],
    "a": [
     0,
-    4
-   ]
+    2
+   ],
+   "why": [
+    {
+     "en": "Correct: the traffic dial controls the percentage of traffic an endpoint group (Region) receives; 0% drains the Region for maintenance.",
+     "vi": "Đúng: traffic dial điều chỉnh % traffic vào một endpoint group (region); 0% rút traffic khỏi region để bảo trì."
+    },
+    {
+     "en": "Wrong: client affinity keeps a client on the same endpoint; it does not move or split traffic.",
+     "vi": "Sai: client affinity giữ client ở cùng endpoint, không chuyển hay chia traffic."
+    },
+    {
+     "en": "Correct: endpoint weights split traffic between endpoints inside one endpoint group.",
+     "vi": "Đúng: endpoint weight chia traffic giữa các endpoint trong cùng một endpoint group."
+    },
+    {
+     "en": "Wrong: sending traffic to an unused port makes requests fail instead of moving them to another Region.",
+     "vi": "Sai: chuyển traffic sang port không dùng làm request lỗi thay vì chuyển sang region khác."
+    },
+    {
+     "en": "Wrong: a second set of static IPs requires client changes and gives no controlled percentage split.",
+     "vi": "Sai: bộ IP tĩnh thứ hai buộc client phải đổi cấu hình và không chia được theo % có kiểm soát."
+    }
+   ],
+   "ex": {
+    "en": "Global Accelerator: traffic dial = % of traffic per Region (endpoint group); endpoint weight = split between endpoints in one group.",
+    "vi": "Global Accelerator: traffic dial = % traffic theo region (endpoint group); endpoint weight = chia traffic giữa các endpoint trong một group."
+   }
   },
   {
    "d": 4,
@@ -3239,56 +3239,56 @@
   {
    "d": 5,
    "task": "5.3",
-   "ref": "elb-monitoring",
+   "ref": "cf-logs",
    "type": "single",
    "pick": 1,
    "q": {
-    "en": "Users report that some requests to an application behind an Application Load Balancer are slow. A CloudOps engineer has ALB access logs in Amazon S3 and application logs from the EC2 targets. The engineer needs to match a specific slow request in the access logs to the corresponding entries in the application logs. What should the engineer use?",
-    "vi": "Người dùng báo rằng một số request tới ứng dụng phía sau Application Load Balancer bị chậm. CloudOps engineer có ALB access log trong Amazon S3 và log ứng dụng từ các EC2 target. Engineer cần khớp một request chậm cụ thể trong access log với các dòng tương ứng trong log ứng dụng. Engineer nên dùng gì?"
-   },
-   "ex": {
-    "en": "Request tracing on ALB: the `X-Amzn-Trace-Id` header identifies each request and appears in access logs. Client IP comes from `X-Forwarded-For`.",
-    "vi": "Request tracing trên ALB: header `X-Amzn-Trace-Id` định danh từng request và có trong access log. IP client lấy từ `X-Forwarded-For`."
+    "en": "A deployment pipeline publishes a new `config.json` to an S3 origin. For about a minute during each deployment the file does not exist. Users who request it in that minute receive HTTP 404, and they keep receiving 404 for 15 minutes even after the file is back. The distribution has a custom error response for 404 that does not return a custom error page. What should a CloudOps engineer do to shorten the outage with the LEAST effort?",
+    "vi": "Một pipeline triển khai đẩy `config.json` mới lên origin S3. Trong khoảng một phút mỗi lần triển khai, file không tồn tại. User gọi file trong phút đó nhận HTTP 404, và tiếp tục nhận 404 suốt 15 phút dù file đã có lại. Distribution có custom error response cho 404 nhưng không trả custom error page. CloudOps engineer nên làm gì để rút ngắn sự cố với ít công sức NHẤT?"
    },
    "o": [
     {
-     "en": "The AWS X-Ray service map, because the ALB automatically sends a trace segment for each request to X-Ray.",
-     "vi": "Service map của AWS X-Ray, vì ALB tự động gửi trace segment cho mỗi request tới X-Ray."
+     "en": "Enable Origin Shield so that the edge locations check the origin more often for the file.",
+     "vi": "Bật Origin Shield để các edge location kiểm tra file ở origin thường xuyên hơn."
     },
     {
-     "en": "The `X-Amzn-Trace-Id` header that the ALB adds to each request, logged by the application and recorded in the access logs.",
-     "vi": "Header `X-Amzn-Trace-Id` mà ALB thêm vào mỗi request, được ứng dụng ghi log và có trong access log."
+     "en": "Lower the error caching minimum TTL for the 404 custom error response.",
+     "vi": "Giảm error caching minimum TTL của custom error response cho 404."
     },
     {
-     "en": "The `AWSALB` cookie, because the ALB writes the cookie value into every access log entry for each request.",
-     "vi": "Cookie `AWSALB`, vì ALB ghi giá trị cookie vào mọi dòng access log cho mỗi request."
+     "en": "Lower the default TTL in the cache policy so that `config.json` is cached for a shorter time.",
+     "vi": "Giảm default TTL trong cache policy để `config.json` được cache ngắn hơn."
     },
     {
-     "en": "The `X-Forwarded-For` header, because its value uniquely identifies a single request across the access and application logs.",
-     "vi": "Header `X-Forwarded-For`, vì giá trị của nó xác định duy nhất một request giữa access log và log ứng dụng."
-    }
-   ],
-   "why": [
-    {
-     "en": "The ALB does not send data to X-Ray and does not appear as a node on the service map.",
-     "vi": "ALB không gửi dữ liệu tới X-Ray và không xuất hiện như một node trên service map."
-    },
-    {
-     "en": "Correct. The ALB adds or updates `X-Amzn-Trace-Id` on every request and writes it to the access logs, so it can correlate one request across logs.",
-     "vi": "Đúng. ALB thêm hoặc cập nhật `X-Amzn-Trace-Id` trên mọi request và ghi vào access log, nên dùng được để liên kết một request giữa các log."
-    },
-    {
-     "en": "`AWSALB` is a stickiness cookie shared by many requests of a client and exists only when stickiness is enabled.",
-     "vi": "`AWSALB` là cookie stickiness dùng chung cho nhiều request của một client và chỉ có khi bật stickiness."
-    },
-    {
-     "en": "`X-Forwarded-For` carries the client IP, which is shared by all requests from that client, so it does not identify one request.",
-     "vi": "`X-Forwarded-For` chứa IP client, vốn chung cho mọi request của client đó, nên không xác định được một request."
+     "en": "Enable standard logging to find which edge locations served the 404 responses.",
+     "vi": "Bật standard logging để tìm edge location nào đã trả response 404."
     }
    ],
    "a": [
     1
-   ]
+   ],
+   "why": [
+    {
+     "en": "Wrong: Origin Shield adds a cache layer; it does not change how long error responses are cached.",
+     "vi": "Sai: Origin Shield thêm lớp cache, không đổi thời gian cache response lỗi."
+    },
+    {
+     "en": "Correct: CloudFront caches 4xx/5xx responses from the origin; the error caching minimum TTL for 404 (15 minutes here) controls how long the cached error is served.",
+     "vi": "Đúng: CloudFront cache response 4xx/5xx từ origin; error caching minimum TTL của 404 (ở đây 15 phút) quyết định lỗi đã cache được trả trong bao lâu."
+    },
+    {
+     "en": "Wrong: the cache policy TTL applies to successful responses; the cached 404 follows the error caching TTL.",
+     "vi": "Sai: TTL của cache policy áp cho response thành công; 404 đã cache theo error caching TTL."
+    },
+    {
+     "en": "Wrong: logs help analysis but do not shorten how long the error is cached.",
+     "vi": "Sai: log giúp phân tích nhưng không rút ngắn thời gian lỗi bị cache."
+    }
+   ],
+   "ex": {
+    "en": "CloudFront also caches 4xx/5xx errors from the origin (default error caching minimum TTL 10 seconds). Long-lasting errors after the origin recovers → check the error caching TTL.",
+    "vi": "CloudFront cũng cache lỗi 4xx/5xx từ origin (error caching minimum TTL mặc định 10 giây). Lỗi kéo dài sau khi origin đã ổn → kiểm tra error caching TTL."
+   }
   },
   {
    "d": 1,

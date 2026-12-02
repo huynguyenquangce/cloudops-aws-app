@@ -59,6 +59,7 @@ ICONS = {
     "glue": "architecture-service/AWSGlue.svg",
     "apigateway": "architecture-service/AmazonAPIGateway.svg",
     "cloudfront": "architecture-service/AmazonCloudFront.svg",
+    "globalaccelerator": "architecture-service/AWSGlobalAccelerator.svg",
     "kinesis": "architecture-service/AmazonKinesisDataStreams.svg",
     "stepfunctions": "architecture-service/AWSStepFunctions.svg",
     "fsx": "architecture-service/AmazonFSx.svg",

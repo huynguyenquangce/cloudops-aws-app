@@ -565,66 +565,66 @@
   },
   {
    "d": 5,
-   "task": "5.3",
-   "ref": "ssm-overview",
+   "task": "5.2",
+   "ref": "cf-logs",
    "type": "multi",
    "pick": 2,
    "q": {
-    "en": "A company launched EC2 instances from a custom Amazon Linux AMI that includes the SSM Agent. The instances are in private subnets of a VPC that has no internet gateway and no NAT gateway, and they were launched without an instance profile. Security policy forbids any internet access. The instances do not appear in Fleet Manager, and Session Manager cannot connect to them. Which actions should a CloudOps engineer take?",
-    "vi": "Một công ty khởi chạy các EC2 instance từ một Amazon Linux AMI tùy chỉnh có sẵn SSM Agent. Các instance nằm trong private subnet của một VPC không có internet gateway và NAT gateway, và được khởi chạy không kèm instance profile. Chính sách bảo mật cấm mọi truy cập internet. Các instance không xuất hiện trong Fleet Manager và Session Manager không kết nối được. CloudOps engineer nên thực hiện những hành động nào?"
-   },
-   "ex": {
-    "en": "An instance missing from Fleet Manager usually lacks a running agent or the `AmazonSSMManagedInstanceCore` role — and the agent must be able to reach the service outbound (internet/NAT or Systems Manager interface endpoints). (Extra note: endpoint names per AWS docs.)",
-    "vi": "Instance không có trong Fleet Manager thường do agent không chạy hoặc thiếu role `AmazonSSMManagedInstanceCore` — và agent phải đi ra được dịch vụ (internet/NAT hoặc interface endpoint của Systems Manager). (Ghi chú thêm: tên endpoint theo AWS docs.)"
+    "en": "An audit team needs a record of every request that reaches three CloudFront distributions, including the date, time, path, HTTP status code and user agent. The team wants to run SQL queries on the records occasionally, and a delay of several minutes is acceptable. The records must be kept in one place, separate from the content that the distributions serve. Which combination of steps meets these requirements in the MOST cost-effective way?",
+    "vi": "Nhóm audit cần bản ghi của mọi request tới ba CloudFront distribution, gồm ngày, giờ, path, HTTP status code và user agent. Nhóm muốn thỉnh thoảng chạy truy vấn SQL trên các bản ghi, và chấp nhận trễ vài phút. Các bản ghi phải được lưu tập trung một chỗ, tách khỏi nội dung mà các distribution phục vụ. Kết hợp các bước nào đáp ứng yêu cầu theo cách TIẾT KIỆM CHI PHÍ NHẤT?"
    },
    "o": [
     {
-     "en": "Create an S3 gateway endpoint so that the SSM Agent can reach the Systems Manager service through Amazon S3.",
-     "vi": "Tạo S3 gateway endpoint để SSM Agent tới được dịch vụ Systems Manager thông qua Amazon S3."
+     "en": "Enable standard logging on each distribution to one dedicated logging bucket, using a different log prefix for each distribution.",
+     "vi": "Bật standard logging trên từng distribution vào một logging bucket riêng, dùng log prefix khác nhau cho mỗi distribution."
     },
     {
-     "en": "Add an inbound rule allowing TCP 22 from the VPC CIDR to the instances' security group.",
-     "vi": "Thêm inbound rule cho phép TCP 22 từ CIDR của VPC vào security group của các instance."
+     "en": "Configure real-time logs for each distribution and send them to Amazon Kinesis Data Streams.",
+     "vi": "Cấu hình real-time logs cho từng distribution và gửi vào Amazon Kinesis Data Streams."
     },
     {
-     "en": "Create interface VPC endpoints for Systems Manager, such as `ssm` and `ssmmessages`, whose security group allows HTTPS from the instances.",
-     "vi": "Tạo interface VPC endpoint cho Systems Manager, như `ssm` và `ssmmessages`, với security group cho phép HTTPS từ các instance."
+     "en": "Use Amazon Athena to query the log files in the logging bucket.",
+     "vi": "Dùng Amazon Athena để truy vấn các file log trong logging bucket."
     },
     {
-     "en": "Create an EC2 Instance Connect Endpoint in the private subnet and register it with Systems Manager.",
-     "vi": "Tạo EC2 Instance Connect Endpoint trong private subnet và đăng ký nó với Systems Manager."
+     "en": "Enable standard logging on each distribution and write the logs into the origin bucket of that distribution.",
+     "vi": "Bật standard logging trên từng distribution và ghi log vào chính origin bucket của distribution đó."
     },
     {
-     "en": "Attach an IAM instance profile that includes the `AmazonSSMManagedInstanceCore` policy.",
-     "vi": "Gắn IAM instance profile có policy `AmazonSSMManagedInstanceCore`."
-    }
-   ],
-   "why": [
-    {
-     "en": "A gateway endpoint only reaches S3 (and DynamoDB); the Systems Manager API is a different service that needs its own interface endpoints.",
-     "vi": "Gateway endpoint chỉ tới được S3 (và DynamoDB); Systems Manager API là dịch vụ khác, cần interface endpoint riêng."
-    },
-    {
-     "en": "Session Manager needs no inbound ports; the agent initiates all connections outbound.",
-     "vi": "Session Manager không cần mở cổng inbound nào; agent khởi tạo mọi kết nối theo chiều outbound."
-    },
-    {
-     "en": "Correct. The agent connects out to the Systems Manager service over HTTPS; with no internet path, interface endpoints provide that path privately.",
-     "vi": "Đúng. Agent kết nối ra dịch vụ Systems Manager qua HTTPS; khi không có đường ra internet, interface endpoint cung cấp đường đi đó một cách private."
-    },
-    {
-     "en": "An EC2 Instance Connect Endpoint provides SSH access; it does not give the SSM Agent a path to the Systems Manager service.",
-     "vi": "EC2 Instance Connect Endpoint cung cấp truy cập SSH; nó không tạo đường đi cho SSM Agent tới dịch vụ Systems Manager."
-    },
-    {
-     "en": "Correct. Without an IAM role, the agent cannot authenticate to Systems Manager, so the instance is never registered as a managed node.",
-     "vi": "Đúng. Không có IAM role, agent không xác thực được với Systems Manager nên instance không bao giờ được đăng ký thành managed node."
+     "en": "Export the CloudFront Popular objects and Viewers reports every day and load them into a database.",
+     "vi": "Export report Popular objects và Viewers của CloudFront mỗi ngày rồi nạp vào database."
     }
    ],
    "a": [
-    2,
-    4
-   ]
+    0,
+    2
+   ],
+   "why": [
+    {
+     "en": "Correct: standard logging records every request; one shared logging bucket with a prefix per distribution keeps the logs organized.",
+     "vi": "Đúng: standard logging ghi mọi request; một logging bucket dùng chung với prefix cho mỗi distribution giúp log gọn gàng."
+    },
+    {
+     "en": "Wrong: real-time logs deliver within seconds at extra cost, which the requirements do not need.",
+     "vi": "Sai: real-time logs giao trong vài giây với chi phí thêm, yêu cầu không cần điều đó."
+    },
+    {
+     "en": "Correct: Athena runs SQL directly on the log files in S3 and charges only for the queries that run.",
+     "vi": "Đúng: Athena chạy SQL trực tiếp trên file log ở S3 và chỉ tính phí theo truy vấn."
+    },
+    {
+     "en": "Wrong: logs would be spread across the origin buckets and mixed with the served content; the logging bucket should be separate from the origin bucket.",
+     "vi": "Sai: log bị rải ra các origin bucket và lẫn với nội dung được phục vụ; logging bucket nên tách khỏi origin bucket."
+    },
+    {
+     "en": "Wrong: reports are aggregated statistics, not a record of every individual request.",
+     "vi": "Sai: report là số liệu tổng hợp, không phải bản ghi từng request."
+    }
+   ],
+   "ex": {
+    "en": "Per-request CloudFront records → standard logging to a separate S3 bucket (prefix per distribution) + Athena. Seconds-level delivery → real-time logs to Kinesis Data Streams.",
+    "vi": "Bản ghi từng request của CloudFront → standard logging vào S3 bucket riêng (prefix theo distribution) + Athena. Cần giao trong vài giây → real-time logs vào Kinesis Data Streams."
+   }
   },
   {
    "d": 3,
@@ -3140,56 +3140,56 @@
   {
    "d": 5,
    "task": "5.3",
-   "ref": "alb",
+   "ref": "cloudfront",
    "type": "single",
    "pick": 1,
    "q": {
-    "en": "An Application Load Balancer listener has these rules: priority 1 — path `/*` forwards to the web target group; priority 10 — path `/api/*` forwards to the API target group; the default rule returns a fixed 404 response. Developers report that the API target group never receives any requests. What should a CloudOps engineer do?",
-    "vi": "Listener của một Application Load Balancer có các rule: priority 1 — path `/*` forward tới target group web; priority 10 — path `/api/*` forward tới target group API; default rule trả về fixed response 404. Developer báo rằng target group API không bao giờ nhận được request nào. CloudOps engineer nên làm gì?"
-   },
-   "ex": {
-    "en": "ALB listener rules are processed by priority (1 = highest, up to 50,000); the first match wins and the default rule is evaluated last. Put specific paths before catch-all rules.",
-    "vi": "Listener rule của ALB được xử lý theo priority (1 = cao nhất, tới 50,000); rule khớp đầu tiên thắng và default rule được đánh giá cuối. Đặt path cụ thể trước rule bắt-tất-cả."
+    "en": "A company hosts a static website in a private S3 bucket behind a CloudFront distribution that uses OAC. Requests to `https://d111111abcdef8.cloudfront.net/index.html` load the home page correctly. Requests to `https://d111111abcdef8.cloudfront.net/` return an AccessDenied error. What should a CloudOps engineer do to fix this?",
+    "vi": "Một công ty host website tĩnh trong S3 bucket private sau CloudFront distribution dùng OAC. Request tới `https://d111111abcdef8.cloudfront.net/index.html` hiển thị trang chủ đúng. Request tới `https://d111111abcdef8.cloudfront.net/` trả lỗi AccessDenied. CloudOps engineer nên làm gì để sửa?"
    },
    "o": [
     {
-     "en": "Add an HTTP header condition to the `/api/*` rule, because more specific rules always take precedence over broader ones.",
-     "vi": "Thêm điều kiện HTTP header vào rule `/api/*`, vì rule cụ thể hơn luôn được ưu tiên hơn rule tổng quát."
+     "en": "Enable static website hosting on the bucket and keep the OAC on the origin.",
+     "vi": "Bật static website hosting trên bucket và giữ OAC trên origin."
     },
     {
-     "en": "Change the priority of the `/api/*` rule to a lower number than the `/*` rule so that it is evaluated first.",
-     "vi": "Đổi priority của rule `/api/*` thành số nhỏ hơn rule `/*` để nó được đánh giá trước."
+     "en": "Turn off S3 Block Public Access so that the root of the bucket can be listed.",
+     "vi": "Tắt S3 Block Public Access để có thể liệt kê thư mục gốc của bucket."
     },
     {
-     "en": "Enable stickiness on the API target group so that requests already sent to the web target group move over to it.",
-     "vi": "Bật stickiness trên target group API để các request đã gửi tới target group web chuyển sang nó."
+     "en": "Create an invalidation for `/` so that the edge locations fetch the home page again.",
+     "vi": "Tạo invalidation cho `/` để các edge location lấy lại trang chủ."
     },
     {
-     "en": "Move the `/api/*` condition into the default rule, because the default rule is always evaluated before the other rules.",
-     "vi": "Chuyển điều kiện `/api/*` vào default rule, vì default rule luôn được đánh giá trước các rule khác."
-    }
-   ],
-   "why": [
-    {
-     "en": "The ALB does not rank rules by specificity; only the priority number decides the order, so `/*` would still match first.",
-     "vi": "ALB không xếp hạng rule theo mức độ cụ thể; chỉ số priority quyết định thứ tự, nên `/*` vẫn khớp trước."
-    },
-    {
-     "en": "Correct. Rules are evaluated in priority order starting from the lowest number; `/*` matches every request first, so `/api/*` must have a lower number.",
-     "vi": "Đúng. Rule được đánh giá theo thứ tự priority từ số nhỏ nhất; `/*` khớp mọi request trước, nên `/api/*` phải có số nhỏ hơn."
-    },
-    {
-     "en": "Stickiness works within a target group after the rule has chosen it; it cannot override listener rule order.",
-     "vi": "Stickiness hoạt động bên trong target group sau khi rule đã chọn nó; nó không thể thay đổi thứ tự listener rule."
-    },
-    {
-     "en": "The default rule is always evaluated last and cannot have conditions.",
-     "vi": "Default rule luôn được đánh giá cuối cùng và không thể có điều kiện."
+     "en": "Set the distribution's default root object to `index.html`.",
+     "vi": "Đặt default root object của distribution là `index.html`."
     }
    ],
    "a": [
-    1
-   ]
+    3
+   ],
+   "why": [
+    {
+     "en": "Wrong: website hosting does not change how the S3 REST origin handles `/`, and the website endpoint cannot use OAC.",
+     "vi": "Sai: website hosting không đổi cách S3 REST origin xử lý `/`, và website endpoint không dùng được OAC."
+    },
+    {
+     "en": "Wrong: making the bucket public breaks the design and is not needed; the problem is which object `/` maps to.",
+     "vi": "Sai: public bucket phá vỡ thiết kế và không cần thiết; vấn đề là `/` trỏ tới object nào."
+    },
+    {
+     "en": "Wrong: the error is not stale content; without a default root object every request for `/` still fails.",
+     "vi": "Sai: lỗi không phải do nội dung cũ; không có default root object thì request tới `/` vẫn lỗi."
+    },
+    {
+     "en": "Correct: the default root object tells CloudFront which object to return when a viewer requests the root URL.",
+     "vi": "Đúng: default root object cho CloudFront biết trả object nào khi viewer gọi URL gốc."
+    }
+   ],
+   "ex": {
+    "en": "Object paths work but the bare domain returns AccessDenied → set the default root object (for example `index.html`).",
+    "vi": "Path của object chạy nhưng domain gốc trả AccessDenied → đặt default root object (vd `index.html`)."
+   }
   },
   {
    "d": 2,
@@ -3427,57 +3427,57 @@
   },
   {
    "d": 5,
-   "task": "5.1",
-   "ref": "s3-vpc-endpoints",
+   "task": "5.2",
+   "ref": "cf-caching",
    "type": "single",
    "pick": 1,
    "q": {
-    "en": "VPC A has an S3 gateway endpoint that its private instances use to reach Amazon S3. VPC B is connected to VPC A through VPC peering. Instances in a private subnet of VPC B, which has no NAT gateway, must also access S3 in the same Region privately, but their requests to S3 time out. What is the MOST cost-effective solution?",
-    "vi": "VPC A có một S3 gateway endpoint mà các private instance dùng để truy cập Amazon S3. VPC B kết nối với VPC A qua VPC peering. Các instance trong private subnet của VPC B (không có NAT gateway) cũng phải truy cập S3 cùng Region một cách private, nhưng request tới S3 bị timeout. Giải pháp nào TIẾT KIỆM CHI PHÍ NHẤT?"
-   },
-   "ex": {
-    "en": "Gateway endpoints (S3, DynamoDB) are free but serve only resources in their own VPC. Each VPC needs its own gateway endpoint; peered VPCs and on-premises networks need an interface endpoint instead.",
-    "vi": "Gateway endpoint (S3, DynamoDB) miễn phí nhưng chỉ phục vụ tài nguyên trong chính VPC đó. Mỗi VPC cần gateway endpoint riêng; VPC peering và on-premises phải dùng interface endpoint."
+    "en": "A company releases a new 2 GB game patch through CloudFront with a custom origin running on EC2 instances in one Region. At launch, the origin is overloaded because many edge locations around the world request the same new file from the origin at the same time. The company wants to reduce the load on the origin with the LEAST operational overhead. What should a CloudOps engineer do?",
+    "vi": "Một công ty phát hành bản patch game 2 GB qua CloudFront với custom origin chạy trên EC2 ở một region. Lúc ra mắt, origin bị quá tải vì nhiều edge location khắp thế giới cùng lúc yêu cầu cùng một file mới từ origin. Công ty muốn giảm tải cho origin với chi phí vận hành THẤP NHẤT. CloudOps engineer nên làm gì?"
    },
    "o": [
     {
-     "en": "Create an S3 gateway endpoint in VPC B and associate it with the route tables of VPC B's private subnets.",
-     "vi": "Tạo một S3 gateway endpoint trong VPC B và gắn nó với route table của các private subnet trong VPC B."
+     "en": "Create an invalidation for `/*` so that the edge locations stop requesting the file from the origin.",
+     "vi": "Tạo invalidation `/*` để các edge location ngừng yêu cầu file từ origin."
     },
     {
-     "en": "Edit the gateway endpoint policy in VPC A to allow requests that originate from the CIDR block of VPC B.",
-     "vi": "Sửa endpoint policy của gateway endpoint trong VPC A để cho phép request xuất phát từ CIDR của VPC B."
+     "en": "Enable Origin Shield on the origin in the Region closest to the EC2 instances.",
+     "vi": "Bật Origin Shield cho origin ở region gần các EC2 instance nhất."
     },
     {
-     "en": "Add a route in VPC B's route tables that sends the S3 prefix list to the peering connection with VPC A.",
-     "vi": "Thêm route trong route table của VPC B gửi S3 prefix list tới peering connection với VPC A."
+     "en": "Add all request headers to the cache key so that CloudFront stores a separate copy for each client.",
+     "vi": "Thêm mọi request header vào cache key để CloudFront lưu bản riêng cho từng client."
     },
     {
-     "en": "Create a NAT gateway in a public subnet of VPC A and route VPC B's S3 traffic to it through the peering connection.",
-     "vi": "Tạo NAT gateway trong public subnet của VPC A và định tuyến traffic S3 của VPC B tới đó qua peering connection."
-    }
-   ],
-   "why": [
-    {
-     "en": "Correct. A gateway endpoint can only be used by resources in its own VPC; a gateway endpoint in VPC B is free and keeps traffic private.",
-     "vi": "Đúng. Gateway endpoint chỉ dùng được bởi tài nguyên trong chính VPC của nó; gateway endpoint trong VPC B miễn phí và giữ traffic private."
-    },
-    {
-     "en": "The problem is reachability, not permission: VPC B's traffic can never reach VPC A's gateway endpoint, whatever the policy says.",
-     "vi": "Vấn đề là khả năng kết nối chứ không phải quyền: traffic từ VPC B không bao giờ tới được gateway endpoint của VPC A, dù policy ghi gì."
-    },
-    {
-     "en": "Gateway endpoint connections cannot be extended out of a VPC, so traffic arriving over peering cannot use VPC A's endpoint.",
-     "vi": "Kết nối qua gateway endpoint không thể mở rộng ra ngoài VPC, nên traffic đến qua peering không dùng được endpoint của VPC A."
-    },
-    {
-     "en": "VPC peering does not support this kind of transit routing, and a NAT gateway would add hourly and data processing charges and use the internet.",
-     "vi": "VPC peering không hỗ trợ kiểu định tuyến trung chuyển này, và NAT gateway còn tốn phí theo giờ, phí xử lý dữ liệu và đi qua internet."
+     "en": "Replace CloudFront with Global Accelerator so that clients reach the origin over the AWS network.",
+     "vi": "Thay CloudFront bằng Global Accelerator để client tới origin qua mạng AWS."
     }
    ],
    "a": [
-    0
-   ]
+    1
+   ],
+   "why": [
+    {
+     "en": "Wrong: an invalidation removes cached copies, which causes even more requests to the origin.",
+     "vi": "Sai: invalidation xoá bản cache, khiến origin bị gọi còn nhiều hơn."
+    },
+    {
+     "en": "Correct: Origin Shield adds a caching layer in front of the origin, so the file is fetched from the origin once and other edges get it from the shield.",
+     "vi": "Đúng: Origin Shield thêm một lớp cache trước origin, file chỉ lấy từ origin một lần, các edge khác lấy từ shield."
+    },
+    {
+     "en": "Wrong: more values in the cache key lower the cache hit ratio and increase origin requests.",
+     "vi": "Sai: thêm giá trị vào cache key làm giảm cache hit ratio và tăng request về origin."
+    },
+    {
+     "en": "Wrong: Global Accelerator does not cache, so every download would reach the origin.",
+     "vi": "Sai: Global Accelerator không cache nên mọi lượt tải đều tới origin."
+    }
+   ],
+   "ex": {
+    "en": "Origin overloaded because many edges request the same object → Origin Shield (a cache for the caches), enabled as a setting on the origin.",
+    "vi": "Origin quá tải vì nhiều edge cùng yêu cầu một object → Origin Shield (cache cho cache), bật bằng một setting trên origin."
+   }
   },
   {
    "d": 1,
@@ -3536,56 +3536,56 @@
   {
    "d": 5,
    "task": "5.3",
-   "ref": "connect",
+   "ref": "cf-logs",
    "type": "single",
    "pick": 1,
    "q": {
-    "en": "A CloudOps engineer created an EC2 Instance Connect Endpoint in a private subnet. The private instances' security group allows inbound TCP 22 from the endpoint's security group, and connections worked. To follow a least-privilege standard, a colleague then edited the endpoint's security group so that it has no inbound rules and a single outbound rule allowing TCP 443 to 0.0.0.0/0. Connections through the endpoint now fail. What should the engineer do?",
-    "vi": "Một CloudOps engineer đã tạo EC2 Instance Connect Endpoint trong private subnet. Security group của các private instance cho phép inbound TCP 22 từ security group của endpoint, và kết nối hoạt động. Để tuân thủ least privilege, một đồng nghiệp sửa security group của endpoint thành không có inbound rule và chỉ một outbound rule cho phép TCP 443 tới 0.0.0.0/0. Giờ kết nối qua endpoint thất bại. Engineer nên làm gì?"
-   },
-   "ex": {
-    "en": "EC2 Instance Connect Endpoint: endpoint SG needs outbound TCP 22 to the instances; instance SG needs inbound TCP 22 from the endpoint SG.",
-    "vi": "EC2 Instance Connect Endpoint: SG của endpoint cần outbound TCP 22 tới instance; SG của instance cần inbound TCP 22 từ SG của endpoint."
+    "en": "A company replaced its CloudFront distribution with a new one and pointed the new distribution at the same private S3 bucket through a new OAC. The old distribution was deleted. Every request through the new distribution now returns HTTP 403, although the objects exist in the bucket and the old distribution worked. What is the MOST likely cause?",
+    "vi": "Một công ty thay CloudFront distribution cũ bằng một distribution mới và trỏ distribution mới tới cùng S3 bucket private qua một OAC mới. Distribution cũ đã bị xoá. Giờ mọi request qua distribution mới đều trả HTTP 403, dù object vẫn có trong bucket và distribution cũ từng chạy bình thường. Nguyên nhân KHẢ DĨ NHẤT là gì?"
    },
    "o": [
     {
-     "en": "Add an inbound rule to the instances' security group that allows TCP 22 from the Region's EC2 Instance Connect prefix list.",
-     "vi": "Thêm inbound rule vào security group của instance cho phép TCP 22 từ prefix list EC2 Instance Connect của Region."
+     "en": "The distribution has no default root object, so CloudFront cannot find any object in the bucket.",
+     "vi": "Distribution chưa có default root object nên CloudFront không tìm thấy object nào trong bucket."
     },
     {
-     "en": "Attach an Elastic IP address to the endpoint and add a route to an internet gateway in the private subnet's route table.",
-     "vi": "Gắn Elastic IP cho endpoint và thêm route tới internet gateway trong route table của private subnet."
+     "en": "CloudFront cached the 403 responses from the old distribution and keeps serving them to viewers.",
+     "vi": "CloudFront đã cache các response 403 từ distribution cũ và tiếp tục trả cho viewer."
     },
     {
-     "en": "Add an inbound rule to the endpoint's security group that allows TCP 22 from the instances' security group.",
-     "vi": "Thêm inbound rule vào security group của endpoint cho phép TCP 22 từ security group của các instance."
+     "en": "The bucket policy still allows only the old distribution's ARN, so S3 denies requests from the new one.",
+     "vi": "Bucket policy vẫn chỉ cho phép ARN của distribution cũ nên S3 từ chối request từ distribution mới."
     },
     {
-     "en": "Add an outbound rule to the endpoint's security group that allows TCP 22 to the instances' security group.",
-     "vi": "Thêm outbound rule vào security group của endpoint cho phép TCP 22 tới security group của các instance."
-    }
-   ],
-   "why": [
-    {
-     "en": "That rule is for console EC2 Instance Connect to public instances; with an endpoint the traffic comes from the endpoint, which is already allowed.",
-     "vi": "Rule đó dành cho EC2 Instance Connect từ console tới instance public; với endpoint, traffic đến từ endpoint vốn đã được cho phép."
-    },
-    {
-     "en": "An EC2 Instance Connect Endpoint exists precisely so that private instances can be reached without internet routes or public IPs.",
-     "vi": "EC2 Instance Connect Endpoint tồn tại chính là để truy cập instance private mà không cần route internet hay public IP."
-    },
-    {
-     "en": "The instances do not initiate connections to the endpoint; the endpoint connects out to them.",
-     "vi": "Instance không khởi tạo kết nối tới endpoint; chính endpoint kết nối ra tới instance."
-    },
-    {
-     "en": "Correct. The endpoint opens SSH connections to the instances, so its security group needs outbound TCP 22 to the targets.",
-     "vi": "Đúng. Endpoint mở kết nối SSH tới instance, nên security group của nó cần outbound TCP 22 tới các target."
+     "en": "The objects were uploaded before the OAC was created, so they must be copied again to become readable.",
+     "vi": "Object được upload trước khi tạo OAC nên phải copy lại thì mới đọc được."
     }
    ],
    "a": [
-    3
-   ]
+    2
+   ],
+   "why": [
+    {
+     "en": "Wrong: a missing default root object affects only requests for `/`, not requests for object paths.",
+     "vi": "Sai: thiếu default root object chỉ ảnh hưởng request tới `/`, không ảnh hưởng request tới path của object."
+    },
+    {
+     "en": "Wrong: each distribution has its own cache; the new distribution never cached responses from the old one.",
+     "vi": "Sai: mỗi distribution có cache riêng; distribution mới chưa từng cache response của distribution cũ."
+    },
+    {
+     "en": "Correct: a 403 with an S3 origin points to access; the OAC bucket policy is scoped to a distribution ARN and must be updated for the new distribution.",
+     "vi": "Đúng: 403 với origin S3 là vấn đề quyền; bucket policy của OAC gắn với ARN của distribution nên phải cập nhật cho distribution mới."
+    },
+    {
+     "en": "Wrong: OAC access is controlled by the bucket policy, not by when objects were uploaded.",
+     "vi": "Sai: quyền truy cập của OAC do bucket policy quyết định, không phụ thuộc thời điểm upload object."
+    }
+   ],
+   "ex": {
+    "en": "403 through CloudFront with an S3 origin → check OAC and the bucket policy (does it allow this distribution's ARN?). 404 → the object does not exist.",
+    "vi": "403 qua CloudFront với origin S3 → kiểm tra OAC và bucket policy (có cho phép ARN của distribution này không?). 404 → object không tồn tại."
+   }
   },
   {
    "d": 4,

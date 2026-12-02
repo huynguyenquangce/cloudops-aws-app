@@ -1294,73 +1294,73 @@
   {
    "d": 5,
    "task": "5.1",
-   "ref": "efs",
+   "ref": "global-accelerator",
    "type": "multi",
    "pick": 3,
    "q": {
-    "en": "A CloudOps engineer is writing security group rules for a new environment. Application instances must mount an Amazon EFS file system, administrators must SSH to private instances through an EC2 Instance Connect Endpoint, and a Gateway Load Balancer must send traffic to firewall appliances. Which inbound rules are required?",
-    "vi": "Một CloudOps engineer viết security group rule cho môi trường mới. Instance ứng dụng phải mount Amazon EFS, admin phải SSH vào instance private qua EC2 Instance Connect Endpoint, và Gateway Load Balancer phải gửi traffic tới các firewall appliance. Những inbound rule nào là cần thiết?"
+    "en": "A company is reviewing six workloads to decide which ones should use AWS Global Accelerator instead of Amazon CloudFront. Which workloads are the BEST fit for Global Accelerator?",
+    "vi": "Một công ty đang xem xét sáu workload để quyết định workload nào nên dùng AWS Global Accelerator thay vì Amazon CloudFront. Những workload nào PHÙ HỢP NHẤT với Global Accelerator?"
    },
    "o": [
     {
-     "en": "On the EFS mount target security group: TCP 445 from the application instances.",
-     "vi": "Trên security group của EFS mount target: TCP 445 từ instance ứng dụng."
+     "en": "A real-time multiplayer game server that exchanges small packets with players over UDP.",
+     "vi": "Game server multiplayer real-time trao đổi gói tin nhỏ với người chơi qua UDP."
     },
     {
-     "en": "On the private instances' security group: TCP 80 from the EC2 Instance Connect Endpoint.",
-     "vi": "Trên security group của instance private: TCP 80 từ EC2 Instance Connect Endpoint."
+     "en": "A marketing website whose images and videos rarely change and are viewed worldwide.",
+     "vi": "Website marketing có ảnh và video hiếm khi thay đổi, được xem khắp thế giới."
     },
     {
-     "en": "On the private instances' security group: TCP 22 from the EC2 Instance Connect Endpoint's security group.",
-     "vi": "Trên security group của instance private: TCP 22 từ security group của EC2 Instance Connect Endpoint."
+     "en": "A fleet of IoT devices that connect over TCP and whose firewalls allow only two fixed destination IP addresses.",
+     "vi": "Đội thiết bị IoT kết nối qua TCP, firewall chỉ cho phép đúng hai IP đích cố định."
     },
     {
-     "en": "On the EFS mount target security group: TCP 2049 from the application instances' security group.",
-     "vi": "Trên security group của EFS mount target: TCP 2049 từ security group của instance ứng dụng."
+     "en": "A software download portal that serves large installer files from a private S3 bucket.",
+     "vi": "Cổng tải phần mềm phục vụ file cài đặt lớn từ một S3 bucket private."
     },
     {
-     "en": "On the appliances' security group: UDP 6081 (GENEVE) from the Gateway Load Balancer.",
-     "vi": "Trên security group của appliance: UDP 6081 (GENEVE) từ Gateway Load Balancer."
+     "en": "A VoIP service that carries voice traffic over UDP for callers on several continents.",
+     "vi": "Dịch vụ VoIP mang thoại qua UDP cho người gọi ở nhiều châu lục."
     },
     {
-     "en": "On the private instances' security group: TCP 22 from 0.0.0.0/0 so the endpoint can connect.",
-     "vi": "Trên security group của instance private: TCP 22 từ 0.0.0.0/0 để endpoint kết nối được."
+     "en": "A static single-page application hosted in S3 that must keep its files cached close to users.",
+     "vi": "Single-page application tĩnh host trên S3, cần cache file gần user."
     }
    ],
    "a": [
+    0,
     2,
-    3,
     4
    ],
    "why": [
     {
-     "en": "Wrong. 445 is SMB (e.g. FSx for Windows); EFS is NFS on 2049.",
-     "vi": "Sai. 445 là SMB (vd FSx for Windows); EFS là NFS port 2049."
+     "en": "Correct: gaming over UDP is a non-HTTP workload that CloudFront cannot serve; Global Accelerator proxies TCP/UDP over the AWS network.",
+     "vi": "Đúng: game qua UDP là workload không phải HTTP mà CloudFront không phục vụ được; Global Accelerator proxy TCP/UDP qua mạng AWS."
     },
     {
-     "en": "Wrong. EC2 Instance Connect uses SSH on port 22.",
-     "vi": "Sai. EC2 Instance Connect dùng SSH port 22."
+     "en": "Wrong: cacheable static content is the classic CloudFront (CDN) use case.",
+     "vi": "Sai: nội dung tĩnh cache được là use case kinh điển của CloudFront (CDN)."
     },
     {
-     "en": "Correct. The instance SG must allow SSH from the endpoint's SG.",
-     "vi": "Đúng. SG của instance phải cho phép SSH từ SG của endpoint."
+     "en": "Correct: Global Accelerator gives two static anycast IPs that can be allowlisted, and it supports TCP.",
+     "vi": "Đúng: Global Accelerator cấp 2 anycast IP tĩnh để allowlist và hỗ trợ TCP."
     },
     {
-     "en": "Correct. EFS uses NFS on TCP port 2049.",
-     "vi": "Đúng. EFS dùng NFS ở TCP port 2049."
+     "en": "Wrong: large files from S3 benefit from edge caching; CloudFront with OAC fits, while Global Accelerator never caches.",
+     "vi": "Sai: file lớn từ S3 được lợi từ cache ở edge; CloudFront + OAC phù hợp, còn Global Accelerator không bao giờ cache."
     },
     {
-     "en": "Correct. GWLB encapsulates traffic to appliances with GENEVE on port 6081.",
-     "vi": "Đúng. GWLB đóng gói traffic tới appliance bằng GENEVE port 6081."
+     "en": "Correct: VoIP over UDP is a non-HTTP workload that benefits from the AWS backbone without caching.",
+     "vi": "Đúng: VoIP qua UDP là workload không phải HTTP, hưởng lợi từ mạng AWS mà không cần cache."
     },
     {
-     "en": "Wrong. Not required and insecure; allowing the endpoint SG is enough.",
-     "vi": "Sai. Không cần và không an toàn; chỉ cần allow SG của endpoint."
+     "en": "Wrong: keeping static files cached near users is exactly what CloudFront does.",
+     "vi": "Sai: cache file tĩnh gần user chính là việc của CloudFront."
     }
    ],
    "ex": {
-    "en": "Ports to remember: EFS NFS 2049, SSH 22 (EIC Endpoint SG → instance SG), GWLB GENEVE 6081. Prefer security-group references over CIDRs.",
-    "vi": "Port cần nhớ: EFS NFS 2049, SSH 22 (SG của EIC Endpoint → SG của instance), GWLB GENEVE 6081. Ưu tiên tham chiếu security group thay vì CIDR."
+    "en": "Global Accelerator: TCP/UDP (gaming, IoT, VoIP), static IPs to allowlist, fast Regional failover, no caching. CloudFront: cacheable HTTP content.",
+    "vi": "Global Accelerator: TCP/UDP (game, IoT, VoIP), IP tĩnh để allowlist, failover region nhanh, không cache. CloudFront: nội dung HTTP cache được."
    }
   },
   {
@@ -1933,55 +1933,55 @@
   {
    "d": 5,
    "task": "5.3",
-   "ref": "ssh-troubleshoot",
+   "ref": "cf-origins-security",
    "type": "single",
    "pick": 1,
    "q": {
-    "en": "A new teammate tries to connect to an Amazon Linux 2023 instance with `ssh -i team.pem ubuntu@<public-ip>` and receives \"Permission denied (publickey)\". The same key works for other engineers, and the security group allows port 22 from the office. What is the cause?",
-    "vi": "Một thành viên mới thử kết nối tới instance Amazon Linux 2023 bằng `ssh -i team.pem ubuntu@<public-ip>` và nhận lỗi \"Permission denied (publickey)\". Cùng key đó vẫn dùng được với các engineer khác, và security group cho phép port 22 từ văn phòng. Nguyên nhân là gì?"
+    "en": "A web application keeps user sessions in the memory of each EC2 instance, so the target group of its Application Load Balancer has duration-based stickiness enabled. Sessions worked correctly until the company put a CloudFront distribution in front of the ALB. Since then, users are logged out randomly. The cache policy and origin request policy forward no cookies. What should a CloudOps engineer do to fix the problem?",
+    "vi": "Một web app lưu session user trong bộ nhớ của từng EC2 instance nên target group của Application Load Balancer bật duration-based stickiness. Session chạy đúng cho tới khi công ty đặt CloudFront distribution trước ALB. Từ đó user bị đăng xuất ngẫu nhiên. Cache policy và origin request policy không forward cookie nào. CloudOps engineer nên làm gì để sửa?"
    },
    "o": [
     {
-     "en": "The wrong username is used; Amazon Linux expects `ec2-user`.",
-     "vi": "Dùng sai username; Amazon Linux dùng `ec2-user`."
+     "en": "Change the target group to application-based stickiness and keep the CloudFront policies unchanged.",
+     "vi": "Đổi target group sang application-based stickiness và giữ nguyên các policy của CloudFront."
     },
     {
-     "en": "The subnet route table is missing a route to the internet gateway.",
-     "vi": "Route table của subnet thiếu route tới internet gateway."
+     "en": "Configure CloudFront to forward the `AWSALB` cookie to the origin.",
+     "vi": "Cấu hình CloudFront forward cookie `AWSALB` tới origin."
     },
     {
-     "en": "The network ACL is blocking return traffic on ephemeral ports.",
-     "vi": "Network ACL đang chặn traffic trả về trên các ephemeral port."
+     "en": "Turn on client affinity with the Source IP setting on the CloudFront distribution.",
+     "vi": "Bật client affinity với tuỳ chọn Source IP trên CloudFront distribution."
     },
     {
-     "en": "The instance is at 100% CPU and cannot accept connections.",
-     "vi": "Instance đang ở 100% CPU và không nhận kết nối."
+     "en": "Increase the stickiness duration on the target group to match the session lifetime.",
+     "vi": "Tăng stickiness duration của target group cho khớp thời gian sống của session."
     }
    ],
    "a": [
-    0
+    1
    ],
    "why": [
     {
-     "en": "Correct. Port 22 is reachable but authentication fails — a credential problem caused by using `ubuntu` on Amazon Linux.",
-     "vi": "Đúng. Port 22 tới được nhưng xác thực thất bại — lỗi credential do dùng `ubuntu` trên Amazon Linux."
+     "en": "Wrong: application-based stickiness also depends on a cookie, which CloudFront still would not forward.",
+     "vi": "Sai: application-based stickiness cũng dựa vào cookie mà CloudFront vẫn không forward."
     },
     {
-     "en": "Wrong. Missing routes cause \"Connection timed out\".",
-     "vi": "Sai. Thiếu route gây lỗi \"Connection timed out\"."
+     "en": "Correct: the ALB never receives its stickiness cookie through CloudFront; forwarding `AWSALB` (for example, through an origin request policy) restores session affinity.",
+     "vi": "Đúng: ALB không nhận được cookie stickiness qua CloudFront; forward `AWSALB` (vd qua origin request policy) sẽ khôi phục session affinity."
     },
     {
-     "en": "Wrong. A NACL problem would cause a timeout, not Permission denied.",
-     "vi": "Sai. Lỗi NACL sẽ gây timeout, không phải Permission denied."
+     "en": "Wrong: client affinity with Source IP is a Global Accelerator listener setting, not a CloudFront feature.",
+     "vi": "Sai: client affinity Source IP là setting của listener Global Accelerator, không phải tính năng CloudFront."
     },
     {
-     "en": "Wrong. A swamped instance usually times out, and others can log in with the same key.",
-     "vi": "Sai. Instance quá tải thường gây timeout, và người khác vẫn đăng nhập được bằng cùng key."
+     "en": "Wrong: the duration is irrelevant when the cookie never reaches the ALB.",
+     "vi": "Sai: duration không liên quan khi cookie không bao giờ tới được ALB."
     }
    ],
    "ex": {
-    "en": "Permission denied → credentials: wrong key or wrong username for the AMI (Amazon Linux → `ec2-user`).",
-    "vi": "Permission denied → credential: sai key hoặc sai username theo AMI (Amazon Linux → `ec2-user`)."
+    "en": "Sticky sessions broke after adding CloudFront → forward the stickiness cookie (`AWSALB`) to the origin.",
+    "vi": "Sticky session hỏng sau khi thêm CloudFront → forward cookie stickiness (`AWSALB`) tới origin."
    }
   },
   {
@@ -3399,30 +3399,30 @@
   },
   {
    "d": 5,
-   "task": "5.3",
-   "ref": "elb-monitoring",
+   "task": "5.2",
+   "ref": "cloudfront",
    "type": "single",
    "pick": 1,
    "q": {
-    "en": "After a redeployment, an Application Load Balancer returns HTTP 503 for every request. In CloudWatch, both `HealthyHostCount` and `UnHealthyHostCount` for the target group are 0. The new Auto Scaling group has running instances that serve the site correctly when accessed directly. What should a CloudOps engineer do?",
-    "vi": "Sau khi redeploy, Application Load Balancer trả HTTP 503 cho mọi request. Trong CloudWatch, cả `HealthyHostCount` và `UnHealthyHostCount` của target group đều bằng 0. Auto Scaling group mới có instance đang chạy và phục vụ site đúng khi truy cập trực tiếp. CloudOps engineer nên làm gì?"
+    "en": "A company keeps pricing data in an S3 bucket in us-east-1. The data changes every few seconds. Read-only analytics applications in eu-west-1 and ap-southeast-1 must read the latest data with low latency. An engineer proposes a CloudFront distribution with a 1-day TTL in front of the bucket. Which solution is MOST appropriate?",
+    "vi": "Một công ty lưu dữ liệu giá trong S3 bucket ở us-east-1. Dữ liệu thay đổi vài giây một lần. Ứng dụng phân tích chỉ đọc ở eu-west-1 và ap-southeast-1 phải đọc dữ liệu mới nhất với latency thấp. Một engineer đề xuất đặt CloudFront distribution với TTL 1 ngày trước bucket. Giải pháp nào PHÙ HỢP NHẤT?"
    },
    "o": [
     {
-     "en": "Attach the target group to the new Auto Scaling group so its instances are registered as targets.",
-     "vi": "Gắn target group vào Auto Scaling group mới để các instance được đăng ký làm target."
+     "en": "Use S3 Cross-Region Replication to replicate the bucket to buckets in eu-west-1 and ap-southeast-1.",
+     "vi": "Dùng S3 Cross-Region Replication để replicate bucket sang các bucket ở eu-west-1 và ap-southeast-1."
     },
     {
-     "en": "Fix the client requests, because 503 indicates a malformed request.",
-     "vi": "Sửa request phía client vì 503 là request sai định dạng."
+     "en": "Keep the proposed distribution and create an invalidation for `/*` every time the data changes.",
+     "vi": "Giữ distribution đề xuất và tạo invalidation `/*` mỗi khi dữ liệu thay đổi."
     },
     {
-     "en": "Increase the ALB idle timeout to be greater than the instances' keep-alive timeout.",
-     "vi": "Tăng idle timeout của ALB lớn hơn keep-alive timeout của instance."
+     "en": "Keep the proposed distribution and enable Origin Shield in the Region closest to the bucket.",
+     "vi": "Giữ distribution đề xuất và bật Origin Shield ở region gần bucket nhất."
     },
     {
-     "en": "Lower the unhealthy threshold so failing targets are detected faster.",
-     "vi": "Giảm unhealthy threshold để phát hiện target lỗi nhanh hơn."
+     "en": "Create a Global Accelerator with the S3 bucket in us-east-1 as its only endpoint.",
+     "vi": "Tạo Global Accelerator với S3 bucket ở us-east-1 làm endpoint duy nhất."
     }
    ],
    "a": [
@@ -3430,25 +3430,25 @@
    ],
    "why": [
     {
-     "en": "Correct. 0 healthy and 0 unhealthy hosts means no targets are registered, so the ALB has nowhere to route and returns 503.",
-     "vi": "Đúng. 0 healthy và 0 unhealthy nghĩa là không có target nào được đăng ký, ALB không có chỗ route nên trả 503."
+     "en": "Correct: CRR gives near real-time, read-only copies in the few Regions that need low-latency access to dynamic data.",
+     "vi": "Đúng: CRR tạo bản sao chỉ đọc gần real-time ở vài region cần truy cập dữ liệu động với latency thấp."
     },
     {
-     "en": "Wrong. 5XX errors are server-side; malformed requests return 400.",
-     "vi": "Sai. 5XX là lỗi phía server; request sai định dạng trả 400."
+     "en": "Wrong: invalidating every few seconds is impractical and costly; CloudFront suits content that can be cached for its TTL.",
+     "vi": "Sai: invalidation vài giây một lần không thực tế và tốn kém; CloudFront hợp với nội dung cache được theo TTL."
     },
     {
-     "en": "Wrong. Timeouts affect individual connections, not a target group with zero registered targets; also the keep-alive timeout should exceed the idle timeout, not the reverse.",
-     "vi": "Sai. Timeout chỉ ảnh hưởng từng kết nối, không giải quyết target group không có target nào; hơn nữa keep-alive phải lớn hơn idle timeout chứ không ngược lại."
+     "en": "Wrong: Origin Shield reduces origin load but the 1-day TTL would still return stale data.",
+     "vi": "Sai: Origin Shield giảm tải origin nhưng TTL 1 ngày vẫn trả dữ liệu cũ."
     },
     {
-     "en": "Wrong. There are no targets to evaluate; thresholds do not help.",
-     "vi": "Sai. Không có target nào để đánh giá; threshold không giúp gì."
+     "en": "Wrong: an S3 bucket is not a Global Accelerator endpoint type (Elastic IP, EC2, ALB, NLB).",
+     "vi": "Sai: S3 bucket không phải loại endpoint của Global Accelerator (Elastic IP, EC2, ALB, NLB)."
     }
    ],
    "ex": {
-    "en": "ELB 503 → no healthy/registered targets; check `HealthyHostCount` and target registration. (If all registered targets are unhealthy, the ELB fails open and still routes to them.)",
-    "vi": "ELB 503 → không có target healthy/đã đăng ký; kiểm tra `HealthyHostCount` và việc đăng ký target. (Nếu mọi target đều unhealthy, ELB fail open và vẫn route tới chúng.)"
+    "en": "Static content everywhere → CloudFront (cached for the TTL). Dynamic content at low latency in a few Regions → S3 Cross-Region Replication.",
+    "vi": "Nội dung tĩnh ở mọi nơi → CloudFront (cache theo TTL). Nội dung động cần latency thấp ở vài region → S3 Cross-Region Replication."
    }
   },
   {
@@ -3516,56 +3516,56 @@
   },
   {
    "d": 5,
-   "task": "5.1",
-   "ref": "placement",
+   "task": "5.2",
+   "ref": "cf-origins-security",
    "type": "single",
    "pick": 1,
    "q": {
-    "en": "A research team runs a tightly coupled HPC simulation across 16 EC2 instances. The nodes exchange large amounts of data and the job must finish as fast as possible. The team accepts that a single Availability Zone failure would stop the job. How should the instances be launched to maximize network performance?",
-    "vi": "Một nhóm nghiên cứu chạy mô phỏng HPC gắn kết chặt trên 16 EC2 instance. Các node trao đổi lượng dữ liệu lớn và job phải xong nhanh nhất có thể. Nhóm chấp nhận rằng nếu một Availability Zone lỗi thì job dừng. Nên launch instance thế nào để tối đa hiệu năng mạng?"
+    "en": "A streaming company delivers licensed videos from a private S3 bucket through a CloudFront distribution that uses OAC. A new distribution contract allows the videos to be viewed only in Japan, South Korea and Singapore. Viewers in every other country must be denied. Which solution meets this requirement with the LEAST operational overhead?",
+    "vi": "Một công ty streaming phân phối video có bản quyền từ S3 bucket private qua CloudFront distribution dùng OAC. Hợp đồng mới chỉ cho phép xem video ở Nhật Bản, Hàn Quốc và Singapore. Người xem ở mọi quốc gia khác phải bị từ chối. Giải pháp nào đáp ứng yêu cầu với chi phí vận hành THẤP NHẤT?"
    },
    "o": [
     {
-     "en": "In a cluster placement group in a single Availability Zone, with enhanced networking.",
-     "vi": "Trong cluster placement group ở một Availability Zone, bật enhanced networking."
+     "en": "Add a bucket policy condition that denies requests whose `aws:SourceIp` is outside the IP ranges of the three countries.",
+     "vi": "Thêm điều kiện vào bucket policy để từ chối request có `aws:SourceIp` nằm ngoài dải IP của ba quốc gia."
     },
     {
-     "en": "Behind a Network Load Balancer with cross-zone load balancing enabled.",
-     "vi": "Sau Network Load Balancer có bật cross-zone load balancing."
+     "en": "Configure CloudFront geo restriction with a block list that contains every country except the three licensed ones.",
+     "vi": "Cấu hình CloudFront geo restriction với block list chứa mọi quốc gia trừ ba nước được cấp phép."
     },
     {
-     "en": "In a spread placement group across three Availability Zones.",
-     "vi": "Trong spread placement group trải trên 3 Availability Zone."
+     "en": "Create endpoint groups in AWS Global Accelerator only in the Regions closest to the three countries.",
+     "vi": "Tạo endpoint group trong AWS Global Accelerator chỉ ở các region gần ba quốc gia đó."
     },
     {
-     "en": "In a partition placement group with seven partitions.",
-     "vi": "Trong partition placement group với 7 partition."
+     "en": "Configure CloudFront geo restriction with an allow list that contains Japan, South Korea and Singapore.",
+     "vi": "Cấu hình CloudFront geo restriction với allow list gồm Nhật Bản, Hàn Quốc và Singapore."
     }
    ],
    "a": [
-    0
+    3
    ],
    "why": [
     {
-     "en": "Correct. Cluster placement packs instances on low-latency hardware in one AZ for the highest node-to-node throughput.",
-     "vi": "Đúng. Cluster placement gom instance trên phần cứng low-latency trong 1 AZ, cho throughput giữa các node cao nhất."
+     "en": "Wrong: with OAC the bucket sees requests from CloudFront, not from viewers, so viewer IP conditions do not work; IP lists also need constant upkeep.",
+     "vi": "Sai: với OAC, bucket nhận request từ CloudFront chứ không phải từ viewer nên điều kiện IP viewer không có tác dụng; danh sách IP còn phải cập nhật liên tục."
     },
     {
-     "en": "Wrong. A load balancer does not improve east-west traffic between HPC nodes.",
-     "vi": "Sai. Load balancer không cải thiện traffic giữa các node HPC với nhau."
+     "en": "Wrong: it can work, but listing and maintaining almost every country is far more effort than allowing three.",
+     "vi": "Sai: có thể chạy được nhưng liệt kê và duy trì gần như mọi quốc gia tốn công hơn nhiều so với cho phép ba nước."
     },
     {
-     "en": "Wrong. Spread maximizes fault isolation (max 7 instances per AZ), not network performance.",
-     "vi": "Sai. Spread tối đa cô lập lỗi (tối đa 7 instance mỗi AZ), không tối ưu hiệu năng mạng."
+     "en": "Wrong: Global Accelerator routes users to the nearest Region; it does not deny users by country.",
+     "vi": "Sai: Global Accelerator định tuyến user tới region gần nhất, không từ chối user theo quốc gia."
     },
     {
-     "en": "Wrong. Partition placement isolates racks for HDFS/Cassandra/Kafka; it does not give the lowest latency.",
-     "vi": "Sai. Partition placement cô lập rack cho HDFS/Cassandra/Kafka; không cho latency thấp nhất."
+     "en": "Correct: an allow list of the approved countries blocks everyone else, using CloudFront's Geo-IP lookup of the viewer's IP.",
+     "vi": "Đúng: allow list các nước được phép sẽ chặn mọi nơi khác, dựa trên tra cứu Geo-IP theo IP của viewer."
     }
    ],
    "ex": {
-    "en": "Lowest latency / highest throughput between instances → cluster placement group (one AZ, high risk). Max isolation → spread. HDFS/Cassandra/Kafka → partition.",
-    "vi": "Latency thấp nhất / throughput cao nhất giữa các instance → cluster placement group (1 AZ, rủi ro cao). Cô lập tối đa → spread. HDFS/Cassandra/Kafka → partition."
+    "en": "Country-based access for copyright reasons → CloudFront geo restriction: allow list when few countries are approved, block list when few are banned.",
+    "vi": "Giới hạn theo quốc gia vì bản quyền → CloudFront geo restriction: allow list khi ít nước được phép, block list khi ít nước bị cấm."
    }
   },
   {

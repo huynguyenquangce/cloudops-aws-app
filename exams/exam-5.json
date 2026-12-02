@@ -1439,56 +1439,56 @@
   {
    "d": 5,
    "task": "5.1",
-   "ref": "elb-basics",
+   "ref": "global-accelerator",
    "type": "single",
    "pick": 1,
    "q": {
-    "en": "A three-tier application has a web tier on EC2 instances behind an internet-facing load balancer and an application tier on EC2 instances in private subnets. The web tier must reach the application tier through a load balancer, and the application tier must never be reachable from the internet. Which configuration should a CloudOps engineer use for the application tier?",
-    "vi": "Một ứng dụng ba tầng có tầng web trên các EC2 instance phía sau load balancer internet-facing và tầng ứng dụng trên các EC2 instance trong private subnet. Tầng web phải gọi tầng ứng dụng qua một load balancer, và tầng ứng dụng không bao giờ được truy cập từ internet. CloudOps engineer nên dùng cấu hình nào cho tầng ứng dụng?"
-   },
-   "ex": {
-    "en": "Load balancers can be internet-facing (public) or internal (private). Use an internal load balancer for tiers that must be reachable only inside the VPC, and reference security groups instead of CIDRs.",
-    "vi": "Load balancer có thể là internet-facing (public) hoặc internal (private). Dùng load balancer internal cho tầng chỉ được truy cập bên trong VPC, và tham chiếu security group thay vì CIDR."
+    "en": "A company runs an HTTPS API on Application Load Balancers in us-west-2 and ap-northeast-1. Enterprise customers must allowlist a small fixed set of IP addresses in their firewalls. If one Region fails, traffic must move to the other Region within seconds, without depending on clients refreshing cached DNS records. Responses are personalized and must not be cached. Which solution meets these requirements?",
+    "vi": "Một công ty chạy HTTPS API trên Application Load Balancer ở us-west-2 và ap-northeast-1. Khách hàng doanh nghiệp phải allowlist một tập nhỏ IP cố định trên firewall. Nếu một region lỗi, traffic phải chuyển sang region còn lại trong vài giây, không phụ thuộc client làm mới DNS đã cache. Response được cá nhân hoá và không được cache. Giải pháp nào đáp ứng yêu cầu?"
    },
    "o": [
     {
-     "en": "An internal Application Load Balancer in the private subnets whose security group allows traffic only from the web tier's security group.",
-     "vi": "Một Application Load Balancer internal trong private subnet với security group chỉ cho phép traffic từ security group của tầng web."
+     "en": "Create a CloudFront distribution with both ALBs as origins and give customers the distribution's IP addresses.",
+     "vi": "Tạo CloudFront distribution với cả hai ALB làm origin và đưa IP của distribution cho khách hàng."
     },
     {
-     "en": "An internet-facing Application Load Balancer in the public subnets, with the application tier allowing all traffic from the VPC CIDR.",
-     "vi": "Một Application Load Balancer internet-facing trong public subnet, với tầng ứng dụng cho phép mọi traffic từ CIDR của VPC."
+     "en": "Create a Global Accelerator with an endpoint group in each Region that contains that Region's ALB.",
+     "vi": "Tạo Global Accelerator với một endpoint group ở mỗi region chứa ALB của region đó."
     },
     {
-     "en": "An internal Gateway Load Balancer in the private subnets that forwards web-tier traffic to the application tier using GENEVE.",
-     "vi": "Một Gateway Load Balancer internal trong private subnet chuyển traffic từ tầng web tới tầng ứng dụng bằng GENEVE."
+     "en": "Put a Network Load Balancer with Elastic IP addresses in each Region and give customers all of the Elastic IPs.",
+     "vi": "Đặt Network Load Balancer có Elastic IP ở mỗi region và đưa toàn bộ Elastic IP cho khách hàng."
     },
     {
-     "en": "An internet-facing Network Load Balancer with Elastic IP addresses whose listener accepts connections only from the web tier.",
-     "vi": "Một Network Load Balancer internet-facing với Elastic IP, có listener chỉ nhận kết nối từ tầng web."
-    }
-   ],
-   "why": [
-    {
-     "en": "Correct. An internal load balancer has only private IP addresses, and the security group reference limits callers to the web tier.",
-     "vi": "Đúng. Load balancer internal chỉ có địa chỉ IP private, và việc tham chiếu security group giới hạn bên gọi là tầng web."
-    },
-    {
-     "en": "An internet-facing load balancer has a public endpoint, so the application tier would be reachable from the internet through it.",
-     "vi": "Load balancer internet-facing có endpoint public, nên tầng ứng dụng sẽ truy cập được từ internet qua nó."
-    },
-    {
-     "en": "GWLB is for third-party network appliances such as firewalls and IDS/IPS, not for load balancing an application tier.",
-     "vi": "GWLB dành cho network appliance bên thứ ba như firewall và IDS/IPS, không dùng để cân bằng tải cho tầng ứng dụng."
-    },
-    {
-     "en": "Listeners do not filter by source; the NLB would still be a public endpoint, which violates the requirement.",
-     "vi": "Listener không lọc theo nguồn; NLB vẫn là endpoint public, vi phạm yêu cầu."
+     "en": "Create a CloudFront distribution with a VPC origin in each Region and disable caching in the cache policy.",
+     "vi": "Tạo CloudFront distribution với VPC origin ở mỗi region và tắt cache trong cache policy."
     }
    ],
    "a": [
-    0
-   ]
+    1
+   ],
+   "why": [
+    {
+     "en": "Wrong: by default a distribution is served from many edge IP addresses that change over time, so they cannot be given to customers as a small fixed allowlist.",
+     "vi": "Sai: mặc định distribution được phục vụ từ rất nhiều IP edge và các IP này thay đổi theo thời gian, nên không thể đưa khách hàng làm allowlist nhỏ, cố định."
+    },
+    {
+     "en": "Correct: the accelerator provides two static anycast IPs to allowlist, and health checks fail traffic over between Regions without DNS changes.",
+     "vi": "Đúng: accelerator cấp 2 anycast IP tĩnh để allowlist, và health check chuyển traffic giữa các region mà không cần đổi DNS."
+    },
+    {
+     "en": "Wrong: customers would allowlist IPs per Region, and moving traffic between Regions would still depend on clients or DNS.",
+     "vi": "Sai: khách hàng phải allowlist IP từng region, và chuyển traffic giữa region vẫn phụ thuộc client hoặc DNS."
+    },
+    {
+     "en": "Wrong: disabling caching does not give the distribution a small set of static IP addresses.",
+     "vi": "Sai: tắt cache không giúp distribution có một tập nhỏ IP tĩnh."
+    }
+   ],
+   "ex": {
+    "en": "Static global IPs to allowlist + fast multi-Region failover that does not rely on DNS caching → Global Accelerator.",
+    "vi": "IP tĩnh toàn cầu để allowlist + failover đa region nhanh không phụ thuộc DNS cache → Global Accelerator."
+   }
   },
   {
    "d": 1,
@@ -2042,56 +2042,56 @@
   {
    "d": 5,
    "task": "5.3",
-   "ref": "s3-vpc-endpoints",
+   "ref": "global-accelerator",
    "type": "single",
    "pick": 1,
    "q": {
-    "en": "To keep traffic private, a CloudOps engineer creates an interface VPC endpoint for Amazon S3 in two private subnets and attaches a newly created security group that has no inbound rules. Applications on EC2 instances in those subnets are configured to use the endpoint's DNS name, but every request times out. The instances' security group allows all outbound traffic. What should the engineer do?",
-    "vi": "Để giữ traffic private, một CloudOps engineer tạo interface VPC endpoint cho Amazon S3 trong hai private subnet và gắn một security group mới tạo không có inbound rule nào. Ứng dụng trên các EC2 instance trong các subnet đó được cấu hình dùng DNS name của endpoint, nhưng mọi request đều timeout. Security group của instance cho phép mọi traffic outbound. Engineer nên làm gì?"
-   },
-   "ex": {
-    "en": "Interface endpoint = ENIs with private IPs and a security group, so its SG must allow HTTPS from clients. Gateway endpoint = route table entry, no security group.",
-    "vi": "Interface endpoint = các ENI có IP private và security group, nên SG của nó phải cho phép HTTPS từ client. Gateway endpoint = mục trong route table, không có security group."
+    "en": "A company exposes a stateful TCP application through AWS Global Accelerator. The endpoint group in us-east-1 contains three EC2 instances registered directly as endpoints, with no load balancer. Users report that their sessions are lost because consecutive connections from the same client land on different instances. The listener uses the default settings. What should a CloudOps engineer do?",
+    "vi": "Một công ty expose một ứng dụng TCP có trạng thái qua AWS Global Accelerator. Endpoint group ở us-east-1 chứa ba EC2 instance đăng ký trực tiếp làm endpoint, không có load balancer. User báo bị mất session vì các kết nối liên tiếp từ cùng một client rơi vào các instance khác nhau. Listener dùng cấu hình mặc định. CloudOps engineer nên làm gì?"
    },
    "o": [
     {
-     "en": "Add a route for the S3 prefix list to the subnets' route tables that points to the interface endpoint's network interfaces.",
-     "vi": "Thêm route cho S3 prefix list vào route table của subnet trỏ tới các network interface của interface endpoint."
+     "en": "Enable duration-based stickiness on the target group of the instances.",
+     "vi": "Bật duration-based stickiness trên target group của các instance."
     },
     {
-     "en": "Add an inbound rule to the endpoint's security group that allows HTTPS (TCP 443) from the instances' security group.",
-     "vi": "Thêm inbound rule vào security group của endpoint cho phép HTTPS (TCP 443) từ security group của instance."
+     "en": "Set the endpoint group traffic dial to 100% so that clients stay in one Region.",
+     "vi": "Đặt traffic dial của endpoint group về 100% để client ở lại một region."
     },
     {
-     "en": "Add an `aws:SourceVpce` condition to the bucket policy so that the bucket accepts requests from the interface endpoint.",
-     "vi": "Thêm điều kiện `aws:SourceVpce` vào bucket policy để bucket chấp nhận request từ interface endpoint."
+     "en": "Change the listener's client affinity from None to Source IP.",
+     "vi": "Đổi client affinity của listener từ None sang Source IP."
     },
     {
-     "en": "Add an inbound rule to the instances' security group that allows HTTPS from the endpoint's private IP addresses.",
-     "vi": "Thêm inbound rule vào security group của instance cho phép HTTPS từ IP private của endpoint."
-    }
-   ],
-   "why": [
-    {
-     "en": "Prefix-list routes are how gateway endpoints work; interface endpoints are reached through their private IPs in the subnet.",
-     "vi": "Route prefix list là cách gateway endpoint hoạt động; interface endpoint được truy cập qua IP private của nó trong subnet."
-    },
-    {
-     "en": "Correct. An interface endpoint is a set of ENIs protected by a security group; without an inbound HTTPS rule, client connections are dropped.",
-     "vi": "Đúng. Interface endpoint là tập ENI được bảo vệ bởi security group; không có inbound rule HTTPS thì kết nối của client bị bỏ."
-    },
-    {
-     "en": "Bucket policies affect authorization (Access Denied), not network reachability; a timeout means packets are blocked.",
-     "vi": "Bucket policy ảnh hưởng phân quyền (Access Denied), không ảnh hưởng khả năng kết nối mạng; timeout nghĩa là gói tin bị chặn."
-    },
-    {
-     "en": "The instances initiate the connections; the blocked direction is inbound to the endpoint.",
-     "vi": "Instance là bên khởi tạo kết nối; chiều bị chặn là inbound vào endpoint."
+     "en": "Forward the `AWSALB` cookie from the accelerator to the endpoints.",
+     "vi": "Forward cookie `AWSALB` từ accelerator tới các endpoint."
     }
    ],
    "a": [
-    1
-   ]
+    2
+   ],
+   "why": [
+    {
+     "en": "Wrong: there is no load balancer or target group; the instances are Global Accelerator endpoints.",
+     "vi": "Sai: không có load balancer hay target group; các instance là endpoint của Global Accelerator."
+    },
+    {
+     "en": "Wrong: the traffic dial controls how much traffic a Region receives, not which endpoint a client uses inside it.",
+     "vi": "Sai: traffic dial điều chỉnh lượng traffic vào region, không quyết định client dùng endpoint nào trong region."
+    },
+    {
+     "en": "Correct: client affinity Source IP sends all connections from the same client IP to the same endpoint.",
+     "vi": "Đúng: client affinity Source IP gửi mọi kết nối từ cùng một IP client tới cùng một endpoint."
+    },
+    {
+     "en": "Wrong: `AWSALB` is an ALB stickiness cookie; Global Accelerator handles TCP connections and does not forward cookies.",
+     "vi": "Sai: `AWSALB` là cookie stickiness của ALB; Global Accelerator xử lý kết nối TCP và không forward cookie."
+    }
+   ],
+   "ex": {
+    "en": "Global Accelerator listener client affinity: None (default) or Source IP, which keeps the same client on the same endpoint.",
+    "vi": "Client affinity của listener Global Accelerator: None (mặc định) hoặc Source IP, giữ cùng client ở cùng endpoint."
+   }
   },
   {
    "d": 1,
@@ -2680,57 +2680,57 @@
   },
   {
    "d": 5,
-   "task": "5.3",
-   "ref": "ssh-troubleshoot",
+   "task": "5.2",
+   "ref": "cf-logs",
    "type": "single",
    "pick": 1,
    "q": {
-    "en": "A CloudOps engineer launches an EC2 instance into a subnet whose route table has a 0.0.0.0/0 route to an internet gateway. The security group allows inbound TCP 22 from the engineer's IP address, and the network ACL allows all traffic. The Public IPv4 address field of the instance is empty, so the engineer tries the address from the Private IPv4 address field, and SSH from the office times out. What should the engineer do?",
-    "vi": "Một CloudOps engineer khởi chạy EC2 instance vào subnet có route table chứa route 0.0.0.0/0 tới internet gateway. Security group cho phép inbound TCP 22 từ IP của engineer, và network ACL cho phép mọi traffic. Trường Public IPv4 address của instance trống, nên engineer thử địa chỉ trong trường Private IPv4 address, và SSH từ văn phòng bị timeout. Engineer nên làm gì?"
-   },
-   "ex": {
-    "en": "SSH timeout checklist: security group, NACL, route to an internet gateway, and a public IPv4 address (or Elastic IP). Private IPs are not reachable from the internet.",
-    "vi": "Checklist khi SSH timeout: security group, NACL, route tới internet gateway, và public IPv4 (hoặc Elastic IP). IP private không truy cập được từ internet."
+    "en": "A security team wants to detect unusual spikes of requests to specific URL paths on a CloudFront distribution within a few seconds, so that an automated process can react. The team already has a consumer application that reads records from a stream. Which solution meets these requirements?",
+    "vi": "Nhóm bảo mật muốn phát hiện các đợt tăng đột biến request bất thường tới các URL path cụ thể trên CloudFront distribution trong vòng vài giây, để một quy trình tự động phản ứng. Nhóm đã có consumer application đọc record từ stream. Giải pháp nào đáp ứng yêu cầu?"
    },
    "o": [
     {
-     "en": "Add an outbound rule to the security group that allows the return SSH traffic to the engineer's IP address.",
-     "vi": "Thêm outbound rule vào security group cho phép traffic SSH chiều về tới IP của engineer."
+     "en": "Enable standard logging to an S3 bucket and run Amazon Athena queries on the logs every minute.",
+     "vi": "Bật standard logging vào S3 bucket và chạy truy vấn Amazon Athena trên log mỗi phút."
     },
     {
-     "en": "Run `chmod 400` on the private key file and retry the connection to the private IPv4 address.",
-     "vi": "Chạy `chmod 400` cho file private key rồi thử lại kết nối tới private IPv4."
+     "en": "Review the CloudFront Popular objects report and create an alarm when an object's request count increases.",
+     "vi": "Xem report Popular objects của CloudFront và tạo alarm khi số request của một object tăng."
     },
     {
-     "en": "Allocate an Elastic IP address, associate it with the instance, and connect to that address.",
-     "vi": "Cấp phát một Elastic IP, gắn vào instance và kết nối tới địa chỉ đó."
+     "en": "Create a CloudWatch alarm on the distribution's `Requests` metric in the Region that hosts the origin.",
+     "vi": "Tạo CloudWatch alarm trên metric `Requests` của distribution ở region chứa origin."
     },
     {
-     "en": "Connect as `ec2-user` instead of the default username, because the timeout indicates an authentication failure.",
-     "vi": "Kết nối bằng `ec2-user` thay cho username mặc định, vì timeout cho thấy lỗi xác thực."
-    }
-   ],
-   "why": [
-    {
-     "en": "Security groups allow return traffic automatically (and allow all outbound by default); the missing piece is a public address. (Extra note.)",
-     "vi": "Security group tự động cho phép traffic chiều về (và mặc định cho phép mọi outbound); thứ còn thiếu là địa chỉ public. (Ghi chú thêm.)"
-    },
-    {
-     "en": "Key permissions cause a local “UNPROTECTED PRIVATE KEY FILE” error; a private IP is still not routable from the office.",
-     "vi": "Quyền file key gây lỗi “UNPROTECTED PRIVATE KEY FILE” trên máy; IP private vẫn không định tuyến được từ văn phòng."
-    },
-    {
-     "en": "Correct. Without a public IPv4 address the instance cannot be reached from the internet, even in a public subnet; an Elastic IP provides one.",
-     "vi": "Đúng. Không có public IPv4 thì instance không thể truy cập từ internet, kể cả trong public subnet; Elastic IP cung cấp địa chỉ đó."
-    },
-    {
-     "en": "A timeout is a network problem; authentication problems produce “Permission denied”.",
-     "vi": "Timeout là vấn đề mạng; lỗi xác thực cho ra “Permission denied”."
+     "en": "Configure CloudFront real-time logs and deliver them to Amazon Kinesis Data Streams.",
+     "vi": "Cấu hình CloudFront real-time logs và gửi vào Amazon Kinesis Data Streams."
     }
    ],
    "a": [
-    2
-   ]
+    3
+   ],
+   "why": [
+    {
+     "en": "Wrong: standard logs are delivered with a delay of minutes, so they cannot support detection within seconds.",
+     "vi": "Sai: standard log được giao trễ vài phút nên không đáp ứng phát hiện trong vài giây."
+    },
+    {
+     "en": "Wrong: reports are aggregated views in the console; they cannot trigger alarms within seconds.",
+     "vi": "Sai: report là số liệu tổng hợp trên console, không kích hoạt alarm trong vài giây được."
+    },
+    {
+     "en": "Wrong: the metric is per distribution, not per URL path, and CloudFront metrics are in us-east-1.",
+     "vi": "Sai: metric tính theo distribution chứ không theo URL path, và metric CloudFront nằm ở us-east-1."
+    },
+    {
+     "en": "Correct: real-time logs deliver per-request records, including the path, to Kinesis Data Streams within seconds.",
+     "vi": "Đúng: real-time logs giao bản ghi từng request, gồm cả path, vào Kinesis Data Streams trong vài giây."
+    }
+   ],
+   "ex": {
+    "en": "Near real-time (seconds) CloudFront request data → real-time logs to Kinesis Data Streams (extra cost). Minutes are fine → standard logging.",
+    "vi": "Dữ liệu request CloudFront gần real-time (vài giây) → real-time logs vào Kinesis Data Streams (tính phí thêm). Trễ vài phút được → standard logging."
+   }
   },
   {
    "d": 3,
@@ -3320,65 +3320,65 @@
   {
    "d": 5,
    "task": "5.2",
-   "ref": "s3-basics",
+   "ref": "cf-logs",
    "type": "multi",
    "pick": 2,
    "q": {
-    "en": "A CloudOps engineer uploads a product brochure to a private S3 bucket that has S3 Block Public Access turned on. In the S3 console, choosing Open displays the file correctly, but pasting the object URL into a browser on another computer returns AccessDenied. Which statements explain this behavior?",
-    "vi": "Một CloudOps engineer upload một brochure sản phẩm vào một S3 bucket private có bật S3 Block Public Access. Trong S3 console, chọn Open hiển thị file bình thường, nhưng dán object URL vào trình duyệt trên máy khác lại trả về AccessDenied. Những phát biểu nào giải thích hành vi này?"
-   },
-   "ex": {
-    "en": "The console Open link is a pre-signed URL with your credentials; the public object URL is anonymous and returns AccessDenied until a public bucket policy allows it.",
-    "vi": "Link Open trên console là pre-signed URL mang credentials của bạn; object URL public là ẩn danh và trả AccessDenied cho tới khi có bucket policy public cho phép."
+    "en": "An operations team needs to (1) review the most requested objects and the countries of viewers of a CloudFront distribution once a week, and (2) receive a notification when the distribution's cache hit rate drops below 80%. Access logging is not enabled, and the team wants the LEAST operational overhead. Which combination of steps meets these requirements?",
+    "vi": "Nhóm vận hành cần (1) xem object được truy cập nhiều nhất và quốc gia của viewer của một CloudFront distribution mỗi tuần, và (2) nhận thông báo khi cache hit rate của distribution giảm dưới 80%. Access logging chưa bật, và nhóm muốn chi phí vận hành THẤP NHẤT. Kết hợp các bước nào đáp ứng yêu cầu?"
    },
    "o": [
     {
-     "en": "The object URL fails because object URLs only work after S3 Transfer Acceleration is turned on.",
-     "vi": "Object URL thất bại vì object URL chỉ hoạt động sau khi bật S3 Transfer Acceleration."
+     "en": "Enable standard logging to S3 and build Athena queries for popular objects and viewer countries.",
+     "vi": "Bật standard logging vào S3 và viết truy vấn Athena cho object phổ biến và quốc gia viewer."
     },
     {
-     "en": "The object URL fails because S3 folders are real directories that need their own permissions granted.",
-     "vi": "Object URL thất bại vì folder trong S3 là thư mục thật cần được cấp quyền riêng."
+     "en": "Use the CloudFront Popular objects and Viewers reports in the CloudFront console.",
+     "vi": "Dùng report Popular objects và Viewers trong console CloudFront."
     },
     {
-     "en": "The object URL sends an anonymous request, which is denied because no bucket policy allows public reads.",
-     "vi": "Object URL gửi một request ẩn danh, bị từ chối vì không có bucket policy nào cho phép đọc public."
+     "en": "Enable additional metrics for the distribution and create a CloudWatch alarm on `CacheHitRate` in us-east-1.",
+     "vi": "Bật additional metrics cho distribution và tạo CloudWatch alarm trên `CacheHitRate` ở us-east-1."
     },
     {
-     "en": "Open succeeds because the console downloads the object through an S3 gateway endpoint inside AWS.",
-     "vi": "Open thành công vì console tải object qua một S3 gateway endpoint bên trong AWS."
+     "en": "Create a CloudWatch alarm on `CacheHitRate` in the Region where the origin runs, without changing the distribution.",
+     "vi": "Tạo CloudWatch alarm trên `CacheHitRate` ở region của origin mà không thay đổi distribution."
     },
     {
-     "en": "The console's Open action uses a pre-signed URL that carries a signature made with the engineer's credentials.",
-     "vi": "Action Open của console dùng một pre-signed URL mang chữ ký được tạo từ credentials của engineer."
-    }
-   ],
-   "why": [
-    {
-     "en": "Transfer Acceleration only speeds up long-distance transfers; it does not grant access to objects.",
-     "vi": "Transfer Acceleration chỉ tăng tốc truyền tải đường xa; nó không cấp quyền truy cập object."
-    },
-    {
-     "en": "S3 has no real directories; a console \"folder\" is only a prefix of the object key.",
-     "vi": "S3 không có thư mục thật; \"folder\" trên console chỉ là prefix của object key."
-    },
-    {
-     "en": "Correct. The plain object URL carries no credentials; it only works after a public bucket policy is allowed and added.",
-     "vi": "Đúng. Object URL thông thường không mang credentials; nó chỉ chạy khi có bucket policy public được cho phép và được thêm vào."
-    },
-    {
-     "en": "The console does not use a VPC endpoint; the difference is the signed versus unsigned request.",
-     "vi": "Console không dùng VPC endpoint; khác biệt nằm ở request có chữ ký và không có chữ ký."
-    },
-    {
-     "en": "Correct. Open generates a pre-signed URL signed with the engineer's own credentials, so S3 authorizes it as the engineer.",
-     "vi": "Đúng. Open tạo một pre-signed URL được ký bằng credentials của chính engineer, nên S3 cấp quyền như với engineer."
+     "en": "Configure real-time logs to Kinesis Data Streams and compute the cache hit rate with a consumer application.",
+     "vi": "Cấu hình real-time logs vào Kinesis Data Streams và tính cache hit rate bằng một consumer application."
     }
    ],
    "a": [
-    2,
-    4
-   ]
+    1,
+    2
+   ],
+   "why": [
+    {
+     "en": "Wrong: it works but adds a logging bucket and queries to maintain, while the built-in reports already show this data.",
+     "vi": "Sai: chạy được nhưng phải duy trì logging bucket và truy vấn, trong khi report có sẵn đã hiển thị dữ liệu này."
+    },
+    {
+     "en": "Correct: CloudFront reports are always available without enabling access logs.",
+     "vi": "Đúng: report của CloudFront luôn có sẵn mà không cần bật access log."
+    },
+    {
+     "en": "Correct: cache hit rate is an additional metric that must be enabled, and CloudFront metrics and their alarms live in us-east-1.",
+     "vi": "Đúng: cache hit rate là additional metric phải bật thêm, và metric CloudFront cùng alarm của chúng nằm ở us-east-1."
+    },
+    {
+     "en": "Wrong: CloudFront metrics are not published in the origin's Region, and cache hit rate is not available until additional metrics are enabled.",
+     "vi": "Sai: metric CloudFront không được publish ở region của origin, và cache hit rate chỉ có khi bật additional metrics."
+    },
+    {
+     "en": "Wrong: a custom streaming pipeline adds cost and operational overhead for something CloudWatch already provides.",
+     "vi": "Sai: pipeline streaming tự xây tốn chi phí và công vận hành cho thứ CloudWatch đã cung cấp."
+    }
+   ],
+   "ex": {
+    "en": "Popular objects, viewers, cache statistics → CloudFront reports (no logging). Alarms on CloudFront metrics → us-east-1; cache hit rate and origin latency need additional metrics.",
+    "vi": "Object phổ biến, viewer, cache statistics → CloudFront reports (không cần log). Alarm trên metric CloudFront → us-east-1; cache hit rate và origin latency cần additional metrics."
+   }
   },
   {
    "d": 3,
