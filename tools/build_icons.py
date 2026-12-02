@@ -60,6 +60,9 @@ ICONS = {
     "apigateway": "architecture-service/AmazonAPIGateway.svg",
     "cloudfront": "architecture-service/AmazonCloudFront.svg",
     "globalaccelerator": "architecture-service/AWSGlobalAccelerator.svg",
+    "route53": "architecture-service/AmazonRoute53.svg",
+    "waf": "architecture-service/AWSWAF.svg",
+    "wellarchitected": "architecture-service/AWSWellArchitectedTool.svg",
     "kinesis": "architecture-service/AmazonKinesisDataStreams.svg",
     "stepfunctions": "architecture-service/AWSStepFunctions.svg",
     "fsx": "architecture-service/AmazonFSx.svg",
@@ -143,6 +146,8 @@ ICONS = {
     "r-access-analyzer": "resource/AWSIdentityAccessManagementIAMAccessAnalyzer.svg",
     "r-eni": "resource/AmazonVPCElasticNetworkInterface.svg",
     "r-tape": "resource/Tapestorage.svg",
+    "r-nat": "resource/AmazonVPCNATGateway.svg",
+    "r-backup-vault": "resource/AWSBackupBackupVault.svg",
     # --- groups (40x40) ---
     "g-cloud": "architecture-group/AWSCloud.svg",
     "g-region": "architecture-group/Region.svg",
