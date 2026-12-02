@@ -2042,55 +2042,55 @@
   {
    "d": 4,
    "task": "4.2",
-   "ref": "s3-encryption",
+   "ref": "arch-private-ops",
    "type": "single",
    "pick": 1,
    "q": {
-    "en": "An application uploads and downloads millions of small objects per hour to an S3 bucket whose default encryption is SSE-KMS with a customer managed key. During peak hours, some requests fail because KMS requests are throttled, and the KMS bill has grown significantly. Which action will reduce both the KMS request volume and the KMS cost?",
-    "vi": "Một ứng dụng upload và download hàng triệu object nhỏ mỗi giờ vào S3 bucket có default encryption là SSE-KMS với customer managed key. Giờ cao điểm, một số request lỗi vì request tới KMS bị throttle, và hoá đơn KMS tăng mạnh. Hành động nào giảm được cả lượng request KMS lẫn chi phí KMS?"
+    "en": "EC2 instances in private subnets have no internet access. Administrators connect to them with Session Manager through interface endpoints for `ssm` and `ssmmessages`. A new audit rule requires every session to be logged to a CloudWatch Logs log group. After a CloudOps engineer enables CloudWatch Logs logging in the Session Manager preferences, sessions still start, but no session data reaches the log group. The instance profile already allows the required CloudWatch Logs actions. What should the engineer do?",
+    "vi": "Các EC2 instance trong private subnet không có đường ra internet. Admin kết nối bằng Session Manager qua interface endpoint `ssm` và `ssmmessages`. Quy định audit mới yêu cầu mọi phiên phải được ghi log vào một log group CloudWatch Logs. Sau khi kỹ sư CloudOps bật ghi log CloudWatch Logs trong Session Manager preferences, phiên vẫn mở được nhưng không có dữ liệu phiên nào tới log group. Instance profile đã có đủ quyền CloudWatch Logs cần thiết. Kỹ sư nên làm gì?"
    },
    "o": [
     {
-     "en": "Enable S3 Transfer Acceleration on the bucket.",
-     "vi": "Bật S3 Transfer Acceleration cho bucket."
+     "en": "Create an interface VPC endpoint for `logs` in the private subnets with private DNS enabled.",
+     "vi": "Tạo interface VPC endpoint `logs` trong các private subnet và bật private DNS."
     },
     {
-     "en": "Change the default encryption to DSSE-KMS.",
-     "vi": "Đổi default encryption sang DSSE-KMS."
+     "en": "Create an S3 gateway endpoint and associate it with the private subnets' route tables.",
+     "vi": "Tạo S3 gateway endpoint và gắn vào route table của các private subnet."
     },
     {
-     "en": "Enable S3 Bucket Keys for SSE-KMS on the bucket.",
-     "vi": "Bật S3 Bucket Key cho SSE-KMS trên bucket."
+     "en": "Add an inbound rule for HTTPS 443 from the VPC CIDR to the instances' security group.",
+     "vi": "Thêm inbound rule HTTPS 443 từ CIDR của VPC vào security group của instance."
     },
     {
-     "en": "Request a KMS requests-per-second quota increase through Service Quotas.",
-     "vi": "Xin tăng quota request/giây của KMS qua Service Quotas."
+     "en": "Create an interface VPC endpoint for `ec2messages` so the agent can deliver the session output.",
+     "vi": "Tạo interface VPC endpoint `ec2messages` để agent gửi được output của phiên."
     }
    ],
    "a": [
-    2
+    0
    ],
    "why": [
     {
-     "en": "Wrong: Transfer Acceleration speeds up long-distance transfers; it has no effect on KMS calls.",
-     "vi": "Sai: Transfer Acceleration tăng tốc truyền xa, không ảnh hưởng tới lời gọi KMS."
+     "en": "Correct. The SSM Agent sends session logs to CloudWatch Logs itself. Without internet access it needs the `logs` interface endpoint; permissions are already in place.",
+     "vi": "Đúng. SSM Agent tự gửi log phiên tới CloudWatch Logs. Không có internet thì cần interface endpoint `logs`; quyền IAM đã có sẵn."
     },
     {
-     "en": "Wrong: DSSE-KMS adds a second encryption layer, still calls KMS per object and does not support S3 Bucket Keys.",
-     "vi": "Sai: DSSE-KMS thêm lớp mã hoá thứ hai, vẫn gọi KMS cho mỗi object và không hỗ trợ S3 Bucket Key."
+     "en": "An S3 gateway endpoint helps when session logs go to S3, but the requirement is CloudWatch Logs.",
+     "vi": "S3 gateway endpoint chỉ giúp khi ghi log phiên vào S3, còn yêu cầu ở đây là CloudWatch Logs."
     },
     {
-     "en": "Correct: S3 Bucket Keys derive a short-lived bucket-level key, cutting KMS calls and KMS cost by up to 99%.",
-     "vi": "Đúng: S3 Bucket Key tạo key cấp bucket tạm thời, giảm lời gọi KMS và chi phí KMS tới 99%."
+     "en": "The agent only makes outbound connections, so the instance security group needs no inbound rules for Systems Manager.",
+     "vi": "Agent chỉ chủ động kết nối ra ngoài, nên security group của instance không cần inbound rule nào cho Systems Manager."
     },
     {
-     "en": "Wrong: a higher quota can stop throttling but every object still calls KMS, so the cost does not go down.",
-     "vi": "Sai: tăng quota có thể hết throttling nhưng mỗi object vẫn gọi KMS nên chi phí không giảm."
+     "en": "Sessions already work; `ec2messages` is optional with current agents and has nothing to do with CloudWatch Logs delivery.",
+     "vi": "Phiên đã chạy được; `ec2messages` là tuỳ chọn với agent hiện tại và không liên quan tới việc gửi log tới CloudWatch Logs."
     }
    ],
    "ex": {
-    "en": "SSE-KMS calls `GenerateDataKey`/`Decrypt` per object and counts toward the KMS quota. S3 Bucket Keys reduce calls and cost (new objects only); a quota increase only fixes throttling.",
-    "vi": "SSE-KMS gọi `GenerateDataKey`/`Decrypt` cho mỗi object và tính vào quota KMS. S3 Bucket Key giảm lời gọi và chi phí (chỉ object mới); tăng quota chỉ giải quyết throttling."
+    "en": "Private SSM design: `ssm` + `ssmmessages` for sessions, `logs` when session logs go to CloudWatch Logs, `kms` for KMS-encrypted sessions, and an S3 gateway endpoint for S3 logs and patches.",
+    "vi": "Thiết kế SSM private: `ssm` + `ssmmessages` cho phiên, thêm `logs` khi ghi log phiên vào CloudWatch Logs, `kms` khi mã hoá phiên bằng KMS, và S3 gateway endpoint cho log S3 và patch."
    }
   },
   {
@@ -3274,56 +3274,56 @@
   },
   {
    "d": 2,
-   "task": "2.1",
-   "ref": "asg-ops",
+   "task": "2.2",
+   "ref": "arch-web-ha",
    "type": "single",
    "pick": 1,
    "q": {
-    "en": "During a traffic spike, a CloudOps engineer sees that the CPU alarm of an Auto Scaling group's step scaling policy is in the ALARM state, but no new instances are being launched. Group metrics show that `GroupDesiredCapacity` equals `GroupMaxSize`, and the Activity history shows no failed launches. What should the engineer do?",
-    "vi": "Trong một đợt tăng traffic, CloudOps engineer thấy CPU alarm của step scaling policy trong một Auto Scaling group đang ở trạng thái ALARM nhưng không có instance mới nào được launch. Group metrics cho thấy `GroupDesiredCapacity` bằng `GroupMaxSize`, và Activity history không có lần launch thất bại nào. Engineer nên làm gì?"
+    "en": "A company runs a web application on EC2 instances in an Auto Scaling group that spans private subnets in two Availability Zones behind an Application Load Balancer. The instances call an external payment API over the internet. The VPC has one NAT gateway in the public subnet of AZ a, and the route tables of both private subnets send 0.0.0.0/0 to it. During an outage of AZ a, the instances in AZ b stayed healthy, but every payment failed. Which change makes the design MOST highly available?",
+    "vi": "Một công ty chạy web application trên các EC2 instance trong một Auto Scaling group trải trên private subnet ở hai Availability Zone, phía sau Application Load Balancer. Các instance gọi một payment API bên ngoài qua internet. VPC chỉ có một NAT gateway ở public subnet của AZ a, và route table của cả hai private subnet đều trỏ 0.0.0.0/0 tới NAT gateway đó. Khi AZ a gặp sự cố, các instance ở AZ b vẫn healthy nhưng mọi giao dịch thanh toán đều lỗi. Thay đổi nào giúp thiết kế có tính sẵn sàng cao NHẤT?"
    },
    "o": [
     {
-     "en": "Increase the maximum capacity of the Auto Scaling group.",
-     "vi": "Tăng maximum capacity của Auto Scaling group."
+     "en": "Associate a secondary Elastic IP address with the existing NAT gateway so that it can handle more connections.",
+     "vi": "Gắn thêm một Elastic IP phụ cho NAT gateway hiện có để nó xử lý được nhiều kết nối hơn."
     },
     {
-     "en": "Reduce the scaling cooldown so the policy can run more often.",
-     "vi": "Giảm scaling cooldown để policy chạy thường xuyên hơn."
+     "en": "Create a NAT gateway in the public subnet of AZ b and point the AZ b private route table's default route to it.",
+     "vi": "Tạo một NAT gateway ở public subnet của AZ b và trỏ default route của private route table AZ b tới NAT gateway này."
     },
     {
-     "en": "Create a new launch template version that references an existing security group.",
-     "vi": "Tạo launch template version mới tham chiếu tới một security group đang tồn tại."
+     "en": "Move the instances to the public subnets and give them public IP addresses so that they no longer need a NAT gateway.",
+     "vi": "Chuyển các instance sang public subnet và gán public IP để chúng không cần NAT gateway nữa."
     },
     {
-     "en": "Resume the processes that were suspended by an administrative suspension.",
-     "vi": "Resume các process đã bị tạm dừng do administrative suspension."
+     "en": "Add an S3 gateway endpoint to both private route tables so that outbound calls bypass the NAT gateway.",
+     "vi": "Thêm S3 gateway endpoint vào cả hai private route table để các lời gọi ra ngoài không đi qua NAT gateway."
     }
    ],
    "a": [
-    0
+    1
    ],
    "why": [
     {
-     "en": "Correct: the group has reached its max size, so the policy cannot add instances until the max is raised.",
-     "vi": "Đúng: group đã chạm max size nên policy không thể thêm instance cho tới khi tăng max."
+     "en": "More Elastic IPs add connection capacity, but the NAT gateway still lives only in AZ a and goes down with it.",
+     "vi": "Thêm Elastic IP chỉ tăng số kết nối; NAT gateway vẫn chỉ nằm ở AZ a và sập cùng AZ a."
     },
     {
-     "en": "Wrong: cooldown does not matter when the desired capacity is already at the maximum.",
-     "vi": "Sai: cooldown không có ý nghĩa khi desired capacity đã bằng maximum."
+     "en": "Correct. A zonal NAT gateway is a single point of failure for other AZs. One NAT gateway per AZ, with each private route table using the NAT gateway in its own AZ, removes the cross-AZ dependency.",
+     "vi": "Đúng. NAT gateway zonal là single point of failure với các AZ khác. Mỗi AZ một NAT gateway, route table private của AZ nào dùng NAT gateway của AZ đó, sẽ bỏ được phụ thuộc chéo AZ."
     },
     {
-     "en": "Wrong: a deleted security group would cause failed launches in the Activity history.",
-     "vi": "Sai: security group bị xoá sẽ gây launch lỗi trong Activity history."
+     "en": "Instances behind an ALB should stay in private subnets without public IPs; this weakens security to fix an availability problem.",
+     "vi": "Instance sau ALB nên ở private subnet, không có public IP; cách này hy sinh bảo mật để sửa lỗi availability."
     },
     {
-     "en": "Wrong: administrative suspension follows repeated launch failures (over 24 hours); there are no failed launches here.",
-     "vi": "Sai: administrative suspension xảy ra khi launch lỗi liên tục (hơn 24 giờ); ở đây không có launch lỗi."
+     "en": "An S3 gateway endpoint only carries traffic to Amazon S3, not to an external payment API.",
+     "vi": "S3 gateway endpoint chỉ dẫn traffic tới Amazon S3, không dùng được cho payment API bên ngoài."
     }
    ],
    "ex": {
-    "en": "Scaling alarm firing but nothing launches and desired = max → the ASG hit its max capacity; raise the max (or check AZ capacity).",
-    "vi": "Alarm scaling đã kích hoạt nhưng không launch gì và desired = max → ASG đã chạm max capacity; tăng max (hoặc kiểm tra capacity của AZ)."
+    "en": "In the Multi-AZ web pattern every tier must span at least two AZs, including egress: use a zonal NAT gateway per AZ (or a regional NAT gateway, which expands to the AZs that have workloads). A single shared NAT gateway makes the healthy AZ depend on the failed one.",
+    "vi": "Trong mẫu web Multi-AZ, mọi tầng phải trải ≥ 2 AZ, kể cả đường ra internet: mỗi AZ một NAT gateway zonal (hoặc regional NAT gateway, tự mở rộng theo các AZ có workload). Dùng chung một NAT gateway khiến AZ còn sống phụ thuộc vào AZ đã sập."
    }
   },
   {
@@ -3437,55 +3437,55 @@
   {
    "d": 1,
    "task": "1.2",
-   "ref": "elb-monitoring",
+   "ref": "arch-self-healing",
    "type": "single",
    "pick": 1,
    "q": {
-    "en": "Users receive HTTP 504 errors from an Application Load Balancer, but only when they export large reports. Access logs show that these requests ran for about 60 seconds before failing, and the application logs show that report generation takes 70–90 seconds. The targets are healthy and CPU usage is low. The load balancer uses default settings. What should a CloudOps engineer do?",
-    "vi": "Người dùng nhận lỗi HTTP 504 từ một Application Load Balancer, nhưng chỉ khi export báo cáo lớn. Access log cho thấy các request này chạy khoảng 60 giây rồi lỗi, và log ứng dụng cho thấy việc tạo báo cáo mất 70–90 giây. Các target đều healthy và CPU thấp. Load balancer dùng cấu hình mặc định. CloudOps engineer nên làm gì?"
+    "en": "A company runs 30 standalone Amazon Linux EC2 instances. Application logs sometimes fill the root volume, and on-call engineers then connect and run the same cleanup commands. The company wants a CloudWatch alarm per instance when disk usage exceeds 85%, and wants the cleanup to run automatically only when an alarm fires, without scheduled scripts on the instances. Which solution meets these requirements with the LEAST operational overhead?",
+    "vi": "Một công ty chạy 30 EC2 instance Amazon Linux độc lập. Log của ứng dụng thỉnh thoảng làm đầy root volume, và kỹ sư trực phải vào máy chạy cùng một bộ lệnh dọn dẹp. Công ty muốn mỗi instance có một CloudWatch alarm khi dung lượng đĩa dùng vượt 85%, và muốn việc dọn dẹp tự chạy chỉ khi alarm kích hoạt, không dùng script chạy theo lịch trên instance. Giải pháp nào đáp ứng yêu cầu với operational overhead THẤP NHẤT?"
    },
    "o": [
     {
-     "en": "Increase the deregistration delay of the target group to 120 seconds so that in-flight report requests can complete.",
-     "vi": "Tăng deregistration delay của target group lên 120 giây để các request báo cáo đang chạy kịp hoàn tất."
+     "en": "Create alarms on the `DiskSpaceUtilization` metric that EC2 publishes in the `AWS/EC2` namespace, and add the EC2 Reboot action.",
+     "vi": "Tạo alarm trên metric `DiskSpaceUtilization` mà EC2 đẩy sẵn vào namespace `AWS/EC2`, và thêm EC2 action Reboot."
     },
     {
-     "en": "Increase the idle timeout of the load balancer to 120 seconds.",
-     "vi": "Tăng idle timeout của load balancer lên 120 giây."
+     "en": "Publish `disk_used_percent` with the CloudWatch agent, and add a cron job on each instance that deletes old logs every hour.",
+     "vi": "Đẩy `disk_used_percent` bằng CloudWatch agent, và thêm cron job trên mỗi instance để xoá log cũ mỗi giờ."
     },
     {
-     "en": "Add more targets to the target group, because a 504 error means that the load balancer has no healthy targets to route to.",
-     "vi": "Thêm target vào target group, vì lỗi 504 nghĩa là load balancer không còn target healthy để route tới."
+     "en": "Publish `disk_used_percent` with the CloudWatch agent, alarm on it, and use an EventBridge rule on the alarm state change to start an SSM Automation runbook.",
+     "vi": "Đẩy `disk_used_percent` bằng CloudWatch agent, tạo alarm trên metric đó, và dùng EventBridge rule bắt sự kiện đổi trạng thái alarm để chạy runbook SSM Automation."
     },
     {
-     "en": "Enable slow start on the target group so that targets receive report requests gradually and respond within the timeout.",
-     "vi": "Bật slow start trên target group để target nhận request báo cáo từ từ và phản hồi kịp trong timeout."
+     "en": "Publish `disk_used_percent` with the CloudWatch agent, and add the SSM Automation runbook as an action directly on each alarm.",
+     "vi": "Đẩy `disk_used_percent` bằng CloudWatch agent, và gắn trực tiếp runbook SSM Automation làm action của mỗi alarm."
     }
    ],
    "a": [
-    1
+    2
    ],
    "why": [
     {
-     "en": "Wrong: deregistration delay only applies to targets that are being deregistered; these targets stay registered.",
-     "vi": "Sai: deregistration delay chỉ áp dụng cho target đang bị deregister; các target này vẫn đang được đăng ký."
+     "en": "EC2 does not publish disk usage metrics by default; they come from the CloudWatch agent. A reboot also does not delete any logs.",
+     "vi": "EC2 không đẩy sẵn metric dung lượng đĩa; metric này đến từ CloudWatch agent. Reboot cũng không xoá log nào."
     },
     {
-     "en": "Correct: the ALB returns 504 when the target does not respond before the idle timeout (default 60 seconds) elapses; raise it above the longest expected response time.",
-     "vi": "Đúng: ALB trả 504 khi target không phản hồi trước khi hết idle timeout (mặc định 60 giây); hãy tăng nó cao hơn thời gian phản hồi dài nhất."
+     "en": "A cron job is the home-made scheduled script the company wants to avoid, and it runs whether or not the alarm fires.",
+     "vi": "Cron job chính là script tự viết chạy theo lịch mà công ty muốn tránh, và nó chạy bất kể alarm có kích hoạt hay không."
     },
     {
-     "en": "Wrong: no healthy targets produces 503, not 504, and these targets are healthy.",
-     "vi": "Sai: không còn target healthy cho lỗi 503, không phải 504, và các target ở đây đều healthy."
+     "en": "Correct. Detect (agent metric + alarm) → route (EventBridge rule on the alarm state change) → act (SSM Automation runbook that cleans the logs). Nothing runs on a schedule and the runbook is managed centrally.",
+     "vi": "Đúng. Phát hiện (metric agent + alarm) → định tuyến (EventBridge rule bắt sự kiện đổi trạng thái alarm) → hành động (runbook SSM Automation dọn log). Không có gì chạy theo lịch và runbook được quản lý tập trung."
     },
     {
-     "en": "Wrong: slow start ramps traffic to newly healthy targets; it does not make a 90-second request faster.",
-     "vi": "Sai: slow start tăng dần traffic cho target vừa healthy; không làm request 90 giây nhanh hơn."
+     "en": "Alarm actions can notify SNS, invoke Lambda, run EC2 or Auto Scaling actions, or create OpsItems/incidents, but they cannot start an Automation runbook directly; that is done through EventBridge.",
+     "vi": "Alarm action có thể gửi SNS, gọi Lambda, chạy EC2/Auto Scaling action hoặc tạo OpsItem/incident, nhưng không chạy trực tiếp runbook Automation; việc này đi qua EventBridge."
     }
    ],
    "ex": {
-    "en": "ALB 504 → target did not respond within the idle timeout (default 60 s) or no connection within 10 s. Long requests → raise the idle timeout. 503 → no healthy/registered targets. (ALB: target keep-alive shorter than idle timeout → 502.)",
-    "vi": "ALB 504 → target không phản hồi trong idle timeout (mặc định 60 giây) hoặc không kết nối được trong 10 giây. Request dài → tăng idle timeout. 503 → không có target healthy/đăng ký. (ALB: keep-alive của target ngắn hơn idle timeout → 502.)"
+    "en": "Self-healing chain from the notes: CloudWatch agent metric → alarm → EventBridge → SSM Automation runbook (e.g. clean logs or grow the EBS volume). Prefer this to cron scripts on the instances.",
+    "vi": "Chuỗi self-healing trong ghi chú: metric của CloudWatch agent → alarm → EventBridge → runbook SSM Automation (vd dọn log hoặc tăng EBS). Ưu tiên cách này thay vì cron script trên instance."
    }
   },
   {

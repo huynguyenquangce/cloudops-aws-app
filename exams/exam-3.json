@@ -2653,57 +2653,57 @@
   },
   {
    "d": 2,
-   "task": "2.2",
-   "ref": "asg-ops",
+   "task": "2.1",
+   "ref": "arch-serverless",
    "type": "single",
    "pick": 1,
    "q": {
-    "en": "An application on EC2 instances in an Auto Scaling group builds a 30 GB local cache on each instance's EBS root volume. The group uses ELB health checks. When an instance fails its health check, the team expects Auto Scaling to reboot it so that the cache survives, but the activity history shows that the instance is terminated and a new one is launched every time. What should a CloudOps engineer conclude?",
-    "vi": "Một ứng dụng trên các EC2 instance trong Auto Scaling group tạo cache cục bộ 30 GB trên EBS root volume của mỗi instance. Group dùng ELB health check. Khi một instance không qua health check, đội mong Auto Scaling reboot instance để giữ lại cache, nhưng activity history cho thấy lần nào instance cũng bị terminate và một instance mới được launch. CloudOps engineer nên kết luận gì?"
-   },
-   "ex": {
-    "en": "An Auto Scaling group heals by replacement: unhealthy instances (EC2, ELB or custom health checks) are terminated and new ones launched, never rebooted. Design instances to be disposable.",
-    "vi": "Auto Scaling group tự phục hồi bằng cách thay mới: instance unhealthy (EC2, ELB hay custom health check) bị terminate và launch instance mới, không bao giờ reboot. Hãy thiết kế instance để có thể bỏ đi bất cứ lúc nào."
+    "en": "A startup is launching a voting website. Traffic is near zero most of the day but jumps to thousands of requests per second for a few minutes during a live TV show, at unpredictable times. The small team has no time for OS patching or capacity planning and wants to pay almost nothing when the site is idle. After an accidental bulk delete, the votes must be recoverable to any second within the last 7 days. Which architecture meets these requirements?",
+    "vi": "Một startup ra mắt website bình chọn. Phần lớn thời gian traffic gần như bằng 0, nhưng tăng vọt lên hàng nghìn request mỗi giây trong vài phút khi có chương trình truyền hình trực tiếp, vào thời điểm không đoán trước. Nhóm nhỏ không có thời gian patch OS hay tính toán capacity, và muốn gần như không phải trả tiền khi website không có ai dùng. Nếu lỡ xoá hàng loạt, dữ liệu bình chọn phải khôi phục được về bất kỳ giây nào trong 7 ngày gần nhất. Kiến trúc nào đáp ứng các yêu cầu này?"
    },
    "o": [
     {
-     "en": "The health check grace period is too short; with a longer grace period Auto Scaling reboots an instance before it replaces it.",
-     "vi": "Health check grace period quá ngắn; với grace period dài hơn, Auto Scaling sẽ reboot instance trước khi thay mới nó."
+     "en": "S3 and CloudFront for the frontend, API Gateway and Lambda for the API, and a DynamoDB table with point-in-time recovery.",
+     "vi": "S3 và CloudFront cho frontend, API Gateway và Lambda cho API, và bảng DynamoDB bật point-in-time recovery."
     },
     {
-     "en": "A termination lifecycle hook must be added, because the hook can turn the termination of an instance into a reboot instead.",
-     "vi": "Phải thêm termination lifecycle hook, vì hook có thể biến việc terminate một instance thành reboot instance đó."
+     "en": "S3 and CloudFront for the frontend, API Gateway and Lambda for the API, and a DynamoDB table in a daily AWS Backup plan.",
+     "vi": "S3 và CloudFront cho frontend, API Gateway và Lambda cho API, và bảng DynamoDB nằm trong AWS Backup plan chạy hằng ngày."
     },
     {
-     "en": "The group must be switched to EC2 status checks only, because with EC2 health checks Auto Scaling reboots failed instances.",
-     "vi": "Phải chuyển group sang chỉ dùng EC2 status check, vì với EC2 health check thì Auto Scaling sẽ reboot instance bị lỗi."
+     "en": "An Auto Scaling group behind an ALB with CPU target tracking, and an RDS Multi-AZ DB instance with automated backups.",
+     "vi": "Auto Scaling group sau ALB với target tracking theo CPU, và RDS Multi-AZ DB instance có automated backup."
     },
     {
-     "en": "Auto Scaling never reboots unhealthy instances; it replaces them, so the design must not rely on data kept on an instance.",
-     "vi": "Auto Scaling không bao giờ reboot instance unhealthy mà thay mới, nên thiết kế không được phụ thuộc vào dữ liệu nằm trên instance."
-    }
-   ],
-   "why": [
-    {
-     "en": "A grace period only delays the first health checks after launch; it never makes Auto Scaling reboot instances.",
-     "vi": "Grace period chỉ hoãn các lần health check đầu tiên sau khi launch; không bao giờ khiến Auto Scaling reboot instance."
-    },
-    {
-     "en": "A termination hook only pauses the instance in a wait state for custom actions; the instance is still terminated afterwards.",
-     "vi": "Termination hook chỉ giữ instance ở trạng thái chờ để chạy custom action; sau đó instance vẫn bị terminate."
-    },
-    {
-     "en": "Whatever the health check type (EC2 or ELB), an unhealthy instance is still terminated and replaced.",
-     "vi": "Dù health check là EC2 hay ELB, instance unhealthy vẫn bị terminate và thay mới."
-    },
-    {
-     "en": "Correct: an unhealthy instance in an Auto Scaling group is terminated and replaced by a new one; Auto Scaling does not reboot it. Caches must be rebuilt or kept outside the instance.",
-     "vi": "Đúng: instance unhealthy trong Auto Scaling group bị terminate và thay bằng instance mới; Auto Scaling không reboot. Cache phải được dựng lại hoặc lưu bên ngoài instance."
+     "en": "S3 and CloudFront for the frontend, one EC2 instance in an Auto Scaling group for the API, and DynamoDB with point-in-time recovery.",
+     "vi": "S3 và CloudFront cho frontend, một EC2 instance trong Auto Scaling group cho API, và DynamoDB bật point-in-time recovery."
     }
    ],
    "a": [
-    3
-   ]
+    0
+   ],
+   "why": [
+    {
+     "en": "Correct. Every component scales on its own and is billed per request, there is no server to patch, and DynamoDB PITR restores the table to any second in its recovery window.",
+     "vi": "Đúng. Mọi thành phần tự scale và tính tiền theo request, không có server để patch, và DynamoDB PITR khôi phục bảng về bất kỳ giây nào trong khoảng recovery."
+    },
+    {
+     "en": "The compute layer fits, but a daily backup can only restore to the time of each backup, not to any second.",
+     "vi": "Phần compute phù hợp, nhưng backup hằng ngày chỉ khôi phục về thời điểm của từng bản backup, không phải bất kỳ giây nào."
+    },
+    {
+     "en": "EC2 instances must be patched, scale-out lags behind sudden spikes, and the always-on capacity costs money when idle.",
+     "vi": "EC2 phải patch, scale-out chậm hơn đỉnh tải đột ngột, và capacity chạy liên tục vẫn tốn tiền khi không ai dùng."
+    },
+    {
+     "en": "A single EC2 instance for the API still needs patching, cannot absorb the spikes and costs money when idle.",
+     "vi": "Một EC2 instance cho API vẫn phải patch, không chịu được đỉnh tải và vẫn tốn tiền khi không dùng."
+    }
+   ],
+   "ex": {
+    "en": "Spiky or unpredictable traffic + LEAST operational overhead + pay per use → serverless: S3/CloudFront, API Gateway, Lambda, DynamoDB. For reliability, turn on DynamoDB point-in-time recovery.",
+    "vi": "Traffic tăng đột ngột/khó đoán + operational overhead THẤP NHẤT + trả theo mức dùng → serverless: S3/CloudFront, API Gateway, Lambda, DynamoDB. Về reliability, bật DynamoDB point-in-time recovery."
+   }
   },
   {
    "d": 1,
@@ -3482,56 +3482,56 @@
   {
    "d": 1,
    "task": "1.2",
-   "ref": "elb-monitoring",
+   "ref": "arch-self-healing",
    "type": "single",
    "pick": 1,
    "q": {
-    "en": "Users report that pages served through an Application Load Balancer become slow every weekday at noon. CloudWatch shows that during these periods `TargetResponseTime` rises from 0.1 seconds to about 3 seconds, `RequestCountPerTarget` doubles, the targets' average `CPUUtilization` reaches 95%, `HealthyHostCount` is unchanged and `HTTPCode_ELB_5XX_Count` stays at 0. What should a CloudOps engineer do?",
-    "vi": "Người dùng báo rằng các trang phục vụ qua Application Load Balancer bị chậm vào buổi trưa mỗi ngày làm việc. CloudWatch cho thấy trong các khoảng này `TargetResponseTime` tăng từ 0,1 giây lên khoảng 3 giây, `RequestCountPerTarget` tăng gấp đôi, `CPUUtilization` trung bình của các target lên 95%, `HealthyHostCount` không đổi và `HTTPCode_ELB_5XX_Count` vẫn bằng 0. CloudOps engineer nên làm gì?"
-   },
-   "ex": {
-    "en": "`TargetResponseTime` isolates latency spent in the targets. High target latency plus high CPU and more requests per target means the backend needs more capacity, not a load balancer change.",
-    "vi": "`TargetResponseTime` tách riêng độ trễ nằm ở target. Latency target cao kèm CPU cao và nhiều request mỗi target hơn nghĩa là backend cần thêm capacity, không phải đổi cấu hình load balancer."
+    "en": "A company runs a stateless web tier of 40 EC2 instances in an Auto Scaling group that uses ELB health checks, and one standalone EBS-backed EC2 instance that hosts a license server. Clients reach the license server by its private IP address. A CloudOps engineer proposes a `StatusCheckFailed_System` alarm with the EC2 Recover action for every instance. What is the MOST operationally efficient way to recover automatically from underlying host failures?",
+    "vi": "Một công ty chạy web tier stateless gồm 40 EC2 instance trong Auto Scaling group dùng ELB health check, và một EC2 instance độc lập dùng EBS làm license server. Client kết nối license server qua private IP của nó. Kỹ sư CloudOps đề xuất tạo alarm `StatusCheckFailed_System` với EC2 action Recover cho mọi instance. Cách nào hiệu quả NHẤT về vận hành để tự phục hồi khi host vật lý bên dưới bị lỗi?"
    },
    "o": [
     {
-     "en": "Raise the load balancer's idle timeout so that slow responses have more time to reach the clients.",
-     "vi": "Tăng idle timeout của load balancer để các response chậm có thêm thời gian về tới client."
+     "en": "Create the Recover alarms for all 41 instances, and add alarms for each new instance that Auto Scaling launches.",
+     "vi": "Tạo alarm Recover cho cả 41 instance, và thêm alarm cho từng instance mới mà Auto Scaling tạo ra."
     },
     {
-     "en": "Replace the Application Load Balancer with a Network Load Balancer, which adds less latency to requests.",
-     "vi": "Thay Application Load Balancer bằng Network Load Balancer, vốn thêm ít latency hơn cho request."
+     "en": "Move the license server into its own Auto Scaling group with a minimum and maximum of one instance.",
+     "vi": "Đưa license server vào một Auto Scaling group riêng với minimum và maximum là một instance."
     },
     {
-     "en": "Add a scaling policy to the targets' Auto Scaling group so that more instances share the noon load.",
-     "vi": "Thêm scaling policy cho Auto Scaling group của các target để có thêm instance cùng gánh tải buổi trưa."
+     "en": "Let the Auto Scaling group replace failed web instances, and create the Recover alarm only for the license server.",
+     "vi": "Để Auto Scaling group tự thay instance web bị lỗi, và chỉ tạo alarm Recover cho license server."
     },
     {
-     "en": "Turn on cross-zone load balancing on the load balancer so that requests reach all of the targets evenly.",
-     "vi": "Bật cross-zone load balancing trên load balancer để request được chia đều tới tất cả target."
-    }
-   ],
-   "why": [
-    {
-     "en": "Incorrect. No requests are timing out (no ELB 5XX); a longer idle timeout does not make the targets respond faster.",
-     "vi": "Sai. Không có request nào bị timeout (không có ELB 5XX); idle timeout dài hơn không làm target phản hồi nhanh hơn."
-    },
-    {
-     "en": "Incorrect. The delay is spent inside the targets, as `TargetResponseTime` shows; a different load balancer type would not reduce it.",
-     "vi": "Sai. Độ trễ nằm bên trong target, như `TargetResponseTime` cho thấy; đổi loại load balancer không giảm được nó."
-    },
-    {
-     "en": "Correct. `TargetResponseTime` measures the time the targets take to respond; together with high CPU and doubled requests per target, it shows the targets are overloaded, so adding capacity fixes it.",
-     "vi": "Đúng. `TargetResponseTime` đo thời gian target phản hồi; cùng với CPU cao và số request mỗi target tăng gấp đôi, nó cho thấy target bị quá tải, nên thêm capacity sẽ khắc phục."
-    },
-    {
-     "en": "Incorrect. Cross-zone load balancing is always on at the ALB level; the problem is total capacity, not uneven distribution.",
-     "vi": "Sai. Cross-zone load balancing trên ALB luôn bật ở cấp load balancer; vấn đề là tổng capacity, không phải phân phối lệch."
+     "en": "Create alarms with the EC2 Reboot action for all 41 instances, because a reboot moves an instance to new hardware.",
+     "vi": "Tạo alarm với EC2 action Reboot cho cả 41 instance, vì reboot sẽ chuyển instance sang phần cứng mới."
     }
    ],
    "a": [
     2
-   ]
+   ],
+   "why": [
+    {
+     "en": "Per-instance alarms for a fleet that Auto Scaling replaces all the time create constant extra work; the group already replaces unhealthy instances.",
+     "vi": "Alarm theo từng instance cho một fleet mà Auto Scaling liên tục thay mới tạo thêm việc liên tục; group vốn đã tự thay instance hỏng."
+    },
+    {
+     "en": "A replacement instance gets a new private IP address, so clients configured with the old address would break.",
+     "vi": "Instance thay thế nhận private IP mới, nên client đang cấu hình theo IP cũ sẽ hỏng."
+    },
+    {
+     "en": "Correct. Fleets in an Auto Scaling group heal by replacement. A standalone instance that must keep its identity uses Recover, which keeps the instance ID, private IP and EBS volumes on new hardware.",
+     "vi": "Đúng. Fleet trong Auto Scaling group tự lành bằng cách thay mới. Instance độc lập cần giữ nguyên danh tính thì dùng Recover, giữ instance ID, private IP và EBS volume khi chuyển sang phần cứng mới."
+    },
+    {
+     "en": "A reboot keeps the instance on the same host, so it does not fix a host problem; Recover migrates the instance.",
+     "vi": "Reboot giữ instance trên cùng host nên không sửa được lỗi host; Recover mới chuyển instance đi."
+    }
+   ],
+   "ex": {
+    "en": "Self-healing table: host failure on a standalone instance → `StatusCheckFailed_System` alarm + Recover; unhealthy instance in an ASG → the group terminates and replaces it. Extra note: supported instances also get simplified automatic recovery by default; the alarm adds faster recovery and SNS notifications.",
+    "vi": "Bảng self-healing: host lỗi với instance độc lập → alarm `StatusCheckFailed_System` + Recover; instance hỏng trong ASG → group terminate và thay mới. Ghi chú thêm: instance được hỗ trợ cũng có simplified automatic recovery bật mặc định; alarm cho phục hồi nhanh hơn và gửi được SNS."
+   }
   },
   {
    "d": 5,
@@ -3643,57 +3643,57 @@
   },
   {
    "d": 2,
-   "task": "2.1",
-   "ref": "asg-lifecycle",
+   "task": "2.3",
+   "ref": "arch-dr",
    "type": "single",
    "pick": 1,
    "q": {
-    "en": "An Auto Scaling group uses a target tracking policy that keeps average CPU at 50%. It also has a warm pool that keeps 6 pre-initialized instances in the Running state, which are almost idle. A CloudOps engineer is worried that these idle warm pool instances will pull the group's average CPU down and stop the policy from scaling out during a traffic spike. What is the actual behavior?",
-    "vi": "Một Auto Scaling group dùng target tracking policy giữ CPU trung bình ở 50%. Group cũng có warm pool giữ 6 instance đã khởi tạo sẵn ở trạng thái Running, gần như không làm gì. CloudOps engineer lo rằng các instance nhàn rỗi trong warm pool sẽ kéo CPU trung bình của group xuống và khiến policy không scale out khi traffic tăng đột biến. Hành vi thực tế là gì?"
-   },
-   "ex": {
-    "en": "Warm pool instances sit beside the Auto Scaling group: they are not part of the group's metrics and don't influence scaling policies. They count toward desired capacity only when they leave the pool during a scale-out.",
-    "vi": "Instance trong warm pool nằm cạnh Auto Scaling group: chúng không thuộc metric của group và không ảnh hưởng tới scaling policy. Chúng chỉ được tính vào desired capacity khi rời pool trong lúc scale out."
+    "en": "A company's DR plan relies on S3 Cross-Region Replication and a cross-Region RDS read replica. In a drill, a faulty script deletes many objects and corrupts a database table, and both changes reach the DR Region within minutes, so nothing can be restored to its state before the incident. The company also wants recovery points that no one, including administrators, can delete early. Which solution should a CloudOps engineer add?",
+    "vi": "Kế hoạch DR của một công ty dựa vào S3 Cross-Region Replication và một cross-Region read replica của RDS. Trong buổi diễn tập, một script lỗi xoá nhiều object và làm hỏng một bảng database; cả hai thay đổi tới region DR trong vài phút, nên không có gì khôi phục được về trạng thái trước sự cố. Công ty cũng muốn các recovery point không ai, kể cả admin, xoá được trước hạn. Kỹ sư CloudOps nên bổ sung giải pháp nào?"
    },
    "o": [
     {
-     "en": "The policy suspends itself while the warm pool holds Running instances and resumes only after they are moved to Stopped.",
-     "vi": "Policy tự tạm dừng khi warm pool còn instance Running và chỉ chạy lại sau khi chúng được chuyển sang Stopped."
+     "en": "Add a second cross-Region read replica and enable S3 Replication Time Control so the copies stay more current.",
+     "vi": "Thêm một cross-Region read replica thứ hai và bật S3 Replication Time Control để các bản sao luôn mới hơn."
     },
     {
-     "en": "Running warm pool instances count as InService capacity, so the policy does not scale out until the warm pool is empty.",
-     "vi": "Instance Running trong warm pool được tính là capacity InService, nên policy không scale out cho tới khi warm pool trống."
+     "en": "Use an AWS Backup plan with point-in-time backups and cross-Region copies to a vault locked in Vault Lock compliance mode.",
+     "vi": "Dùng AWS Backup plan với backup point-in-time và copy cross-Region sang một vault được khoá bằng Vault Lock ở compliance mode."
     },
     {
-     "en": "Warm pool instances are not counted in the group's metrics, so the policy scales out based on the InService instances only.",
-     "vi": "Instance trong warm pool không được tính vào metric của group, nên policy scale out chỉ dựa trên các instance InService."
+     "en": "Enable Multi-AZ on the RDS primary and replicate the S3 bucket to a second bucket in the same Region.",
+     "vi": "Bật Multi-AZ cho RDS primary và replicate S3 bucket sang một bucket thứ hai trong cùng region."
     },
     {
-     "en": "Warm pool instances are included in the average CPU, so the target value must be lowered to compensate for their idle load.",
-     "vi": "Instance trong warm pool được tính vào CPU trung bình, nên phải hạ target value để bù cho phần tải nhàn rỗi của chúng."
-    }
-   ],
-   "why": [
-    {
-     "en": "No such behavior exists; the pool state (Running, Stopped, Hibernated) affects cost and start-up speed, not whether policies run.",
-     "vi": "Không có hành vi này; trạng thái pool (Running, Stopped, Hibernated) ảnh hưởng tới chi phí và tốc độ khởi động, không quyết định policy có chạy hay không."
-    },
-    {
-     "en": "Warm pool instances only count toward desired capacity after they leave the pool (warm start); while waiting they are not InService.",
-     "vi": "Instance trong warm pool chỉ được tính vào desired capacity sau khi rời pool (warm start); trong lúc chờ chúng không phải InService."
-    },
-    {
-     "en": "Correct: instances in a warm pool don't count towards the Auto Scaling group's metrics, so they have no effect on scaling policies; the policy reacts to the CPU of the InService instances.",
-     "vi": "Đúng: instance trong warm pool không được tính vào metric của Auto Scaling group, nên không ảnh hưởng tới scaling policy; policy phản ứng theo CPU của các instance InService."
-    },
-    {
-     "en": "Warm pool instances are excluded from the group's metrics, so there is nothing to compensate for.",
-     "vi": "Instance trong warm pool không nằm trong metric của group, nên không có gì phải bù."
+     "en": "Increase the RDS automated backup retention in the primary Region to 35 days and keep the current replication setup unchanged.",
+     "vi": "Tăng thời gian giữ automated backup của RDS ở region chính lên 35 ngày và giữ nguyên replication hiện tại."
     }
    ],
    "a": [
-    2
-   ]
+    1
+   ],
+   "why": [
+    {
+     "en": "More or faster replication copies the deletion and corruption even faster; it adds no older recovery point.",
+     "vi": "Replicate nhiều hơn hay nhanh hơn chỉ chép việc xoá và dữ liệu hỏng nhanh hơn; không thêm recovery point cũ nào."
+    },
+    {
+     "en": "Correct. Point-in-time backups keep the state from before the incident, cross-Region copies survive a Regional failure, and Vault Lock in compliance mode stops anyone, including the root user, from deleting recovery points early or removing the lock.",
+     "vi": "Đúng. Backup point-in-time giữ trạng thái trước sự cố, bản copy cross-Region sống sót khi mất region, và Vault Lock ở compliance mode ngăn mọi người, kể cả root user, xoá recovery point trước hạn hay gỡ lock."
+    },
+    {
+     "en": "Multi-AZ and same-Region replication are also live copies that receive the same bad changes, and they do not protect against losing the Region.",
+     "vi": "Multi-AZ và replication cùng region cũng là bản sao sống nhận cùng thay đổi xấu, và không chống được mất cả region."
+    },
+    {
+     "en": "This helps only the database, only in the primary Region, and administrators can still delete those backups; S3 is not covered.",
+     "vi": "Cách này chỉ giúp database, chỉ ở region chính, và admin vẫn xoá được các backup đó; S3 không được bảo vệ."
+    }
+   ],
+   "ex": {
+    "en": "Replication does not replace backups: accidental deletes and corruption replicate too. Keep point-in-time backups (S3 Versioning, snapshots, AWS Backup) and copy them to the DR Region. Extra note: Vault Lock governance mode can still be removed by users with the right IAM permissions; only compliance mode is immutable for everyone.",
+    "vi": "Replication không thay được backup: xoá nhầm và dữ liệu hỏng cũng được replicate. Luôn giữ backup point-in-time (S3 Versioning, snapshot, AWS Backup) và copy sang region DR. Ghi chú thêm: Vault Lock ở governance mode vẫn gỡ được bởi người có đủ quyền IAM; chỉ compliance mode là không ai thay đổi được."
+   }
   }
  ]
 }

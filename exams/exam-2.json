@@ -2094,56 +2094,56 @@
   },
   {
    "d": 3,
-   "task": "3.1",
-   "ref": "asg-lifecycle",
+   "task": "3.2",
+   "ref": "arch-self-healing",
    "type": "single",
    "pick": 1,
    "q": {
-    "en": "An Auto Scaling group runs an application whose instances need 12 minutes of bootstrapping before they can serve traffic. During sudden traffic spikes, scale-out is too slow. The company does not want to pay for extra running instances that sit idle. What should a CloudOps engineer do?",
-    "vi": "Một Auto Scaling group chạy ứng dụng mà instance cần 12 phút bootstrap trước khi phục vụ traffic. Khi traffic tăng đột ngột, scale out quá chậm. Công ty không muốn trả tiền cho instance chạy dư thừa ở trạng thái nhàn rỗi. CloudOps engineer nên làm gì?"
+    "en": "A company created an EventBridge rule that matches the CloudTrail `PutBucketPolicy` and `DeletePublicAccessBlock` API calls and invokes a Lambda function that blocks public access again. An audit later finds several buckets, created before the rule existed, that are still publicly readable. The company wants every existing and future bucket to be evaluated continuously and fixed automatically, with the LEAST custom code. What should a CloudOps engineer do?",
+    "vi": "Một công ty đã tạo EventBridge rule bắt các API call `PutBucketPolicy` và `DeletePublicAccessBlock` từ CloudTrail và gọi một Lambda function để chặn public access trở lại. Sau đó audit phát hiện vài bucket, được tạo trước khi có rule, vẫn cho đọc công khai. Công ty muốn mọi bucket hiện có và sau này đều được đánh giá liên tục và tự động sửa, với ít code tự viết NHẤT. Kỹ sư CloudOps nên làm gì?"
    },
    "o": [
     {
-     "en": "Add a warm pool to the Auto Scaling group with instances kept in the Stopped state.",
-     "vi": "Thêm warm pool cho Auto Scaling group với instance giữ ở trạng thái Stopped."
+     "en": "Add more API calls, such as `PutBucketAcl` and `PutObjectAcl`, to the rule's event pattern so that it catches every way to make a bucket public.",
+     "vi": "Thêm các API call khác như `PutBucketAcl` và `PutObjectAcl` vào event pattern của rule để bắt mọi cách làm bucket thành public."
     },
     {
-     "en": "Increase the desired capacity of the Auto Scaling group to handle the peak load at all times.",
-     "vi": "Tăng desired capacity của Auto Scaling group đủ cho tải đỉnh mọi lúc."
+     "en": "Deploy an AWS Config managed rule that detects public buckets, with automatic remediation by an AWS managed SSM Automation runbook.",
+     "vi": "Triển khai AWS Config managed rule phát hiện bucket public, kèm automatic remediation bằng runbook SSM Automation do AWS quản lý."
     },
     {
-     "en": "Add a launch lifecycle hook with a heartbeat timeout of 12 minutes so that instances finish bootstrapping before they receive traffic.",
-     "vi": "Thêm launch lifecycle hook với heartbeat timeout 12 phút để instance bootstrap xong trước khi nhận traffic."
+     "en": "Schedule the Lambda function every hour with EventBridge Scheduler to scan all buckets and fix the public ones.",
+     "vi": "Lên lịch chạy Lambda function mỗi giờ bằng EventBridge Scheduler để quét mọi bucket và sửa các bucket public."
     },
     {
-     "en": "Start an instance refresh with a lower instance warm-up time.",
-     "vi": "Chạy instance refresh với instance warm-up time thấp hơn."
+     "en": "Enable S3 Versioning on every bucket so that a public bucket can be rolled back to an earlier private version.",
+     "vi": "Bật S3 Versioning trên mọi bucket để có thể quay bucket public về một version private trước đó."
     }
    ],
    "a": [
-    0
+    1
    ],
    "why": [
     {
-     "en": "Correct: a warm pool holds pre-initialised instances; Stopped instances avoid compute charges while cutting scale-out latency.",
-     "vi": "Đúng: warm pool giữ instance đã khởi tạo sẵn; ở trạng thái Stopped thì không tốn phí compute mà vẫn giảm độ trễ scale out."
+     "en": "An event rule only reacts to API calls made after it exists, so the buckets that are already public stay public.",
+     "vi": "Event rule chỉ phản ứng với API call xảy ra sau khi rule tồn tại, nên các bucket đã public từ trước vẫn public."
     },
     {
-     "en": "Wrong: over-provisioning means paying for idle running instances.",
-     "vi": "Sai: over-provisioning nghĩa là trả tiền cho instance chạy nhàn rỗi."
+     "en": "Correct. Config evaluates the current configuration of every bucket, existing and new, marks violations NON_COMPLIANT and runs the remediation runbook automatically, with no custom code.",
+     "vi": "Đúng. Config đánh giá cấu hình hiện tại của mọi bucket, cả cũ lẫn mới, đánh dấu NON_COMPLIANT và tự chạy runbook remediation, không cần code tự viết."
     },
     {
-     "en": "Wrong: a hook pauses launches for setup; it does not pre-initialise capacity.",
-     "vi": "Sai: hook tạm dừng launch để setup; không khởi tạo capacity trước."
+     "en": "A scheduled scanner would find old buckets, but it is custom code to maintain, and it leaves gaps of up to an hour between scans.",
+     "vi": "Script quét theo lịch tìm được bucket cũ nhưng là code tự viết phải bảo trì, và có khoảng trống tới một giờ giữa các lần quét."
     },
     {
-     "en": "Wrong: instance refresh replaces instances; a shorter warm-up does not make bootstrapping faster.",
-     "vi": "Sai: instance refresh dùng để thay instance; warm-up ngắn hơn không làm bootstrap nhanh hơn."
+     "en": "Versioning keeps object versions; it does not version bucket policies or access settings.",
+     "vi": "Versioning giữ các version của object, không lưu version cho bucket policy hay thiết lập truy cập."
     }
    ],
    "ex": {
-    "en": "Slow scale-out due to long bootstrap → warm pool (Running, Stopped or Hibernated). Warm pool instances don't count toward ASG metrics.",
-    "vi": "Scale out chậm do bootstrap lâu → warm pool (Running, Stopped hoặc Hibernated). Instance trong warm pool không tính vào metric của ASG."
+    "en": "Three triggers: metric alarms, API events (CloudTrail → EventBridge) and configuration state (Config). Only Config evaluates resources that were already misconfigured before automation existed; pair it with an SSM Automation remediation.",
+    "vi": "Ba đường kích hoạt: metric alarm, API event (CloudTrail → EventBridge) và trạng thái cấu hình (Config). Chỉ Config đánh giá cả tài nguyên đã sai cấu hình từ trước khi có tự động hoá; kết hợp với remediation bằng SSM Automation."
    }
   },
   {
@@ -2490,56 +2490,56 @@
   },
   {
    "d": 2,
-   "task": "2.1",
-   "ref": "asg-lifecycle",
+   "task": "2.3",
+   "ref": "arch-dr",
    "type": "single",
    "pick": 1,
    "q": {
-    "en": "A security team has published a patched AMI. A CloudOps engineer has created a new launch template version that uses it. All 20 instances in the production Auto Scaling group must be replaced with the new version while at least 90% of capacity remains in service. Which approach requires the LEAST effort?",
-    "vi": "Đội security vừa phát hành một AMI đã vá lỗi. CloudOps engineer đã tạo launch template version mới dùng AMI này. Cả 20 instance trong Auto Scaling group production phải được thay bằng version mới trong khi vẫn giữ ít nhất 90% capacity in service. Cách nào tốn ít công nhất?"
+    "en": "A company runs an order system on EC2 instances in an Auto Scaling group with an RDS for MySQL database in one Region. For a Regional disaster, the business accepts losing at most a few minutes of orders and needs the system back within 1 hour. The DR Region must cost as little as possible while idle and does not need to serve any traffic before a failover. Which DR strategy should a CloudOps engineer implement?",
+    "vi": "Một công ty chạy hệ thống đặt hàng trên các EC2 instance trong Auto Scaling group, dùng database RDS for MySQL, tất cả trong một region. Khi cả region gặp thảm hoạ, doanh nghiệp chấp nhận mất tối đa vài phút đơn hàng và cần hệ thống chạy lại trong vòng 1 giờ. Region DR phải tốn ít chi phí nhất có thể khi không dùng và không cần phục vụ traffic trước khi failover. Kỹ sư CloudOps nên triển khai chiến lược DR nào?"
    },
    "o": [
     {
-     "en": "Double the desired capacity, wait for new instances, then reduce it to the original value.",
-     "vi": "Tăng gấp đôi desired capacity, chờ instance mới, rồi giảm về giá trị ban đầu."
+     "en": "Backup and restore: copy nightly RDS snapshots and AMIs to the DR Region and deploy the stack with IaC when needed.",
+     "vi": "Backup & restore: copy snapshot RDS và AMI hằng đêm sang region DR, khi cần thì dựng stack bằng IaC."
     },
     {
-     "en": "Start an instance refresh with a minimum healthy percentage of 90%.",
-     "vi": "Chạy instance refresh với minimum healthy percentage là 90%."
+     "en": "Warm standby: keep a scaled-down Auto Scaling group and a cross-Region read replica running in the DR Region at all times.",
+     "vi": "Warm standby: lúc nào cũng chạy một Auto Scaling group thu nhỏ và một cross-Region read replica ở region DR."
     },
     {
-     "en": "Terminate the instances one by one from the EC2 console and wait for the group to launch replacements.",
-     "vi": "Terminate từng instance trên EC2 console và chờ group launch instance thay thế."
+     "en": "Multi-site active/active: run full capacity in both Regions and send users to both with Global Accelerator.",
+     "vi": "Multi-site active/active: chạy đủ tải ở cả hai region và đưa người dùng tới cả hai bằng Global Accelerator."
     },
     {
-     "en": "Create a new Auto Scaling group with the new template and delete the old group.",
-     "vi": "Tạo Auto Scaling group mới với template mới rồi xoá group cũ."
+     "en": "Pilot light: keep a cross-Region RDS read replica and copied AMIs in the DR Region, with app servers off until failover.",
+     "vi": "Pilot light: giữ một cross-Region read replica của RDS và AMI đã copy ở region DR, server ứng dụng tắt cho tới khi failover."
     }
    ],
    "a": [
-    1
+    3
    ],
    "why": [
     {
-     "en": "Wrong: the termination policy does not guarantee that the old instances are the ones removed, and it needs manual steps.",
-     "vi": "Sai: termination policy không đảm bảo instance cũ là instance bị gỡ, và cần thao tác thủ công."
+     "en": "Nightly snapshots mean up to a day of lost orders, which breaks the RPO of a few minutes.",
+     "vi": "Snapshot hằng đêm có thể mất tới một ngày đơn hàng, vi phạm RPO vài phút."
     },
     {
-     "en": "Correct: `StartInstanceRefresh` replaces instances in batches while respecting the minimum healthy percentage.",
-     "vi": "Đúng: `StartInstanceRefresh` thay instance theo từng đợt và tuân theo minimum healthy percentage."
+     "en": "Warm standby meets the targets, but it keeps compute running all the time, so it costs more than needed when no traffic is required before failover.",
+     "vi": "Warm standby đạt mục tiêu nhưng luôn chạy compute, nên tốn hơn mức cần khi không phải phục vụ traffic trước failover."
     },
     {
-     "en": "Wrong: works but is manual and error-prone.",
-     "vi": "Sai: chạy được nhưng thủ công và dễ sai sót."
+     "en": "Active/active gives near-zero RPO/RTO at the highest cost; the requirements do not need it.",
+     "vi": "Active/active cho RPO/RTO gần 0 với chi phí cao nhất; yêu cầu không cần tới mức đó."
     },
     {
-     "en": "Wrong: more work, and capacity could drop if the switch is not coordinated with the load balancer.",
-     "vi": "Sai: tốn công hơn, và capacity có thể giảm nếu không phối hợp chuyển đổi với load balancer."
+     "en": "Correct. Continuous data replication keeps the RPO at minutes, and switching on the servers from the copied AMIs fits a 1-hour RTO, with almost no compute cost while idle.",
+     "vi": "Đúng. Replicate dữ liệu liên tục giữ RPO ở mức phút, bật server từ AMI đã copy vừa với RTO 1 giờ, gần như không tốn compute khi không dùng."
     }
    ],
    "ex": {
-    "en": "Replace every instance with a new AMI / launch template version → Instance Refresh (minimum healthy percentage + warm-up).",
-    "vi": "Thay toàn bộ instance theo AMI / launch template version mới → Instance Refresh (minimum healthy percentage + warm-up)."
+    "en": "Pick by RPO/RTO and cost: backup & restore (hours) → pilot light (data replicated, compute off; tens of minutes) → warm standby (scaled-down live copy; minutes) → active/active (near zero). Pilot light cannot take traffic until servers are switched on; warm standby can.",
+    "vi": "Chọn theo RPO/RTO và chi phí: backup & restore (giờ) → pilot light (dữ liệu replicate, compute tắt; chục phút) → warm standby (bản thu nhỏ đang chạy; phút) → active/active (gần 0). Pilot light chưa nhận traffic được cho tới khi bật server; warm standby thì nhận được ngay."
    }
   },
   {
@@ -2904,65 +2904,65 @@
   },
   {
    "d": 5,
-   "task": "5.3",
-   "ref": "elb-monitoring",
+   "task": "5.1",
+   "ref": "arch-private-ops",
    "type": "multi",
    "pick": 2,
    "q": {
-    "en": "A company sees a rise in HTTP 5XX errors on its Application Load Balancer. A CloudOps engineer must determine whether the errors are generated by the EC2 targets, and the compliance team requires a per-request record including client IP, latency and request path that is kept even after instances are terminated. Which actions should the engineer take?",
-    "vi": "Một công ty thấy lỗi HTTP 5XX trên Application Load Balancer tăng. CloudOps engineer phải xác định lỗi có phải do EC2 target sinh ra không, và đội compliance yêu cầu bản ghi từng request gồm client IP, latency và request path, được giữ lại kể cả khi instance đã bị terminate. Engineer nên làm những gì?"
+    "en": "A company is building a new VPC that has no internet gateway and no NAT gateway. EC2 instances in its private subnets run a current SSM Agent and have an instance profile with `AmazonSSMManagedInstanceCore`. Company standards require each interface endpoint to use its own new security group, which starts with no inbound rules. Administrators must be able to open Session Manager sessions to the instances. Which combination of steps should a CloudOps engineer take?",
+    "vi": "Một công ty đang dựng VPC mới không có internet gateway và NAT gateway. EC2 instance trong private subnet chạy SSM Agent bản mới và có instance profile với `AmazonSSMManagedInstanceCore`. Chuẩn của công ty yêu cầu mỗi interface endpoint dùng một security group mới riêng, ban đầu không có inbound rule nào. Admin phải mở được phiên Session Manager tới các instance. Kỹ sư CloudOps nên thực hiện tổ hợp bước nào?"
    },
    "o": [
     {
-     "en": "Check the target-generated 5XX metric (`HTTPCode_Target_5XX_Count`) in CloudWatch.",
-     "vi": "Xem metric 5XX do target sinh ra (`HTTPCode_Target_5XX_Count`) trong CloudWatch."
+     "en": "Add an inbound rule for HTTPS 443 from the endpoints' security group to the instances' security group.",
+     "vi": "Thêm inbound rule HTTPS 443 từ security group của endpoint vào security group của instance."
     },
     {
-     "en": "Enable AWS CloudTrail data events for Elastic Load Balancing to record every HTTP request handled by the ALB.",
-     "vi": "Bật AWS CloudTrail data event cho Elastic Load Balancing để ghi mọi HTTP request mà ALB xử lý."
+     "en": "Create interface endpoints for `ssm` and `ssmmessages` in the private subnets with private DNS enabled.",
+     "vi": "Tạo interface endpoint `ssm` và `ssmmessages` trong các private subnet và bật private DNS."
     },
     {
-     "en": "Monitor `SpilloverCount` to find which targets return 5XX errors.",
-     "vi": "Theo dõi `SpilloverCount` để tìm target nào trả lỗi 5XX."
+     "en": "Create a gateway endpoint for Systems Manager and add it to the private subnets' route tables.",
+     "vi": "Tạo gateway endpoint cho Systems Manager và thêm vào route table của các private subnet."
     },
     {
-     "en": "Enable ALB access logs to an Amazon S3 bucket and query them with Amazon Athena.",
-     "vi": "Bật ALB access logs vào một S3 bucket và query bằng Amazon Athena."
+     "en": "Allow inbound HTTPS 443 from the private subnets' CIDR ranges in the endpoints' security group.",
+     "vi": "Cho phép inbound HTTPS 443 từ dải CIDR của các private subnet trong security group của endpoint."
     },
     {
-     "en": "Enable AWS X-Ray on the ALB so that it sends a trace segment, with client IP and latency, for every request.",
-     "vi": "Bật AWS X-Ray trên ALB để nó gửi trace segment, kèm client IP và latency, cho mọi request."
+     "en": "Create an EC2 Instance Connect Endpoint in each private subnet so that Session Manager can tunnel through it.",
+     "vi": "Tạo EC2 Instance Connect Endpoint ở mỗi private subnet để Session Manager tạo tunnel qua đó."
     }
    ],
    "a": [
-    0,
+    1,
     3
    ],
    "why": [
     {
-     "en": "Correct. Backend 5XX metrics count errors generated by the targets rather than by the load balancer.",
-     "vi": "Đúng. Metric Backend 5XX đếm lỗi do target sinh ra, không phải do load balancer."
+     "en": "The SSM Agent initiates outbound 443 connections, so the instances need no inbound rule.",
+     "vi": "SSM Agent chủ động mở kết nối ra 443, nên instance không cần inbound rule nào."
     },
     {
-     "en": "Wrong. CloudTrail records API calls, not HTTP requests served by the ALB.",
-     "vi": "Sai. CloudTrail ghi API call, không ghi HTTP request mà ALB phục vụ."
+     "en": "Correct. Session Manager needs the `ssm` and `ssmmessages` endpoints; private DNS lets the agent use the normal service names. Current agents do not need `ec2messages`.",
+     "vi": "Đúng. Session Manager cần endpoint `ssm` và `ssmmessages`; private DNS giúp agent dùng tên service bình thường. Agent bản mới không cần `ec2messages`."
     },
     {
-     "en": "Wrong. `SpilloverCount` counts requests rejected because the surge queue is full; it does not identify target errors.",
-     "vi": "Sai. `SpilloverCount` đếm request bị từ chối do surge queue đầy; không xác định lỗi của target."
+     "en": "Gateway endpoints exist only for S3 and DynamoDB; Systems Manager uses interface endpoints.",
+     "vi": "Gateway endpoint chỉ có cho S3 và DynamoDB; Systems Manager dùng interface endpoint."
     },
     {
-     "en": "Correct. Access logs capture client IP, latencies, path and response per request, are stored in S3, and persist after the ELB/EC2 are gone.",
-     "vi": "Đúng. Access logs ghi client IP, latency, path và response cho từng request, lưu trong S3, còn lại kể cả khi ELB/EC2 đã xoá."
+     "en": "Correct. The endpoint network interfaces receive the agent's HTTPS traffic, so their security group must allow inbound 443 from the instances' subnets.",
+     "vi": "Đúng. Network interface của endpoint nhận traffic HTTPS từ agent, nên security group của endpoint phải cho inbound 443 từ subnet của instance."
     },
     {
-     "en": "Wrong. The ALB only adds the `X-Amzn-Trace-Id` header; it sends no data to X-Ray.",
-     "vi": "Sai. ALB chỉ thêm header `X-Amzn-Trace-Id`; không gửi dữ liệu tới X-Ray."
+     "en": "EC2 Instance Connect Endpoint is a separate SSH/RDP path; Session Manager does not use it.",
+     "vi": "EC2 Instance Connect Endpoint là đường SSH/RDP riêng; Session Manager không dùng nó."
     }
    ],
    "ex": {
-    "en": "Per-request compliance logs → ELB access logs to S3 (query with Athena). Target-generated errors → backend/target 5XX metric (`HTTPCode_Target_5XX_Count` on ALB). ELB does not send data to X-Ray.",
-    "vi": "Log từng request cho compliance → ELB access logs vào S3 (query bằng Athena). Lỗi do target sinh ra → metric 5XX backend/target (`HTTPCode_Target_5XX_Count` trên ALB). ELB không gửi dữ liệu tới X-Ray."
+    "en": "Private operations without NAT: interface endpoints `ssm` + `ssmmessages` (plus `logs`/`kms` if needed), private DNS on, endpoint SG allows inbound 443 from the subnets, and no inbound rules on the instances.",
+    "vi": "Vận hành private không NAT: interface endpoint `ssm` + `ssmmessages` (thêm `logs`/`kms` nếu cần), bật private DNS, SG của endpoint cho inbound 443 từ subnet, và instance không cần inbound rule."
    }
   },
   {

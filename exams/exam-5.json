@@ -1052,56 +1052,56 @@
   {
    "d": 5,
    "task": "5.3",
-   "ref": "elb-monitoring",
+   "ref": "arch-private-ops",
    "type": "single",
    "pick": 1,
    "q": {
-    "en": "A mobile app calls an API behind an Application Load Balancer. The app's HTTP client has a timeout of 10 seconds. Some search requests take 20–30 seconds to process on the targets, and the ALB idle timeout is 60 seconds. The ALB access logs show HTTP status 460 for these requests. What is the cause?",
-    "vi": "Một ứng dụng di động gọi API phía sau Application Load Balancer. HTTP client của ứng dụng có timeout 10 giây. Một số request tìm kiếm mất 20–30 giây để xử lý trên target, và idle timeout của ALB là 60 giây. ALB access log ghi mã trạng thái HTTP 460 cho các request này. Nguyên nhân là gì?"
-   },
-   "ex": {
-    "en": "HTTP 460 = the client closed the connection before the ALB responded (client timeout shorter than processing time). It is a 4XX (client-side) code.",
-    "vi": "HTTP 460 = client đóng kết nối trước khi ALB phản hồi (timeout client ngắn hơn thời gian xử lý). Đây là mã 4XX (phía client)."
+    "en": "Amazon Linux 2023 instances in private subnets have no internet gateway or NAT gateway. The VPC has interface endpoints for `ssm`, `ssmmessages` and `ec2messages`, and Run Command works. The instance profile already grants the S3 permissions that Systems Manager documents for its AWS managed buckets. However, a Patch Manager scan with `AWS-RunPatchBaseline` fails, and the command output shows connection timeouts while the instance downloads files from Amazon S3. Which change fixes the issue in the MOST cost-effective way?",
+    "vi": "Các instance Amazon Linux 2023 trong private subnet không có internet gateway hay NAT gateway. VPC có interface endpoint `ssm`, `ssmmessages` và `ec2messages`, và Run Command chạy bình thường. Instance profile đã có các quyền S3 mà tài liệu Systems Manager yêu cầu cho các bucket do AWS quản lý. Tuy nhiên lệnh quét Patch Manager bằng `AWS-RunPatchBaseline` thất bại, output báo connection timeout khi instance tải file từ Amazon S3. Thay đổi nào khắc phục sự cố với chi phí hiệu quả NHẤT?"
    },
    "o": [
     {
-     "en": "The request's `X-Forwarded-For` header exceeded the number of IP addresses allowed by the ALB.",
-     "vi": "Header `X-Forwarded-For` của request vượt quá số địa chỉ IP mà ALB cho phép."
+     "en": "Create a NAT gateway in a new public subnet and route the private subnets' internet traffic through it.",
+     "vi": "Tạo NAT gateway trong một public subnet mới và cho traffic internet của các private subnet đi qua nó."
     },
     {
-     "en": "The target closed the connection because its keep-alive timeout is shorter than the idle timeout.",
-     "vi": "Target đóng kết nối vì keep-alive timeout của nó ngắn hơn idle timeout."
+     "en": "Create an S3 gateway endpoint and associate it with the route tables of the private subnets.",
+     "vi": "Tạo S3 gateway endpoint và gắn vào route table của các private subnet."
     },
     {
-     "en": "The client closed the connection before the load balancer could return the response.",
-     "vi": "Client đóng kết nối trước khi load balancer kịp trả về phản hồi."
+     "en": "Create an interface endpoint for `logs` so that the patch operation can write its command output.",
+     "vi": "Tạo interface endpoint `logs` để thao tác patch ghi được output của lệnh."
     },
     {
-     "en": "The load balancer could not connect to the target within 10 seconds because of a security group.",
-     "vi": "Load balancer không kết nối được tới target trong 10 giây do security group."
-    }
-   ],
-   "why": [
-    {
-     "en": "Too many IPs in `X-Forwarded-For` (more than 30) produces 463.",
-     "vi": "Quá nhiều IP trong `X-Forwarded-For` (hơn 30) gây lỗi 463."
-    },
-    {
-     "en": "A target closing the connection produces 502, not 460.",
-     "vi": "Target đóng kết nối sẽ gây 502, không phải 460."
-    },
-    {
-     "en": "Correct. 460 means the client closed the connection before the idle timeout elapsed — here the 10-second client timeout. Raise the client timeout or speed up the requests.",
-     "vi": "Đúng. 460 nghĩa là client đóng kết nối trước khi hết idle timeout — ở đây là do client timeout 10 giây. Tăng timeout phía client hoặc tăng tốc request."
-    },
-    {
-     "en": "A connection failure to the target produces 504, and other requests to the same targets succeed.",
-     "vi": "Không kết nối được tới target sẽ gây 504, và các request khác tới cùng target vẫn thành công."
+     "en": "Attach the `AmazonS3ReadOnlyAccess` policy to the instance profile so that the agent can read the buckets.",
+     "vi": "Gắn policy `AmazonS3ReadOnlyAccess` vào instance profile để agent đọc được các bucket."
     }
    ],
    "a": [
-    2
-   ]
+    1
+   ],
+   "why": [
+    {
+     "en": "A NAT gateway would work, but it adds hourly and data charges and opens an internet path that is not needed.",
+     "vi": "NAT gateway chạy được nhưng tốn phí theo giờ và theo dữ liệu, lại mở đường ra internet không cần thiết."
+    },
+    {
+     "en": "Correct. Patch baseline snapshots and the Amazon Linux package repositories are served from Amazon S3. A free S3 gateway endpoint gives the private subnets a route to S3.",
+     "vi": "Đúng. Patch baseline snapshot và kho package Amazon Linux được phục vụ từ Amazon S3. S3 gateway endpoint miễn phí cho các private subnet một route tới S3."
+    },
+    {
+     "en": "The failure is downloading from S3, not writing logs; the `logs` endpoint is only for CloudWatch Logs.",
+     "vi": "Lỗi nằm ở bước tải từ S3, không phải ghi log; endpoint `logs` chỉ dành cho CloudWatch Logs."
+    },
+    {
+     "en": "The required S3 permissions are already in place, and a permission problem would return Access Denied, not a connection timeout; the timeouts mean there is no network path to S3.",
+     "vi": "Quyền S3 cần thiết đã có sẵn, và lỗi quyền sẽ trả về Access Denied chứ không phải connection timeout; timeout nghĩa là không có đường mạng tới S3."
+    }
+   ],
+   "ex": {
+    "en": "Private EC2 operations without NAT: interface endpoints for Systems Manager plus a free S3 gateway endpoint for patch downloads and S3 logs. Patch Manager and Run Command use the same path.",
+    "vi": "Vận hành EC2 private không NAT: interface endpoint cho Systems Manager cộng với S3 gateway endpoint miễn phí để tải patch và ghi log S3. Patch Manager và Run Command dùng cùng đường này."
+   }
   },
   {
    "d": 1,
@@ -3436,57 +3436,57 @@
   },
   {
    "d": 1,
-   "task": "1.1",
-   "ref": "elb-monitoring",
+   "task": "1.2",
+   "ref": "arch-self-healing",
    "type": "single",
    "pick": 1,
    "q": {
-    "en": "A finance team notices that the charges of an Application Load Balancer vary widely from month to month, even though the number of requests changes little. A CloudOps engineer must create a CloudWatch alarm that warns when the ALB's usage of the capacity units on which its hourly usage charge is based rises above the budgeted level. Which metric should the alarm monitor?",
-    "vi": "Team tài chính nhận thấy chi phí của một Application Load Balancer thay đổi rất nhiều giữa các tháng, dù số request hầu như không đổi. CloudOps engineer phải tạo CloudWatch alarm cảnh báo khi mức sử dụng capacity unit (đơn vị làm căn cứ tính phí theo giờ) của ALB vượt mức ngân sách. Alarm nên theo dõi metric nào?"
-   },
-   "ex": {
-    "en": "For ALB cost monitoring, alarm on `ConsumedLCUs`; Load Balancer Capacity Units combine several usage dimensions and drive the hourly charge.",
-    "vi": "Để theo dõi chi phí ALB, đặt alarm trên `ConsumedLCUs`; Load Balancer Capacity Unit gộp nhiều chiều sử dụng và quyết định phí theo giờ."
+    "en": "Production EC2 instances must never be stopped outside approved change windows. When anyone stops one, the company wants it started again automatically, and the on-call channel must be told which IAM identity made the call. The account has a CloudTrail trail that logs management events. Which solution meets these requirements with the LEAST operational overhead?",
+    "vi": "EC2 instance production không bao giờ được stop ngoài các khung giờ thay đổi đã duyệt. Khi có ai stop một instance như vậy, công ty muốn nó được start lại tự động, và kênh trực phải được báo IAM identity nào đã thực hiện lời gọi. Tài khoản có một CloudTrail trail ghi management event. Giải pháp nào đáp ứng yêu cầu với operational overhead THẤP NHẤT?"
    },
    "o": [
     {
-     "en": "`RequestCountPerTarget`, the average number of requests received by each target in the target group.",
-     "vi": "`RequestCountPerTarget`, số request trung bình mà mỗi target trong target group nhận được."
+     "en": "Create a `StatusCheckFailed_System` alarm with the EC2 Recover action on each production instance, and send it to SNS.",
+     "vi": "Tạo alarm `StatusCheckFailed_System` với EC2 action Recover cho mỗi instance production, và gửi tới SNS."
     },
     {
-     "en": "`RequestCount`, the total number of requests that the load balancer processed during each period.",
-     "vi": "`RequestCount`, tổng số request load balancer đã xử lý trong mỗi period."
+     "en": "Create an EventBridge rule for `EC2 Instance State-change Notification` events in the `stopped` state that starts the instance and notifies SNS.",
+     "vi": "Tạo EventBridge rule cho sự kiện `EC2 Instance State-change Notification` ở trạng thái `stopped` để start lại instance và báo qua SNS."
     },
     {
-     "en": "`ActiveConnectionCount`, the number of concurrent TCP connections from clients to the load balancer.",
-     "vi": "`ActiveConnectionCount`, số kết nối TCP đồng thời từ client tới load balancer."
+     "en": "Run a script every 5 minutes on a management instance that finds stopped production instances, starts them and emails the team.",
+     "vi": "Chạy script 5 phút một lần trên một instance quản trị để tìm instance production bị stop, start lại và email cho nhóm."
     },
     {
-     "en": "`ConsumedLCUs`, the number of load balancer capacity units that the load balancer used per period.",
-     "vi": "`ConsumedLCUs`, số load balancer capacity unit mà load balancer đã dùng trong mỗi period."
-    }
-   ],
-   "why": [
-    {
-     "en": "This metric is used to scale targets, not to measure what the load balancer is billed for.",
-     "vi": "Metric này dùng để scale target, không đo phần load balancer bị tính tiền."
-    },
-    {
-     "en": "Request count is only one input to capacity usage, and the stem says it barely changes.",
-     "vi": "Số request chỉ là một yếu tố của mức dùng capacity, và đề bài nói nó hầu như không đổi."
-    },
-    {
-     "en": "Concurrent connections are one dimension of LCU usage, but alone they do not reflect the charge.",
-     "vi": "Số kết nối đồng thời chỉ là một chiều của LCU, riêng nó không phản ánh được chi phí."
-    },
-    {
-     "en": "Consumed LCUs measure the capacity units that drive the ALB's usage charge, so they track cost directly.",
-     "vi": "Consumed LCUs đo số capacity unit quyết định phí sử dụng của ALB, nên phản ánh trực tiếp chi phí."
+     "en": "Create an EventBridge rule that matches the CloudTrail `StopInstances` call and targets an SSM Automation runbook that starts the instance and an SNS topic.",
+     "vi": "Tạo EventBridge rule khớp lời gọi `StopInstances` từ CloudTrail, với target là runbook SSM Automation để start lại instance và một SNS topic."
     }
    ],
    "a": [
     3
-   ]
+   ],
+   "why": [
+    {
+     "en": "Recover reacts to host failures on running instances; a user-initiated stop is not a status check failure.",
+     "vi": "Recover phản ứng với lỗi host của instance đang chạy; việc người dùng stop instance không phải lỗi status check."
+    },
+    {
+     "en": "This restarts the instance, but state-change events do not contain the identity of the caller.",
+     "vi": "Cách này start lại được instance, nhưng sự kiện đổi trạng thái không chứa identity của người gọi."
+    },
+    {
+     "en": "A polling script is home-made automation that must be maintained, and it does not know who stopped the instance.",
+     "vi": "Script quét định kỳ là tự động hoá tự viết phải bảo trì, và không biết ai đã stop instance."
+    },
+    {
+     "en": "Correct. The CloudTrail API event carries `userIdentity`, so the SNS message names the caller, and the runbook (for example `AWS-StartEC2Instance`) starts the instance again.",
+     "vi": "Đúng. API event từ CloudTrail có `userIdentity`, nên thông báo SNS nêu được người gọi, còn runbook (vd `AWS-StartEC2Instance`) start lại instance."
+    }
+   ],
+   "ex": {
+    "en": "Pick the trigger by what you must react to: a metric → CloudWatch alarm; an API call and who made it → CloudTrail → EventBridge (needs a trail that logs the event); a configuration state → Config. Each can run an SSM Automation runbook.",
+    "vi": "Chọn đường kích hoạt theo thứ cần phản ứng: metric → CloudWatch alarm; một API call và ai gọi → CloudTrail → EventBridge (cần trail ghi sự kiện); trạng thái cấu hình → Config. Cả ba đều gọi được runbook SSM Automation."
+   }
   },
   {
    "d": 3,
@@ -3545,56 +3545,56 @@
   {
    "d": 2,
    "task": "2.2",
-   "ref": "asg-ops",
+   "ref": "arch-dr",
    "type": "single",
    "pick": 1,
    "q": {
-    "en": "An internal web application runs in an Auto Scaling group behind an Application Load Balancer that is enabled in two Availability Zones. The group's subnets are both in those AZs. Overnight, target tracking scales the group in to its minimum of 1 instance, and last week an AZ outage at night caused 20 minutes of downtime until a replacement instance launched. Which change should a CloudOps engineer make so that the application stays available during an AZ failure at any time of day?",
-    "vi": "Một ứng dụng web nội bộ chạy trong Auto Scaling group phía sau Application Load Balancer được bật ở hai Availability Zone. Các subnet của group đều nằm ở hai AZ đó. Ban đêm, target tracking scale in group về mức minimum là 1 instance, và tuần trước một sự cố AZ vào ban đêm gây downtime 20 phút cho tới khi instance thay thế được launch. CloudOps engineer nên thay đổi gì để ứng dụng luôn khả dụng khi một AZ lỗi vào bất kỳ thời điểm nào trong ngày?"
-   },
-   "ex": {
-    "en": "HA = at least 2 instances in a multi-AZ Auto Scaling group, behind a load balancer enabled in the same AZs. Set the minimum capacity accordingly.",
-    "vi": "HA = ít nhất 2 instance trong Auto Scaling group multi-AZ, phía sau load balancer bật ở cùng các AZ. Đặt minimum capacity cho phù hợp."
+    "en": "A company uses a warm standby DR design. AWS Global Accelerator has an endpoint group in us-east-1 with the primary ALB and an endpoint group in us-west-2 with a scaled-down ALB. The us-west-2 traffic dial is set to 0% so that it receives no traffic in normal operation. Health checks are enabled and endpoint weights are at their defaults. What happens to new user connections if every endpoint in us-east-1 becomes unhealthy?",
+    "vi": "Một công ty dùng thiết kế DR warm standby. AWS Global Accelerator có một endpoint group ở us-east-1 chứa ALB chính và một endpoint group ở us-west-2 chứa ALB thu nhỏ. Traffic dial của us-west-2 đặt 0% để không nhận traffic khi hoạt động bình thường. Health check đã bật và endpoint weight để mặc định. Điều gì xảy ra với kết nối mới của người dùng nếu mọi endpoint ở us-east-1 đều unhealthy?"
    },
    "o": [
     {
-     "en": "Set the group's minimum capacity to 2 so that the group keeps at least one instance in each of the two AZs.",
-     "vi": "Đặt minimum capacity của group là 2 để group luôn giữ ít nhất một instance ở mỗi AZ trong hai AZ."
+     "en": "They fail until an operator raises the us-west-2 traffic dial, because a 0% dial excludes the group from failover.",
+     "vi": "Kết nối lỗi cho tới khi người vận hành tăng traffic dial của us-west-2, vì dial 0% loại group khỏi failover."
     },
     {
-     "en": "Move both subnets of the group into a single AZ so that instances launch faster after a failure.",
-     "vi": "Chuyển cả hai subnet của group vào cùng một AZ để instance launch nhanh hơn sau khi có lỗi."
+     "en": "They reach us-west-2 only after the DNS records cached by clients expire and point to the new Region.",
+     "vi": "Kết nối chỉ tới được us-west-2 sau khi bản ghi DNS client đã cache hết hạn và trỏ sang region mới."
     },
     {
-     "en": "Add a warm pool to the group so that a replacement can enter service more quickly after an outage.",
-     "vi": "Thêm warm pool vào group để instance thay thế vào service nhanh hơn sau sự cố."
+     "en": "They go to the healthy us-west-2 endpoints, because the traffic dial is ignored for health-check failover.",
+     "vi": "Kết nối đi tới các endpoint healthy ở us-west-2, vì traffic dial bị bỏ qua khi failover theo health check."
     },
     {
-     "en": "Keep the minimum at 1 and add a CloudWatch alarm with the EC2 recover action to the remaining instance.",
-     "vi": "Giữ minimum là 1 và thêm CloudWatch alarm với EC2 recover action cho instance còn lại."
-    }
-   ],
-   "why": [
-    {
-     "en": "Correct: high availability needs at least 2 instances in a multi-AZ group, so one survives an AZ loss without waiting for a launch.",
-     "vi": "Đúng: high availability cần ít nhất 2 instance trong group multi-AZ, để một instance sống sót khi mất AZ mà không phải chờ launch."
-    },
-    {
-     "en": "A single AZ removes AZ resilience entirely.",
-     "vi": "Một AZ duy nhất loại bỏ hoàn toàn khả năng chịu lỗi AZ."
-    },
-    {
-     "en": "A warm pool shortens the outage but there is still downtime while no instance is in service.",
-     "vi": "Warm pool rút ngắn thời gian gián đoạn nhưng vẫn có downtime khi không có instance nào phục vụ."
-    },
-    {
-     "en": "Recover keeps the instance in the same AZ, so it cannot help during an AZ outage.",
-     "vi": "Recover giữ instance trong cùng AZ, nên không giúp được khi AZ bị sự cố."
+     "en": "They are split evenly between both Regions until the us-east-1 endpoints pass their health checks again.",
+     "vi": "Kết nối được chia đều cho cả hai region cho tới khi endpoint ở us-east-1 qua health check trở lại."
     }
    ],
    "a": [
-    0
-   ]
+    2
+   ],
+   "why": [
+    {
+     "en": "For health-check failover Global Accelerator ignores the traffic dial, so a 0% group is still a failover target.",
+     "vi": "Khi failover theo health check, Global Accelerator bỏ qua traffic dial, nên group 0% vẫn là đích failover."
+    },
+    {
+     "en": "Global Accelerator uses static anycast IPs, so failover does not wait for DNS caches.",
+     "vi": "Global Accelerator dùng IP anycast tĩnh, nên failover không phải chờ cache DNS."
+    },
+    {
+     "en": "Correct. With no healthy endpoint in us-east-1, Global Accelerator sends new connections to the healthy endpoints in us-west-2 even though its dial is 0%.",
+     "vi": "Đúng. Khi us-east-1 không còn endpoint healthy, Global Accelerator đưa kết nối mới tới endpoint healthy ở us-west-2 dù dial của nó là 0%."
+    },
+    {
+     "en": "Global Accelerator does not send traffic to endpoints that fail health checks while healthy endpoints exist elsewhere.",
+     "vi": "Global Accelerator không gửi traffic tới endpoint fail health check khi nơi khác vẫn còn endpoint healthy."
+    }
+   ],
+   "ex": {
+    "en": "In the warm standby diagram the DR group has dial 0%: Global Accelerator still fails over on health checks. Use the traffic dial for planned or manual shifts, such as maintenance.",
+    "vi": "Trong diagram warm standby, group DR có dial 0%: Global Accelerator vẫn failover theo health check. Traffic dial dùng để chuyển traffic chủ động hoặc thủ công, vd khi bảo trì."
+   }
   },
   {
    "d": 3,

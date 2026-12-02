@@ -2050,57 +2050,57 @@
   },
   {
    "d": 3,
-   "task": "3.1",
-   "ref": "asg-lifecycle",
+   "task": "3.2",
+   "ref": "arch-self-healing",
    "type": "single",
    "pick": 1,
    "q": {
-    "en": "An Auto Scaling group has a desired capacity of 10 and a maximum of 40. A CloudOps engineer added a warm pool with default settings and instances in the Stopped state. The company now pays for EBS volumes of 30 stopped instances, but it needs only 5 pre-initialized instances ready at any time. What should the engineer change?",
-    "vi": "Một Auto Scaling group có desired capacity 10 và maximum 40. CloudOps engineer đã thêm warm pool với thiết lập mặc định và instance ở trạng thái Stopped. Hiện công ty trả tiền EBS cho 30 instance đang stop, trong khi chỉ cần 5 instance khởi tạo sẵn ở mọi thời điểm. Engineer nên thay đổi gì?"
-   },
-   "ex": {
-    "en": "Warm pool size defaults to ASG max − desired; set max prepared capacity to cap it, and minimum pool size to guarantee a floor.",
-    "vi": "Kích thước warm pool mặc định = max − desired của ASG; đặt max prepared capacity để giới hạn, và minimum pool size để đảm bảo mức sàn."
+    "en": "A company runs 60 standalone EC2 instances, split across two AZs behind an Application Load Balancer. Each instance has a cron job that installs OS updates and reboots at 03:00. Last month every instance rebooted at the same moment and the application went down. Auditors also found that there is no central record of which instances are missing patches. Which solution meets these requirements with the LEAST operational overhead?",
+    "vi": "Một công ty chạy 60 EC2 instance độc lập, chia ở hai AZ, phía sau Application Load Balancer. Mỗi instance có cron job cài bản cập nhật OS và reboot lúc 03:00. Tháng trước, mọi instance reboot cùng lúc và ứng dụng bị sập. Auditor cũng phát hiện không có nơi ghi nhận tập trung instance nào đang thiếu patch. Giải pháp nào đáp ứng yêu cầu với operational overhead THẤP NHẤT?"
    },
    "o": [
     {
-     "en": "Set the warm pool's maximum prepared capacity to 15 so that the pool holds the capacity above the desired 10.",
-     "vi": "Đặt maximum prepared capacity của warm pool là 15 để pool chỉ giữ phần vượt quá desired 10."
+     "en": "Use Patch Manager with a maintenance window that runs `AWS-RunPatchBaseline` on tagged instances with concurrency and error limits, and remove the cron jobs.",
+     "vi": "Dùng Patch Manager với maintenance window chạy `AWS-RunPatchBaseline` trên các instance theo tag, có giới hạn concurrency và error threshold, rồi bỏ các cron job."
     },
     {
-     "en": "Reduce the Auto Scaling group's maximum capacity to 15 so that the default warm pool shrinks to five instances.",
-     "vi": "Giảm maximum capacity của Auto Scaling group xuống 15 để warm pool mặc định co lại còn năm instance."
+     "en": "Give each instance a random cron start time between 01:00 and 05:00, and have the script upload its output to an S3 bucket.",
+     "vi": "Đặt giờ chạy cron ngẫu nhiên từ 01:00 đến 05:00 cho mỗi instance, và cho script tải output lên một S3 bucket."
     },
     {
-     "en": "Set the warm pool's minimum size to 5 so that the pool never keeps more than five stopped instances at the same time.",
-     "vi": "Đặt minimum size của warm pool là 5 để pool không bao giờ giữ quá năm instance đang stop cùng lúc."
+     "en": "Create an AWS Config rule with automatic remediation that reboots instances whose OS packages are out of date.",
+     "vi": "Tạo AWS Config rule có automatic remediation để reboot các instance có package OS đã cũ."
     },
     {
-     "en": "Change the warm pool instances to the Running state so that only five instances are needed to absorb sudden scale-out.",
-     "vi": "Chuyển instance trong warm pool sang trạng thái Running để chỉ cần năm instance là đủ đón scale out đột ngột."
-    }
-   ],
-   "why": [
-    {
-     "en": "Correct. By default the pool size is max − desired (30); a max prepared capacity of 15 limits the pool to 15 − 10 = 5.",
-     "vi": "Đúng. Mặc định kích thước pool là max − desired (30); max prepared capacity 15 giới hạn pool còn 15 − 10 = 5."
-    },
-    {
-     "en": "This shrinks the pool but also caps scale-out at 15 instances, limiting the application.",
-     "vi": "Cách này thu nhỏ pool nhưng cũng giới hạn scale out ở 15 instance, hạn chế ứng dụng."
-    },
-    {
-     "en": "Minimum size is a floor, not a cap; the pool would still grow to max − desired.",
-     "vi": "Minimum size là mức sàn, không phải mức trần; pool vẫn tăng tới max − desired."
-    },
-    {
-     "en": "The pool state does not change its size, and Running pool instances are billed for compute too.",
-     "vi": "Trạng thái của pool không làm đổi kích thước, và instance Running trong pool còn bị tính tiền compute."
+     "en": "Use an EventBridge Scheduler schedule that runs `AWS-RunPatchBaseline` with Run Command on all instances at the same time.",
+     "vi": "Dùng một lịch EventBridge Scheduler chạy `AWS-RunPatchBaseline` bằng Run Command trên mọi instance cùng một lúc."
     }
    ],
    "a": [
     0
-   ]
+   ],
+   "why": [
+    {
+     "en": "Correct. The maintenance window patches only a share of the fleet at a time and stops when too many fail, so the ALB keeps healthy targets, and Patch Manager reports patch compliance centrally.",
+     "vi": "Đúng. Maintenance window chỉ patch một phần fleet mỗi lượt và dừng khi lỗi quá ngưỡng, nên ALB luôn còn target healthy, và Patch Manager báo cáo patch compliance tập trung."
+    },
+    {
+     "en": "Random times can still overlap, nothing stops a bad rollout, and log files in S3 are not a compliance report; it is still a home-made script.",
+     "vi": "Giờ ngẫu nhiên vẫn có thể trùng nhau, không có gì chặn một đợt cập nhật lỗi, và file log trên S3 không phải báo cáo compliance; vẫn là script tự viết."
+    },
+    {
+     "en": "Rebooting does not install patches, and it would restart instances at uncontrolled times.",
+     "vi": "Reboot không cài patch, lại còn khởi động lại instance vào thời điểm không kiểm soát."
+    },
+    {
+     "en": "Running on all instances at once repeats the outage; the patch must be rolled out in limited batches.",
+     "vi": "Chạy trên mọi instance cùng lúc lặp lại sự cố; cần triển khai patch theo từng đợt giới hạn."
+    }
+   ],
+   "ex": {
+    "en": "Scheduled fleet patching = Patch Manager + maintenance window, targets by tag, with concurrency and error thresholds, not cron scripts on each instance.",
+    "vi": "Patch định kỳ cả fleet = Patch Manager + maintenance window, target theo tag, có concurrency và error threshold, không dùng cron script trên từng instance."
+   }
   },
   {
    "d": 5,
@@ -2618,56 +2618,56 @@
   {
    "d": 4,
    "task": "4.2",
-   "ref": "s3-encryption",
+   "ref": "arch-private-ops",
    "type": "single",
    "pick": 1,
    "q": {
-    "en": "A company's regulations require that it generates and keeps its encryption keys in its own on-premises key management system and that AWS never stores the keys. However, to avoid changing application code that handles cryptography, the company wants Amazon S3 to perform the encryption and decryption of objects. Which encryption option should a CloudOps engineer choose?",
-    "vi": "Quy định của một công ty yêu cầu công ty tự tạo và giữ encryption key trong hệ thống quản lý key on-premises của mình, và AWS không bao giờ lưu key. Tuy nhiên, để không phải sửa code xử lý mã hoá trong ứng dụng, công ty muốn Amazon S3 thực hiện việc mã hoá và giải mã object. CloudOps engineer nên chọn kiểu mã hoá nào?"
-   },
-   "ex": {
-    "en": "'Keys managed outside AWS, but S3 does the encryption' → SSE-C (HTTPS required, key sent on every request including GETs; lose the key = lose the data). 'Encrypt before sending' → client-side. Note: new buckets block SSE-C by default since 04/2026 until it is allowed again (`BlockedEncryptionTypes` = NONE in the bucket's default encryption).",
-    "vi": "'Key quản lý ngoài AWS nhưng S3 thực hiện mã hoá' → SSE-C (bắt buộc HTTPS, gửi key trong mọi request kể cả GET; mất key = mất dữ liệu). 'Mã hoá trước khi gửi' → client-side. Lưu ý: từ 04/2026 bucket mới chặn SSE-C mặc định cho tới khi được bật lại (`BlockedEncryptionTypes` = NONE trong default encryption của bucket)."
+    "en": "A company's EC2 instances run in private subnets with no public IP addresses, no NAT gateway and no bastion hosts, and administrators use Session Manager. A new vulnerability scanner must log in to the instances over native SSH from a host that the security team controls. The scanner can use the AWS CLI but cannot install the Session Manager plugin. Policy still forbids public IP addresses, bastion hosts and internet access for the instances. Which solution should a CloudOps engineer implement?",
+    "vi": "EC2 instance của một công ty chạy trong private subnet, không có public IP, không NAT gateway, không bastion host, và admin dùng Session Manager. Một công cụ quét lỗ hổng mới phải đăng nhập vào instance bằng SSH gốc từ một máy do nhóm bảo mật quản lý. Công cụ này dùng được AWS CLI nhưng không cài được Session Manager plugin. Chính sách vẫn cấm public IP, bastion host và đường ra internet cho instance. Kỹ sư CloudOps nên triển khai giải pháp nào?"
    },
    "o": [
     {
-     "en": "SSE-C, with the application sending the key over HTTPS in the headers of every upload and download request.",
-     "vi": "SSE-C, với ứng dụng gửi key qua HTTPS trong header của mọi request upload và download."
+     "en": "Launch a hardened bastion host in a public subnet that accepts SSH only from the scanner host's IP address and logs every session.",
+     "vi": "Chạy một bastion host đã hardening ở public subnet, chỉ nhận SSH từ IP của máy quét và ghi log mọi phiên."
     },
     {
-     "en": "Client-side encryption with the Amazon S3 Encryption Client by using keys from the on-premises system.",
-     "vi": "Client-side encryption bằng Amazon S3 Encryption Client với key lấy từ hệ thống on-premises."
+     "en": "Create an EC2 Instance Connect Endpoint in a private subnet and allow inbound SSH from its security group on the instances.",
+     "vi": "Tạo EC2 Instance Connect Endpoint trong một private subnet và cho phép SSH inbound từ security group của endpoint vào instance."
     },
     {
-     "en": "SSE-KMS with a customer managed key that the company creates in AWS KMS and rotates every year.",
-     "vi": "SSE-KMS với customer managed key do công ty tạo trong AWS KMS và xoay vòng mỗi năm."
+     "en": "Assign Elastic IP addresses to the instances and allow SSH only from the scanner host's public IP address.",
+     "vi": "Gán Elastic IP cho các instance và chỉ cho phép SSH từ public IP của máy quét."
     },
     {
-     "en": "DSSE-KMS with a customer managed key so that both encryption layers use a key the company controls.",
-     "vi": "DSSE-KMS với customer managed key để cả hai lớp mã hoá đều dùng key do công ty kiểm soát."
-    }
-   ],
-   "why": [
-    {
-     "en": "Correct. With SSE-C, S3 encrypts and decrypts with a key that the customer supplies per request and that AWS does not store.",
-     "vi": "Đúng. Với SSE-C, S3 mã hoá và giải mã bằng key khách hàng gửi trong từng request và AWS không lưu key đó."
-    },
-    {
-     "en": "Incorrect. Keys stay on premises, but the application must encrypt and decrypt, which the company wants to avoid.",
-     "vi": "Sai. Key ở on-premises nhưng ứng dụng phải tự mã hoá/giải mã, điều công ty muốn tránh."
-    },
-    {
-     "en": "Incorrect. The key would be stored and managed in AWS KMS, which violates the requirement.",
-     "vi": "Sai. Key sẽ được lưu và quản lý trong AWS KMS, vi phạm yêu cầu."
-    },
-    {
-     "en": "Incorrect. DSSE-KMS uses a key stored in AWS KMS, so AWS stores the key material.",
-     "vi": "Sai. DSSE-KMS dùng key lưu trong AWS KMS, nên AWS vẫn lưu key material."
+     "en": "Create an interface endpoint for `ssmmessages` and allow inbound SSH from its security group on the instances.",
+     "vi": "Tạo interface endpoint `ssmmessages` và cho phép SSH inbound từ security group của endpoint vào instance."
     }
    ],
    "a": [
-    0
-   ]
+    1
+   ],
+   "why": [
+    {
+     "en": "Policy forbids bastion hosts.",
+     "vi": "Chính sách cấm bastion host."
+    },
+    {
+     "en": "Correct. EC2 Instance Connect Endpoint tunnels SSH to private IPs with no public IP, IGW or bastion; access is controlled by IAM (`ec2-instance-connect:OpenTunnel`) and the instance SG allows port 22 from the endpoint.",
+     "vi": "Đúng. EC2 Instance Connect Endpoint tạo tunnel SSH tới private IP mà không cần public IP, IGW hay bastion; quyền truy cập kiểm soát bằng IAM (`ec2-instance-connect:OpenTunnel`) và SG của instance cho port 22 từ endpoint."
+    },
+    {
+     "en": "Policy forbids public IP addresses on the instances, and they would also need an internet gateway.",
+     "vi": "Chính sách cấm public IP trên instance, và cách này còn cần internet gateway."
+    },
+    {
+     "en": "The `ssmmessages` endpoint carries Session Manager traffic, which needs the plugin; it does not accept native SSH connections.",
+     "vi": "Endpoint `ssmmessages` chở traffic Session Manager, vốn cần plugin; nó không nhận kết nối SSH gốc."
+    }
+   ],
+   "ex": {
+    "en": "Private operations: Session Manager is the default. When a tool truly needs SSH, use an EC2 Instance Connect Endpoint, still with no public IPs, no bastion and no internet path.",
+    "vi": "Vận hành private: mặc định dùng Session Manager. Khi công cụ bắt buộc cần SSH, dùng EC2 Instance Connect Endpoint, vẫn không public IP, không bastion, không đường ra internet."
+   }
   },
   {
    "d": 3,
@@ -3130,57 +3130,57 @@
   },
   {
    "d": 2,
-   "task": "2.1",
-   "ref": "asg-ops",
+   "task": "2.2",
+   "ref": "arch-web-ha",
    "type": "single",
    "pick": 1,
    "q": {
-    "en": "An application stack consists of an Auto Scaling group, several DynamoDB tables and an Aurora cluster, all tagged `App=Orders`. The company wants one place to configure dynamic scaling for all of these resources, keeping their utilization at about 40% to leave headroom for sudden spikes. Which solution requires the LEAST effort?",
-    "vi": "Một stack ứng dụng gồm một Auto Scaling group, vài bảng DynamoDB và một Aurora cluster, tất cả gắn tag `App=Orders`. Công ty muốn cấu hình dynamic scaling cho mọi resource này ở một chỗ, giữ utilization ở khoảng 40% để có dư địa cho các đợt tăng tải đột ngột. Giải pháp nào ít công sức NHẤT?"
-   },
-   "ex": {
-    "en": "AWS Auto Scaling (umbrella service) scales ASGs, Spot Fleets, ECS services, DynamoDB tables/GSIs and Aurora replicas. Scaling plans: Optimize for availability = 40%, Balance = 50%, Optimize for cost = 70%.",
-    "vi": "AWS Auto Scaling (service chung) scale ASG, Spot Fleet, ECS service, bảng/GSI DynamoDB và Aurora replica. Scaling plan: Optimize for availability = 40%, Balance = 50%, Optimize for cost = 70%."
+    "en": "A company's web application must stay available if one Availability Zone fails. An Application Load Balancer already spans two AZs, but the Auto Scaling group uses only one private subnet in AZ a, and the RDS DB instance is a Single-AZ deployment in AZ a. Which change meets the requirement in the MOST cost-effective way?",
+    "vi": "Web application của một công ty phải tiếp tục chạy khi một Availability Zone gặp sự cố. Application Load Balancer đã trải trên hai AZ, nhưng Auto Scaling group chỉ dùng một private subnet ở AZ a, và RDS DB instance là bản Single-AZ ở AZ a. Thay đổi nào đáp ứng yêu cầu với chi phí hiệu quả NHẤT?"
    },
    "o": [
     {
-     "en": "Create a scaling plan that discovers the resources by tag and uses the Balance availability and cost strategy.",
-     "vi": "Tạo scaling plan tìm resource theo tag và dùng chiến lược Balance availability and cost."
+     "en": "Deploy a copy of the whole stack in a second Region and use Route 53 failover routing between the two Regions' ALBs.",
+     "vi": "Triển khai bản sao toàn bộ stack ở region thứ hai và dùng Route 53 failover routing giữa ALB của hai region."
     },
     {
-     "en": "Create an AWS Auto Scaling scaling plan that discovers the resources by tag and uses the Optimize for availability strategy.",
-     "vi": "Tạo AWS Auto Scaling scaling plan tìm resource theo tag và dùng chiến lược Optimize for availability."
+     "en": "Schedule hourly AWS Backup jobs for the DB instance and keep a golden AMI to rebuild the stack in AZ b.",
+     "vi": "Lên lịch AWS Backup mỗi giờ cho DB instance và giữ golden AMI để dựng lại stack ở AZ b."
     },
     {
-     "en": "Create separate CloudWatch alarms and step scaling policies for each resource type and keep their thresholds aligned.",
-     "vi": "Tạo CloudWatch alarm và step scaling policy riêng cho từng loại resource và giữ các ngưỡng thống nhất với nhau."
+     "en": "Raise the Auto Scaling group's maximum capacity and move the DB instance to a larger instance class.",
+     "vi": "Tăng maximum capacity của Auto Scaling group và chuyển DB instance sang instance class lớn hơn."
     },
     {
-     "en": "Add predictive scaling to the Auto Scaling group and let it forecast capacity for the database resources too.",
-     "vi": "Thêm predictive scaling vào Auto Scaling group và để nó dự báo capacity cho cả các resource database."
-    }
-   ],
-   "why": [
-    {
-     "en": "Balance availability and cost targets 50% utilization, not the required 40%.",
-     "vi": "Balance availability and cost nhắm 50% utilization, không phải mức 40% được yêu cầu."
-    },
-    {
-     "en": "Correct: AWS Auto Scaling scaling plans cover ASGs, DynamoDB and Aurora together; Optimize for availability targets 40% utilization.",
-     "vi": "Đúng: AWS Auto Scaling scaling plan áp cho ASG, DynamoDB và Aurora cùng lúc; Optimize for availability nhắm 40% utilization."
-    },
-    {
-     "en": "This works but is the most manual option, with separate policies to maintain per resource.",
-     "vi": "Cách này chạy được nhưng thủ công nhất, phải duy trì policy riêng cho từng resource."
-    },
-    {
-     "en": "An ASG predictive scaling policy only scales that Auto Scaling group, not DynamoDB tables or Aurora replicas.",
-     "vi": "Predictive scaling policy của ASG chỉ scale chính Auto Scaling group đó, không scale bảng DynamoDB hay Aurora replica."
+     "en": "Add a private subnet in AZ b to the Auto Scaling group and convert the DB instance to a Multi-AZ deployment.",
+     "vi": "Thêm một private subnet ở AZ b vào Auto Scaling group và chuyển DB instance sang Multi-AZ."
     }
    ],
    "a": [
-    1
-   ]
+    3
+   ],
+   "why": [
+    {
+     "en": "Multi-Region DR protects against losing a Region, which is not required, and doubles the cost.",
+     "vi": "DR đa region chống mất cả region, điều không được yêu cầu, và tốn gấp đôi chi phí."
+    },
+    {
+     "en": "Backups help recovery, but rebuilding by hand takes time and loses data; this is not high availability.",
+     "vi": "Backup giúp khôi phục, nhưng dựng lại thủ công tốn thời gian và mất dữ liệu; đây không phải high availability."
+    },
+    {
+     "en": "More capacity in the same AZ still fails together with that AZ.",
+     "vi": "Thêm capacity trong cùng AZ vẫn sập cùng AZ đó."
+    },
+    {
+     "en": "Correct. With subnets in two AZs the group launches instances in AZ b, and RDS Multi-AZ keeps a synchronous standby that fails over automatically.",
+     "vi": "Đúng. Có subnet ở hai AZ thì group sẽ chạy instance ở AZ b, còn RDS Multi-AZ giữ một standby đồng bộ và tự failover."
+    }
+   ],
+   "ex": {
+    "en": "\"Highly available\" = every tier across at least two AZs (ALB, ASG, RDS Multi-AZ, NAT); multi-Region is for disaster recovery and is not needed here.",
+    "vi": "\"Highly available\" = mọi tầng trải ≥ 2 AZ (ALB, ASG, RDS Multi-AZ, NAT); đa region dành cho disaster recovery và không cần ở đây."
+   }
   },
   {
    "d": 4,
